@@ -45,10 +45,38 @@ its crop origin to whole pixels and visibly quivers at slow speeds, while
 perspective takes fractional corners and moves smoothly. Getting this right
 was fiddly; copy `kenburns_vf()` from `tools/templates/make_animatic.py`
 instead of rederiving it. Shots that are about stillness should just be locked
-off.
+off. TTS narration reads slow to directors who like sped-up audiobooks: a
+global `atempo` of 1.10–1.15 on the VO at assembly tightens the whole cut for
+free — but divide the shot-hold arithmetic by the same tempo, or every shot
+keeps its old length and the speedup becomes per-shot dead air (2026-07-27).
+Above ~1.3x, `atempo` WARBLES; `rubberband=tempo=` (in our ffmpeg) is clean
+to 1.5x, and past 1.5x re-TTS with a faster read instead — even rubberband
+shows sibilant phasing at 1.75x. Speed the narrator only (per-speaker
+atempo at TTS time), not the characters' deliberate reads. And budget script
+length BEFORE recording: narration runs ~13 characters/second at our
+voices' pace including line padding, so a 10-minute film wants roughly an
+8k-character script — flag overruns to the director with cut candidates
+rather than silently pre-trimming.
 
 Only then generate **clips** with Seedance, giving each shot its start frame,
-its anchors, and its voice references. Use **fast mode at 720p and below** — a
+its anchors, and its voice references. **Pilot before you batch: generate
+about five representative clips and have the DIRECTOR review them before
+launching the rest of the film.** Endemic problems — weirdly slow "dreamy"
+motion, a character who is never actually the character, spontaneous
+narrator/TTS voices, style lapses — infect every clip identically, so five
+clips catch them for a few dozen credits while a full batch bakes them into
+2,000. Pick pilots that exercise the risks: one action shot, one dialogue
+or multi-character shot, one effects shot. (Evidence: the Mewtwo film
+shipped a whole batch where Mewtwo was always some other monster pasted
+into shots, everything was near-still, and default TTS narrated over it;
+the 2026-07 overnight batch baked gentle-motion prompt language into eight
+films at once.) An objective backstop for the stillness failure:
+`tools/motion_score.py` scores clips by inter-frame difference — anything
+under ~1.5 is a still with encoder noise; check pilots before and spot-check
+batches after. Interpret the threshold per shot INTENT, not per film: on a
+narration-driven film a median of 0.5 is healthy (locked-off compositions
+under VO are supposed to sit still) — score the ACTION subset against
+expectations instead of panicking at the median (2026-07-28). Use **fast mode at 720p and below** — a
 20-pair blind test settled this (Dawn picked fast in 13 of 18 decisive pairs,
 including close-up faces, where the worst identity glitches were actually std
 takes; the earlier "fast is unusable" verdict traced back to bad prompting,
@@ -128,6 +156,56 @@ scenes, add that the location is otherwise completely empty — crowd creep is
 real, extra onlookers materialize in regenerated scenes, and cleaning them out
 of the start frame isn't enough; the ban has to be in the video prompt.
 
+**Never write "slow", "slowly", "gently" or "subtle" ANYWHERE in a clip
+prompt — not negated ("no slow motion"), not camera-scoped ("only the
+camera moves slowly").** The model reads tokens, not grammar; any slowness
+word drags the whole scene into dreamy slow motion. Measured A/B/C on one
+shot (2026-07-23): current-language control 4.7 → slow-tokens-stripped 7.5
+→ active fast verbs 14.0 on the inter-frame motion meter. Speed comes from
+active verbs ("sprints", "bursts", "actions complete quickly"), never from
+prohibitions. Camera speed is best left unnamed. Relatedly, don't paint an
+action's climax into the START FRAME (frozen splinters stay frozen) —
+frames show the moment before; the clip performs the event. And give any
+on-screen transformation an explicit DIRECTION and irreversibility clause:
+"turning to glass" alone can play backwards (the amber drained OFF the
+fingertips, 2026-07-25); "begins at the fingertips, advances in one
+direction only toward the wrist; once turned it STAYS glass" played
+forward first try. A style line's ambient palette also bleeds into
+wardrobe ("muted grey world" → tattered grey dresses on the glowing
+characters) — lock important costumes explicitly, in the frame prompt
+("in perfect condition, nothing torn or tattered") and the clip prompt
+("her dress stays clean and intact").
+
+A shared character descriptor (the GIRL/HER/SLATE constant every frame
+reuses) must NEVER contain a facial expression, energy state, or
+COSTUME STATE — "tired kind face" kept the girl exhausted in all 28 shots
+including the rested finale; "warm amused smile" gave the queen one
+identical smile for a whole film (both 2026-07-25); "black-and-steel
+plate armor" in the Conqueror's constant meant he could never undress,
+flattening a whole taming arc (2026-07-26 — fixed by moving armor to a
+per-shot state that progresses: full plate → gauntlets off → shirt
+sleeves → doublet → plain shirt). Constants carry permanent identity
+(age, face, hair, build); each shot sets its own expression, and any
+wardrobe that ARCS is per-shot state, not constant.
+
+Face distortion scales with the FACE COUNT, not just resolution
+(director's hypothesis, confirmed across the I Am Peace pilots
+2026-07-27): detail seems to be budgeted across every face in frame, so
+a small protagonist face among thirty soldier faces distorts while the
+same face in a two-shot stays clean — even a huge background crowd is
+fine if HER face is large. Risk ≈ faces ÷ protagonist-face-pixels.
+Fixes, in order: 720p for the shot; frame tighter; or make the extras
+faceless (helmets, visors, backlighting) — which often serves the
+staging anyway.
+
+Accidental lip-sync, the free kind: clips are prompted "no lips move" and
+run mute under the track — but when a shot's staging IS speech (a rant, a
+shout), the model animates the mouth anyway, and an angry-cadence mouth
+can land startlingly close to the lyric (Steve's parking-lot rant,
+2026-07-26). For sung lines that are diegetic speech, stage the mouth's
+emotional tempo instead of fighting it; true lip-sync via --audio refs
+still isn't worth it on visible mouths (dubbing law above).
+
 Beyond the locks: describe behavior rather than emotion ("both are laughing",
 not "cheerfully") because mood words lose to the model's default stern face;
 give any directional composition an explicit axis ("oldest on the left");
@@ -141,6 +219,32 @@ check whether that character's anchor was actually passed before blaming the
 model; and don't include a character's lock text in shots they aren't in, or
 the model will summon them.
 
+Summoning generalizes beyond locks — any people-word or genre-word anywhere
+in the prompt can cast: "real child actors" in a STYLE line summoned a
+boy+girl pair into five must-be-empty shots, "wildlife documentary" style
+words rendered a fake broadcaster watermark, and "seated at the head of a
+long table" grew four henchmen into a character PORTRAIT (2026-07-25/27/29).
+Empty locations and solo portraits need "completely alone — no other people
+anywhere in frame" explicitly, and style lines for empty shots need their
+people-words stripped. Related failure families, each with a proven fix:
+**celebrity drift** — a "distinguished villain" brief cast a literal
+recognizable actor, which rides the anchor into every frame and courts the
+likeness filter; describe constant DISTINGUISHING features instead of vibes
+("crooked once-broken nose, sandy-ginger hair"). **Prop-ification** — nouns
+describing the artifact become physical props: "painting" renders as a
+framed gallery painting on a wall, "a plain black closing card" as a card
+lying on a table, "unsigned" as a painted signature reading "Unsigned"; the
+fix is full-bleed wording ("filling the entire frame edge to edge, no
+frame, no mat, no table"). **Tiny faces** — anchor refs SCRAMBLE faces
+below roughly portrait scale (a ~100px figure came back face-painted twice);
+for small figures drop the ref and describe the face in words. And geometry
+needs stating inversion-proof: the model flipped "bursting inward" to
+outward until the prompt gave the camera's room, the subject's side, and
+the travel direction three different ways; "two tiny riders" became
+hobbit-sized people until "ADULT women, small only because they are far
+away"; pursuit shots want depth staging (pursuers twenty paces back,
+charging TOWARD camera), not adjacency.
+
 ## Voices, dubbing, and QC
 
 Voice samples live in `anchors/voice/`, one per character *per register* — a
@@ -151,7 +255,12 @@ trusting it; a bad reference faithfully reproduces the bad voice.
 
 Designing voices, every adjective in the prompt is taken **literally** —
 "slightly breathless" produced an airy sing-song lilt, and "teenage boy +
-playful" skewed childlike. Differentiate same-demographic characters by pitch
+playful" skewed childlike. Affect words set the voice's **permanent resting
+state**, not a mode it can visit: "shouts key words with bravado" was shouty
+in every line including the quiet ones, and "compassion worn down to weary
+calm" was rundown everywhere (both 2026-07-27). Brief the RESTING state
+("laid-back, casual") and let emphasis come from the script's own
+capitalization and punctuation. Differentiate same-demographic characters by pitch
 and tempo ("light quick tenor, faster than his friends"), not by adjectives,
 or they converge. Always append "clean close-mic studio recording" or previews
 come back lo-fi, and audition all three previews a prompt returns, not just
@@ -163,10 +272,32 @@ pitch stats but expect surprises: fictional-age logic beats timbre logic (a
 147 Hz "villain" voice won a ten-year-old character over every deep
 candidate).
 
-Know that one `--audio` reference gets applied to every speaker in the shot —
-Seedance doesn't map voices to characters. For multi-speaker shots, either
-concatenate the TTS lines into one mp3 and say "the first line is spoken by X,
-the second by Y", or go reference-less and fix voices in the dub pass.
+Multi-speaker shots: pass one `--audio` ref per speaker (Seedance accepts up
+to 3) and assign them in the prompt by order — "his voice matching the FIRST
+audio reference … the SECOND audio reference". Verified 2026-07-29 on a
+three-speaker shot: distinct voices, correct assignment, accurate lip sync,
+first take (see PROJECT_LOG). With a single ref, that one voice gets applied
+to every speaker, so either use the per-speaker form or concatenate the TTS
+lines into one mp3 and say "the first line is spoken by X, the second by Y".
+Going reference-less to "fix it in the dub" is the worst option — dub-era
+clips read visibly worse and directors flag them instantly.
+
+An audio ref pins timbre and identity but NOT accent. Seedance's house prior
+for cocky or dramatic delivery is British, and it will happily drift there
+over an American reference; two re-rolls of one three-speaker shot each came
+back with a *different* speaker gone British. Every dialogue prompt needs
+explicit accent language per speaker ("relaxed dry modern AMERICAN accent —
+never British"), on top of the refs. Splicing across takes is tempting when
+one voice keeps failing, but know its real boundary: cutting WITHIN a take
+(excising a mid-take pause, interleaving a flash-cut) works great, and
+splicing works when the clip has natural internal cuts to hide the seams —
+but Frankensteining different GENERATIONS of one continuous scene mostly
+reads as broken, because takes drift in set, light, and blocking (one
+attempt cut to a reaction addressed to an empty chair; the chained-frame
+retry locked the characters but invented a whole different arcade behind
+them). When a continuous multi-speaker shot fails on one voice, the better
+odds are another full roll with the accent locks tightened — per-take seed
+luck is real, and roll three of ours came back clean.
 
 Dubbing itself only works when the lips aren't visible: off-screen lines,
 telepathy, recordings, mouthless creatures. Even speech-to-speech conversion
@@ -178,7 +309,13 @@ timestamps, tempo-fit and volume-match it, and lay it over the demucs
 instrumental stem. Dub candidates are cheap — generate several and A/B by ear:
 a seed_audio clone (~0.3 credits) plus two or three ElevenLabs takes. Don't
 assume the fancier tool wins; the cheap clone has beaten ElevenLabs
-head-to-head. And know what speech-to-speech preserves: the original
+head-to-head. seed_audio is also the working fallback when the ElevenLabs
+character quota runs dry mid-project (TTS 401s that look like auth errors
+are quota): slice a ~20s reference from already-TTS'd lines and seed_audio
+speaks NEW lines in that voice. But QC every seed_audio line individually —
+observed failure modes include a hallucinated extra sentence appended after
+the script, 6s of leading silence, and a take reading 50% slower than its
+sibling (2026-07-29); silencedetect each output and script-match it. And know what speech-to-speech preserves: the original
 performance's *prosody* — ideal when the read was good but the voice was
 wrong, useless when the read itself was the problem (a squeaky take stays
 squeaky in a deeper voice; a scream keeps its screech — use TTS mode or
@@ -187,6 +324,17 @@ transplant a better take instead).
 Whisper-transcribe every dialogue clip against the script as QC — screams and
 short trailing commands are what drop most often, and they're better fixed by
 overlaying the TTS line than by re-rolling the clip.
+
+For song-lyric captions, trust Whisper's word times only in verses. In
+repetitive sections (refrains, ooh-runs, repeated hooks) whisper-small
+HALLUCINATES: it invents whole repeated verses that aren't sung, stretches
+words across 20-second gaps, and stamps entire phrases at one zero-duration
+timestamp (Lucky, 2026-07-25 — it conjured a second "cream of the crop"
+verse and heard words in wordless vocal runs). Symptoms: identical from/to
+times on consecutive words, or one word spanning 5+ seconds. Fix: re-time
+those stretches with `listen.py` (Gemini) on 20-50s windows, asking for
+per-line offsets — and when the two ears disagree, ask Gemini a pointed
+yes/no question about the disputed words rather than a re-transcription.
 
 <details>
 <summary>ElevenLabs &amp; voice-reference recipes</summary>
@@ -229,7 +377,12 @@ than "a song".
 Ambience is what glues cuts into scenes: one steady bed per location, living
 in the assembler. Generate beds with ElevenLabs sound-generation as 22-second
 loops, asking for pure texture ("steady seamless loop, no sudden events") and
-naming what you *don't* want — grassland prompts default to crickets. Then EQ
+naming what you *don't* want — grassland prompts default to crickets. Never
+prompt a bed by its quietness: "quiet room tone" / "hushed" prompts come back
+near-silent (dead, -45 to -69 LUFS raw) almost every time — six failures
+across two projects in one day (2026-07-27). Prompt the one continuous sound
+the room DOES make (a crackling hearth, wind at a leaded window, a ticking
+clock) and mix it low instead. Then EQ
 them (high-pass 100 Hz, low-pass 7 kHz, which also removes ElevenLabs' baked-in
 high-frequency whine), crossfade-stitch to five minutes, and normalize.
 
@@ -243,13 +396,23 @@ mechanical drone — regenerate or drop it. A `-inf` loudness measurement is
 that failure announcing itself.
 
 The mix itself is three steps. Normalize every stem to a common -30 LUFS.
-Measure the **speech anchor** — integrated LUFS of the concatenated dialogue
-lines alone, never of the whole film. (Whole-film LUFS is diluted by silent
+Also measure each cast member's concatenated lines SEPARATELY, not just the
+pooled anchor: TTS voices land at wildly different levels (a one-line
+character came in 12dB under the narrator, 2026-07-27 — inaudible in the
+mix, invisible in the pooled number), and a character with one line has no
+other takes to average against; an in-file gain before mixing is the whole
+fix. Measure the **speech anchor** — integrated LUFS of the concatenated
+dialogue lines alone, never of the whole film. (Whole-film LUFS is diluted by silent
 holds; that dilution actually places beds *quieter*, not louder — we once
 blamed it for loud music and had the sign backwards. Speech-only measurement
 buys predictability, not a level fix.) Then place music about 15dB under the
 anchor and ambience about 16, expecting the mixes that sound right to run
-nearer 18–22 under during dialogue.
+nearer 18–22 under during dialogue. Two more padding/fade traps from the
+first full-length dialogue film (2026-07-28): loudnorm on a dialogue CLIP
+counts its silent padding, so clip speech normalizes ~2dB under the VO
+anchor — target ~-17.5 against a -19.5 anchor to compensate; and a music
+span that runs to end-of-film must skip its own span fade-out or it
+double-fades with the master fade and dies early.
 
 What actually makes music drown dialogue, in order of impact: (1) **no
 ducking** — the single biggest fix. A statically-placed bed at even a correct
@@ -273,7 +436,11 @@ fault reports pattern-complete: it once found a real whine (spectrum-verified,
 a +18dB narrowband spike) and then claimed the same whine in beds that
 measure clean. Treat its findings as leads and confirm with an FFT/ebur128
 measurement before mass-applying a fix — audibility and level questions are
-measurements, not listening questions.
+measurements, not listening questions. Accent verdicts are the same story:
+Gemini passed a plainly British line as "General American" (twice, with
+confident vowel-by-vowel analysis). Use it for transcripts, voice-presence,
+and stutter checks; accents and casting-level judgments belong to the
+director's ear, full stop.
 
 ## Batches and money
 
@@ -295,7 +462,13 @@ A client-side failure is not a job failure: `--wait` can drop while the job
 finishes server-side and bills anyway, so check `higgsfield generate list
 --json` before resubmitting — completed jobs download free from their
 result_url. An HTTP 503 or "no response received" at submission usually means
-the job was never created — check the list to be sure, then just retry. And
+the job was never created — check the list to be sure, then just retry.
+Instant "no response received" across a whole concurrent batch means your
+REFERENCE PAYLOADS are too big: multi-megabyte 2k PNGs fail under concurrent
+submission while succeeding serially (measured 16/16 fail → 8/8 pass,
+2026-07-28). Downscale refs before batching — 1280px start frames and 1024px
+anchors (~1.7MB) submit cleanly at full worker count, and 480p/720p output
+loses nothing from them. Keep the 2k originals for stills and reshoots. And
 when a whole tail of a batch suddenly fails, check
 `higgsfield account status` before debugging anything; it's usually just
 credits running out mid-batch.
@@ -325,6 +498,49 @@ far higher bitrate than a true-480p upload gets on the stingy H.264 ladder — s
 the SAME source looks cleaner. Free, uniform, no per-clip jobs. Make the master
 FILE itself high-bitrate (CRF ~16 + fat maxrate) or YT sees low-bitrate 1440p and
 throttles anyway. Held stills sourced from 2k PNGs are natively sharp at 1440p.
+
+## Festivals
+
+The AI-festival world is small (~30–40 active fests) and curation beats
+search: FilmFreeway has no AI category, so keyword search both misses and
+over-matches. Vet each fest on its own page; the tells that separate real
+festivals from laurel mills are a physical venue, named humans, and
+selective curation on one side — versus dozens of paid categories, monthly
+"editions," pay-for-trophy ($100+) and paid-feedback upsells on the other.
+Read the review pages: real fests have winners describing screenings; mills
+have winners describing laurels. The inverted-economics fests (free entry,
+grants paid TO selected filmmakers — e.g. Busan's Cinema Center fest) are
+the strongest legitimacy signal there is. Most *general* festivals are a
+trap: many now carry explicit no-AI clauses, and fees are non-refundable —
+read the AI policy before paying anyone.
+
+The deliverables kit, once per film: a sub-10:00 festival cut (10 minutes is
+the commonest ceiling; cut it with the director row-by-row — see the v20
+postmortem for the trim workflow), the 1440p master (same resolution trick
+as the YouTube section), a trailer that is not just the first two minutes of
+the film, stills ≥1920×1080 (one per era/act), a landscape cover and a 2:3
+poster, a ~90-word and ~150-word synopsis, a third-person director bio (fests
+paste it into programs verbatim), a first-person director's statement (the
+WHY, not a synopsis rehash — the director writes these two personally), and
+a one-page **production journal PDF** naming every AI tool honestly — several
+fests hard-require it, and it's the natural home for repo/press/reception
+links that FilmFreeway has no fields for (its only slots: one Website field,
+News & Reviews for arbitrary article links — put the Reddit reception there —
+and Files & Attachments for the PDF).
+
+Mechanics: one FilmFreeway project, one live screener — updating the file
+propagates to pending submissions, so alternate cuts need separate projects
+(or separate portals: Runway runs its own). Don't buy the CineSend DCP
+upsell at submission time — nobody needs a DCP until *selection*, and
+DCP-o-matic builds one free overnight (2K flat, 24fps native — which our
+films already are). Check premiere clauses before paying: prior online
+posting killed nothing on the AI circuit we vetted, but each fest decides.
+Some fests require an on-screen "made with AI" notice in the film itself —
+check before mastering, it's a credits card. Awards are mostly laurels;
+attend in person only when the room is worth more than the trophy (the fest
+where your own toolchain's makers are on panels; the one announcing a
+Cannes-pipeline advancement). And during revision loops, only re-encode the
+480p preview — the master gets built once, after the director signs off.
 
 ## Content filters
 

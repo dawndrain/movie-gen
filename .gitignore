@@ -59,6 +59,10 @@ node_modules/
 .whisper/
 
 # adaptations of copyrighted works — kept local, never committed
+ars_longa/
+goddess/
+rabbit_hole/
+whispering_earring/
 other_movies/mewtwo/
 other_movies/animorphs/
 other_movies/animorphs_david/
@@ -73,3 +77,4 @@ other_movies/homo_sapien/animatic.py
 
 # curated showcase assets are the exception to the media bans
 !docs/**
+long_game/submission_kit/dawns_info.md
