@@ -1,0 +1,47 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>The Long Game — Production Journal</title>
+<style>
+  @page { size: letter; margin: 1in; }
+  body { font: 11pt/1.55 Georgia, serif; color: #1a1a1a; max-width: 6.5in; margin: 0 auto; }
+  h1 { font-size: 20pt; margin: 0 0 2pt; letter-spacing: .02em; }
+  .sub { color: #666; margin: 0 0 18pt; font-size: 10.5pt; }
+  h2 { font-size: 12.5pt; margin: 16pt 0 6pt; border-bottom: 1px solid #ccc; padding-bottom: 2pt; }
+  ol { padding-left: 1.2em; } li { margin-bottom: 7pt; }
+  .facts td { padding: 1pt 14pt 1pt 0; vertical-align: top; font-size: 10.5pt; }
+  .facts td:first-child { color: #666; white-space: nowrap; }
+  a { color: #8a5a00; text-decoration: none; }
+  .links li { margin-bottom: 3pt; }
+  .foot { margin-top: 20pt; color: #666; font-size: 9.5pt; border-top: 1px solid #ccc; padding-top: 6pt; }
+</style></head><body>
+
+<h1>THE LONG GAME</h1>
+<p class="sub">Production Journal — AI tools disclosure &nbsp;·&nbsp; Dawn Drain, director &nbsp;·&nbsp; 2026 &nbsp;·&nbsp; 9:53 (festival cut) / 11:24 (director's cut)</p>
+
+<table class="facts">
+  <tr><td>Format</td><td>AI-generated narrative short · Comedy / Sci-Fi · English · USA</td></tr>
+  <tr><td>Scope of AI use</td><td>All imagery and all voices are generated; story, direction, editing, and every creative decision are human. No live-action footage.</td></tr>
+</table>
+
+<h2>Pipeline</h2>
+<ol>
+  <li><b>Script &amp; story</b> — developed by the filmmaker in collaboration with Anthropic's Claude; all creative decisions human-directed.</li>
+  <li><b>Image generation — Nano Banana Pro</b> — character anchor portraits (one per character per age), location plates, and a start frame for every shot in the film, art-directed through iterative prompting.</li>
+  <li><b>Video &amp; voice generation — Seedance 2.0</b> — every clip generated from its start frame plus character anchors; multiple takes with human QC selection (~80 final clips). Character voices originated as Seedance performances; the strongest takes were reused as audio references to keep each voice consistent across later shots. (ElevenLabs was used for early voice experiments that did not reach the final film.)</li>
+  <li><b>Music &amp; ambience — Sonilo</b> — era-specific score cues and ambience beds generated to brief.</li>
+  <li><b>Assembly</b> — editing, trims, music/ambience mixing, and color handled in a scripted ffmpeg pipeline, written with Claude Code and operated under the filmmaker's direction.</li>
+</ol>
+
+<h2>Rights &amp; likeness</h2>
+<p>No real person's face or voice appears or was cloned; all characters are synthetic and all voices were generated, not recorded or converted from any real individual. All generated assets comply with the respective tools' terms of service. All music and sound is generated; no third-party copyrighted material appears in the film.</p>
+
+<h2>The production, in public</h2>
+<ul class="links">
+  <li><b>Cast, voices &amp; start frames (visual production log):</b> <a href="https://dawndrain.github.io/movie-gen/long_game/">dawndrain.github.io/movie-gen/long_game</a></li>
+  <li><b>Full pipeline &amp; tooling (open source):</b> <a href="https://github.com/dawndrain/movie-gen">github.com/dawndrain/movie-gen</a></li>
+  <li><b>Director's production writeup:</b> <a href="https://dawndrain.notion.site/Making-AI-Movies-39cbb81dad798077b43adcd96e3ebe75">"Making AI Movies" (Notion)</a></li>
+  <li><b>Reception:</b> <a href="https://www.reddit.com/r/aivideo/comments/1v5yvpy/the_long_game_10min_short_made_with_seedance_2/">r/aivideo — 50,000 views in its first days</a> (July 2026)</li>
+</ul>
+
+<p class="foot">Prepared July 2026 for festival submission. Contact: dawndrain95@gmail.com</p>
+
+</body></html>

@@ -1,0 +1,212 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>The Long Game — Lever 1 trim review</title>
+<style>
+body { background:#111; color:#ddd; font:15px/1.5 -apple-system, sans-serif; max-width:1100px; margin:2em auto; padding:0 1em; }
+h1 { font-size:1.4em; } .sub { color:#999; }
+.row { border-top:1px solid #333; padding:1.2em 0; }
+.head { display:flex; justify-content:space-between; align-items:baseline; gap:1em; }
+.trim { color:#e8b34a; white-space:nowrap; }
+.dlg { color:#9ab; margin:.3em 0; } .note { color:#888; font-style:italic; margin:.2em 0; }
+.pair { display:flex; gap:1em; } figure { margin:0; flex:1; }
+figcaption { color:#777; text-transform:uppercase; font-size:.8em; letter-spacing:.1em; margin-bottom:.3em; }
+video { width:100%; background:#000; border-radius:6px; }
+#total { position:sticky; top:0; background:#111; padding:.6em 0; border-bottom:1px solid #333; font-size:1.1em; z-index:2; }
+#total b { color:#e8b34a; }
+</style></head><body>
+<h1>The Long Game — Lever 1 dead-air trims</h1>
+<p class="sub">Current vs proposed for each clip. Untick any trim you don't like — the total updates.
+These are the small per-clip air trims only; whole-beat cuts are decided separately.</p>
+<div id="total"></div>
+
+<section class="row" data-save="1.2">
+  <div class="head">
+    <label><input type="checkbox" checked onchange="tally()"> <b>b1_wake5</b> — Day Zero (respawn frame)</label>
+    <span class="trim">head −1.2s · saves 1.2s</span>
+  </div>
+  <p class="dlg">MOM (O.S.): &quot;Bren?... Bren! Isa has the flux again...&quot;</p>
+  <p class="note">Silent lie-there before Mom&#x27;s line; keeps ~1.1s of waking.</p>
+  <div class="pair">
+    <figure><figcaption>current</figcaption><video src="outputs/video11/b1_wake5.mp4" controls preload="metadata"></video></figure>
+    <figure><figcaption>trimmed</figcaption><video src="outputs/trim_review/b1_wake5_trimmed.mp4" controls preload="metadata"></video></figure>
+  </div>
+</section>
+<section class="row" data-save="0.8">
+  <div class="head">
+    <label><input type="checkbox" checked onchange="tally()"> <b>b5_afterlife2</b> — First death</label>
+    <span class="trim">head −0.8s · saves 0.8s</span>
+  </div>
+  <p class="dlg">MOM: &quot;Hush now. Things will be better for you in the afterlife.&quot;</p>
+  
+  <div class="pair">
+    <figure><figcaption>current</figcaption><video src="outputs/video6/b5_afterlife2.mp4" controls preload="metadata"></video></figure>
+    <figure><figcaption>trimmed</figcaption><video src="outputs/trim_review/b5_afterlife2_trimmed.mp4" controls preload="metadata"></video></figure>
+  </div>
+</section>
+<section class="row" data-save="0.7">
+  <div class="head">
+    <label><input type="checkbox" checked onchange="tally()"> <b>b16_cure3</b> — Fine. FINE.</label>
+    <span class="trim">head −0.7s · saves 0.7s</span>
+  </div>
+  <p class="dlg">CASS: &quot;The flux, yeah? I&#x27;ll get you a cure for the flux.&quot;</p>
+  
+  <div class="pair">
+    <figure><figcaption>current</figcaption><video src="outputs/video6/b16_cure3.mp4" controls preload="metadata"></video></figure>
+    <figure><figcaption>trimmed</figcaption><video src="outputs/trim_review/b16_cure3_trimmed.mp4" controls preload="metadata"></video></figure>
+  </div>
+</section>
+<section class="row" data-save="1.3">
+  <div class="head">
+    <label><input type="checkbox" checked onchange="tally()"> <b>b20_solemn2</b> — The gesture graduates</label>
+    <span class="trim">head −0.9s, tail −0.4s · saves 1.3s</span>
+  </div>
+  <p class="dlg">(no dialogue — the seed shot)</p>
+  <p class="note">Keeps the gesture itself untouched.</p>
+  <div class="pair">
+    <figure><figcaption>current</figcaption><video src="outputs/video5/b20_solemn2.mp4" controls preload="metadata"></video></figure>
+    <figure><figcaption>trimmed</figcaption><video src="outputs/trim_review/b20_solemn2_trimmed.mp4" controls preload="metadata"></video></figure>
+  </div>
+</section>
+<section class="row" data-save="1.2">
+  <div class="head">
+    <label><input type="checkbox" checked onchange="tally()"> <b>b15_five_lives</b> — Maybe five lives</label>
+    <span class="trim">tail −1.2s · saves 1.2s</span>
+  </div>
+  <p class="dlg">CASS: &quot;...Maybe five lives.&quot;</p>
+  <p class="note">Cuts straight to the w3 respawn on the punchline.</p>
+  <div class="pair">
+    <figure><figcaption>current</figcaption><video src="outputs/trim_review/b15_five_lives_current.mp4" controls preload="metadata"></video></figure>
+    <figure><figcaption>trimmed</figcaption><video src="outputs/trim_review/b15_five_lives_trimmed.mp4" controls preload="metadata"></video></figure>
+  </div>
+</section>
+<section class="row" data-save="1.2">
+  <div class="head">
+    <label><input type="checkbox" checked onchange="tally()"> <b>w3d</b> — Respawn #4 — the yoke</label>
+    <span class="trim">tail −1.2s · saves 1.2s</span>
+  </div>
+  <p class="dlg">MOM (O.S.): &quot;Water.&quot;  (Yoke drops in. Wheeze.)</p>
+  <p class="note">Lands the wheeze, drops the dead air after.</p>
+  <div class="pair">
+    <figure><figcaption>current</figcaption><video src="outputs/video10/w3d.mp4" controls preload="metadata"></video></figure>
+    <figure><figcaption>trimmed</figcaption><video src="outputs/trim_review/w3d_trimmed.mp4" controls preload="metadata"></video></figure>
+  </div>
+</section>
+<section class="row" data-save="1.8">
+  <div class="head">
+    <label><input type="checkbox" checked onchange="tally()"> <b>r4_boil3</b> — You need to BOIL it</label>
+    <span class="trim">tail −1.8s · saves 1.8s</span>
+  </div>
+  <p class="dlg">WOMAN: &quot;Why would I boil water?&quot;</p>
+  <p class="note">Keeps a beat of Cass&#x27;s defeated reaction, not all of it.</p>
+  <div class="pair">
+    <figure><figcaption>current</figcaption><video src="outputs/video9/r4_boil3.mp4" controls preload="metadata"></video></figure>
+    <figure><figcaption>trimmed</figcaption><video src="outputs/trim_review/r4_boil3_trimmed.mp4" controls preload="metadata"></video></figure>
+  </div>
+</section>
+<section class="row" data-save="1.5">
+  <div class="head">
+    <label><input type="checkbox" checked onchange="tally()"> <b>r6_scroll</b> — C&#x27;Ass</label>
+    <span class="trim">head −1.5s · saves 1.5s</span>
+  </div>
+  <p class="dlg">SCROLL + CASS: &quot;...I need to take a bath.&quot;</p>
+  <p class="note">Still leaves ~2.2s of silent reading before the reveal.</p>
+  <div class="pair">
+    <figure><figcaption>current</figcaption><video src="outputs/video3/r6_scroll.mp4" controls preload="metadata"></video></figure>
+    <figure><figcaption>trimmed</figcaption><video src="outputs/trim_review/r6_scroll_trimmed.mp4" controls preload="metadata"></video></figure>
+  </div>
+</section>
+<section class="row" data-save="1.8">
+  <div class="head">
+    <label><input type="checkbox" checked onchange="tally()"> <b>r13_sweet3</b> — Pretty sweet</label>
+    <span class="trim">head −1.8s · saves 1.8s</span>
+  </div>
+  <p class="dlg">CASS: &quot;Things are going to be pretty sweet in the next life.&quot;</p>
+  
+  <div class="pair">
+    <figure><figcaption>current</figcaption><video src="outputs/video7/r13_sweet3.mp4" controls preload="metadata"></video></figure>
+    <figure><figcaption>trimmed</figcaption><video src="outputs/trim_review/r13_sweet3_trimmed.mp4" controls preload="metadata"></video></figure>
+  </div>
+</section>
+<section class="row" data-save="0.9">
+  <div class="head">
+    <label><input type="checkbox" checked onchange="tally()"> <b>n1_bridge2</b> — Fifty, and a spotless record</label>
+    <span class="trim">head −0.9s · saves 0.9s</span>
+  </div>
+  <p class="dlg">CASS: &quot;Fifty years old. Ten till the gate...&quot;</p>
+  
+  <div class="pair">
+    <figure><figcaption>current</figcaption><video src="outputs/video19/n1_bridge2.mp4" controls preload="metadata"></video></figure>
+    <figure><figcaption>trimmed</figcaption><video src="outputs/trim_review/n1_bridge2_trimmed.mp4" controls preload="metadata"></video></figure>
+  </div>
+</section>
+<section class="row" data-save="1.1">
+  <div class="head">
+    <label><input type="checkbox" checked onchange="tally()"> <b>m1_wake2</b> — 1926</label>
+    <span class="trim">head −1.1s · saves 1.1s</span>
+  </div>
+  <p class="dlg">CASS: &quot;Electric light. Oh, we are CLOSE to home.&quot;</p>
+  
+  <div class="pair">
+    <figure><figcaption>current</figcaption><video src="outputs/video5/m1_wake2.mp4" controls preload="metadata"></video></figure>
+    <figure><figcaption>trimmed</figcaption><video src="outputs/trim_review/m1_wake2_trimmed.mp4" controls preload="metadata"></video></figure>
+  </div>
+</section>
+<section class="row" data-save="0.8">
+  <div class="head">
+    <label><input type="checkbox" checked onchange="tally()"> <b>p4_exit4</b> — The staff door</label>
+    <span class="trim">head −0.8s · saves 0.8s</span>
+  </div>
+  <p class="dlg">CASS: &quot;Five lifetimes. Every chore, every gate...&quot;</p>
+  <p class="note">The widow&#x27;s window nod stays intact.</p>
+  <div class="pair">
+    <figure><figcaption>current</figcaption><video src="outputs/video19/p4_exit4.mp4" controls preload="metadata"></video></figure>
+    <figure><figcaption>trimmed</figcaption><video src="outputs/trim_review/p4_exit4_trimmed.mp4" controls preload="metadata"></video></figure>
+  </div>
+</section>
+<section class="row" data-save="0.5">
+  <div class="head">
+    <label><input type="checkbox" checked onchange="tally()"> <b>m5_feet2</b> — Iris</label>
+    <span class="trim">tail −0.5s · saves 0.5s</span>
+  </div>
+  <p class="dlg">IRIS: &quot;Feet. Honestly. Where were you raised — a mud hut?&quot;</p>
+  
+  <div class="pair">
+    <figure><figcaption>current</figcaption><video src="outputs/video7/m5_feet2.mp4" controls preload="metadata"></video></figure>
+    <figure><figcaption>trimmed</figcaption><video src="outputs/trim_review/m5_feet2_trimmed.mp4" controls preload="metadata"></video></figure>
+  </div>
+</section>
+<section class="row" data-save="1.5">
+  <div class="head">
+    <label><input type="checkbox" checked onchange="tally()"> <b>m7_obit</b> — Four plain lines</label>
+    <span class="trim">tail −1.5s · saves 1.5s</span>
+  </div>
+  <p class="dlg">CASS (whisper): &quot;Beloved wife of—&quot;</p>
+  <p class="note">Deliberately conservative: still 1.4s of hand-on-the-page grief.</p>
+  <div class="pair">
+    <figure><figcaption>current</figcaption><video src="outputs/video4/m7_obit.mp4" controls preload="metadata"></video></figure>
+    <figure><figcaption>trimmed</figcaption><video src="outputs/trim_review/m7_obit_trimmed.mp4" controls preload="metadata"></video></figure>
+  </div>
+</section>
+<section class="row" data-save="0.8">
+  <div class="head">
+    <label><input type="checkbox" checked onchange="tally()"> <b>q7b_consider</b> — Considering attempt four</label>
+    <span class="trim">tail −0.8s · saves 0.8s</span>
+  </div>
+  <p class="dlg">CASS: &quot;Maybe I&#x27;m home. ...Maybe I&#x27;m five levels deep.&quot;</p>
+  <p class="note">Keeps most of the raised-hands hold before the knock.</p>
+  <div class="pair">
+    <figure><figcaption>current</figcaption><video src="outputs/trim_review/q7b_consider_current.mp4" controls preload="metadata"></video></figure>
+    <figure><figcaption>trimmed</figcaption><video src="outputs/trim_review/q7b_consider_trimmed.mp4" controls preload="metadata"></video></figure>
+  </div>
+</section>
+<script>
+function tally() {
+  let t = 0, n = 0;
+  document.querySelectorAll('.row').forEach(r => {
+    if (r.querySelector('input').checked) { t += parseFloat(r.dataset.save); n++; }
+  });
+  document.getElementById('total').innerHTML =
+    `<b>${t.toFixed(1)}s</b> saved from ${n} of 15 trims`;
+}
+tally();
+</script>
+</body></html>
