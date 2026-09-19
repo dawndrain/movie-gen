@@ -1,0 +1,508 @@
+<title>Antimemetics Dossier</title>
+<style>
+  :root {
+    --ground: #EFF1EF;
+    --panel: #E6E9E6;
+    --ink: #1A1D1B;
+    --ink-soft: #4A514D;
+    --line: #C6CCC7;
+    --redact: #0C0D0C;
+    --redact-ink: #EFF1EF;
+    --green: #226B45;
+    --green-soft: #DCE9E0;
+    --gold: #96701F;
+    --blue: #2456A6;
+    --orange: #B34E1A;
+    --star: #96701F;
+  }
+  :root:not([data-theme="light"]) { }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #101312;
+      --panel: #181C1A;
+      --ink: #D8DED9;
+      --ink-soft: #97A29B;
+      --line: #2C332F;
+      --redact: #000000;
+      --redact-ink: #D8DED9;
+      --green: #63C58C;
+      --green-soft: #1B2B22;
+      --gold: #D9B45E;
+      --blue: #7FA9E8;
+      --orange: #E08A54;
+      --star: #D9B45E;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #101312;
+    --panel: #181C1A;
+    --ink: #D8DED9;
+    --ink-soft: #97A29B;
+    --line: #2C332F;
+    --redact: #000000;
+    --redact-ink: #D8DED9;
+    --green: #63C58C;
+    --green-soft: #1B2B22;
+    --gold: #D9B45E;
+    --blue: #7FA9E8;
+    --orange: #E08A54;
+    --star: #D9B45E;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: Charter, Georgia, 'Times New Roman', serif;
+    line-height: 1.55;
+    margin: 0;
+    padding: 0 20px 80px;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  .mono {
+    font-family: 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  header { padding: 56px 0 28px; border-bottom: 3px solid var(--ink); }
+  .filetag { color: var(--ink-soft); margin-bottom: 18px; display:flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;}
+  h1 {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.9rem, 5.6vw, 3.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    margin: 0 0 14px;
+    text-wrap: balance;
+  }
+  h1 .bar {
+    background: var(--redact);
+    color: var(--redact);
+    padding: 0 0.12em;
+    transition: color 240ms ease;
+  }
+  h1 .bar:hover { color: var(--redact-ink); }
+  @media (prefers-reduced-motion: reduce) { h1 .bar { transition: none; } }
+  .standfirst { font-size: 1.02rem; color: var(--ink-soft); max-width: 62ch; margin: 0; }
+  .standfirst strong { color: var(--ink); }
+
+  h2 {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    font-size: 1.25rem;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .sechead {
+    display: flex; align-items: baseline; gap: 14px;
+    border-bottom: 3px solid var(--ink);
+    padding: 54px 0 8px; margin-bottom: 22px;
+  }
+  .sechead .mono { color: var(--ink-soft); }
+  h3 {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 800;
+    font-size: 1.02rem;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    margin: 0 0 2px;
+  }
+  .role { color: var(--ink-soft); font-style: italic; margin: 0 0 10px; font-size: 0.95rem;}
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--redact);
+    padding: 18px 20px 16px;
+    margin-bottom: 18px;
+  }
+  .card p { margin: 0.55em 0; font-size: 0.95rem; }
+  .lbl { color: var(--green); font-weight: 700; margin-right: 0.4em; font-size: 0.7rem;}
+  .lbl.inv { color: var(--orange); }
+  .lbl.era { color: var(--blue); }
+  .lbl.vox { color: var(--gold); }
+  .cast-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .cast-grid .card { margin-bottom: 0; }
+  @media (max-width: 700px) { .cast-grid { grid-template-columns: 1fr; } }
+
+  q { font-style: italic; }
+  .note {
+    border-left: 4px solid var(--gold);
+    padding: 2px 0 2px 14px;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    margin: 18px 0;
+  }
+
+  .motifs { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .motifs li { display: flex; gap: 12px; align-items: baseline; font-size: 0.97rem; }
+  .swatch { flex: 0 0 auto; width: 13px; height: 13px; transform: translateY(1px); background: var(--ink); }
+  .sw-green { background: var(--green); } .sw-gold { background: var(--gold); }
+  .sw-blue { background: var(--blue); } .sw-black { background: var(--redact); border: 1px solid var(--line); }
+  .sw-white { background: var(--ground); border: 1px solid var(--ink-soft); }
+
+  .poster-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .poster-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .poster-grid { grid-template-columns: 1fr; } }
+  .poster {
+    background: var(--redact);
+    color: var(--redact-ink);
+    padding: 14px 15px 13px;
+    display: flex; flex-direction: column; gap: 6px;
+    min-height: 118px;
+  }
+  .poster .mono { color: var(--gold); letter-spacing: 0.12em;}
+  .poster b { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-transform: uppercase; font-size: 0.92rem; letter-spacing: 0.01em;}
+  .poster span { font-size: 0.85rem; opacity: 0.82; line-height: 1.4; }
+
+  ol.frames { list-style: none; margin: 0; padding: 0; counter-reset: fr var(--fr-start, 0); }
+  ol.frames li {
+    counter-increment: fr;
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.95rem;
+  }
+  ol.frames li::before {
+    content: counter(fr, decimal-leading-zero);
+    font-family: 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+    padding-top: 2px;
+  }
+  ol.frames li.star::before { color: var(--star); font-weight: 700; }
+  ol.frames b { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.88rem; }
+  ol.frames b::after { content: ""; }
+  .ch { color: var(--ink-soft); font-size: 0.78rem; font-family: 'SF Mono', Menlo, Consolas, monospace; }
+  .starmark { color: var(--star); }
+  .parthead {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 800; text-transform: uppercase; font-size: 0.95rem;
+    letter-spacing: 0.03em;
+    margin: 34px 0 4px;
+    display: flex; gap: 10px; align-items: baseline;
+  }
+  .parthead .mono { color: var(--ink-soft); }
+  footer { margin-top: 64px; border-top: 3px solid var(--ink); padding-top: 14px; color: var(--ink-soft); font-size: 0.85rem; }
+  a { color: var(--blue); }
+  a:focus-visible, h1 .bar:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+</style>
+
+<div class="wrap">
+<header>
+  <div class="filetag mono"><span>Film development dossier · source text CC BY-SA 3.0</span><span>videogen / antimemetics</span></div>
+  <h1>There Is <span class="bar" tabindex="0">No Antimemetics Division</span></h1>
+  <p class="standfirst">Adapting qntm's first-printing text — all 19 chapters, 58,703 words, pulled from the SCP wiki and archived in <strong>book/</strong>. Below: the cast as the text actually specifies it (quotes are canon; everything else is ours to invent), and 128 frame candidates in book order. Plot and script come later. Derivatives must stay CC BY-SA and credit qntm.</p>
+</header>
+
+<div class="sechead"><span class="mono">01</span><h2>Principals</h2></div>
+
+<div class="card">
+  <h3>Marion Wheeler <span style="font-weight:400">(née Hutchinson)</span></h3>
+  <p class="role">Chief of the Antimemetics Division. Fights a war she can't remember, loses everything including the memory of losing it — and comes back as the weapon.</p>
+  <p><span class="lbl mono">Canon</span> 49, <q>turning fifty this year and slowly greying, well on her way out of &lsquo;petite&rsquo; towards &lsquo;little old lady&rsquo;</q> (ch2). Shorter than everyone who matters. Light suit, sleeves rolled; needle mark inside the left wrist she keeps scratching; a smoker who never gets to smoke. The chalk-ghost portrait: <q>face framed with masses of hair</q> and <q>the thick, bright blue frames of her glasses</q> — the drawing's only color (ch14). Adam's memory: <q>tough, skilled, beautiful, sharp like a sapphire.</q> <q>She used to sing. All the time.</q> Young Hutchinson (~1990s): <q>steel-strong nerves and a mind like a laser</q>; <q>a faintly ethereal attitude… as if she's not standing on the same planet as everybody else.</q></p>
+  <p><span class="lbl inv mono">Invent</span> Face, hair color, eyes, ethnicity. Recommend wearing the blue glasses in the chief era too — her one canonical color, and a perfect anchor prop.</p>
+  <p><span class="lbl era mono">Eras</span> M1 field agent (~30) · M2 chief, 49 · M3 chalk ghost (white negative redrawn 5–10×/sec, blue frames) · M4 WILD LIGHT (<q>she flexes what could be wings</q> — a woman-shaped gold-white light).</p>
+  <p><span class="lbl vox mono">Voice</span> Low, dry, measured American; departmental calm describing cosmic horror; capable of sudden savagery. Props: her dead mother's lighter (she no longer remembers this), battered notebook, cheap blue ballpoint, the green hexagonal pill, a lethal fountain pen.</p>
+  <p><span class="lbl inv mono">Flag</span> Her ch2 cover-bio mentions <q>two boys in tow</q>; the marriage chapters show no children. Recommend dropping the boys.</p>
+</div>
+
+<div class="card">
+  <h3>Adam Wheeler</h3>
+  <p class="role">Concert violinist; the immune man (1-in-145,000 — <q>the mental equivalent of a thick layer of blubber</q>). The last free human, walking a possessed Earth to deliver the idea of his wife.</p>
+  <p><span class="lbl mono">Canon</span> The book's best-described character: at fifty, <q>lanky… an expensive dark suit, tailored to his build. He has angular features, thick, greying hair and rimless spectacles… discreet platinum jewellery: a wristwatch, cufflinks and a ring</q> (ch9). Born Henge, Derbyshire — <b>British accent</b>. Fastidious: keeps his concert jacket buttoned through an apocalypse, <q>the only part of the situation over which he still has firm control.</q> Interloper era: left hand missing first two fingers (<q>a mass of scar tissue</q>), migraine auras, ruined suit; a century-old heirloom violin, broken underfoot by his own conductor.</p>
+  <p><span class="lbl inv mono">Invent</span> Face detail; young-era coloring (dark hair, pre-grey).</p>
+  <p><span class="lbl era mono">Eras</span> A1 young touring violinist (~30, concert dress) · A2 fifty, tailored suit · A3 interloper (mangled left hand, sleeping bag, looted gun, brickphone).</p>
+  <p><span class="lbl vox mono">Voice</span> Warm, understated, educated-English; funny under stress — the register of a man apologizing for the end of the world (<q>Let him talk for too long,</q> after shooting a man).</p>
+</div>
+
+<div class="card">
+  <h3>Dr. Bartholomew &ldquo;Bart&rdquo; Hughes</h3>
+  <p class="role">The Foundation's best mind; killed in 2008, survives as an idea, spends a decade alone becoming a machine. Four forms — the film's biggest design brief.</p>
+  <p><span class="lbl mono">Canon</span> Human: <q>a very youthful fifty, short and skinny, with thick-lensed, thick-rimmed glasses and a flurry of wild, greying hair</q>; earlier, <q>his grin and thick glasses and baby face, looking like some kid dressed up as a Foundation researcher.</q> Germ: pale blue, worn <q>like a sleep mask</q>, tendrils behind the neck, one fake eyeball <q>four times the size</q> of a human's with <b>four pupils</b>. Organism: kilometre-scale, back <q>a glossy, moist black, mottled with green… like an ice cream scoop of liver taken from a human two kilometres tall</q>, one eye <q>tens of metres wide</q> with <q>a vivid pink iris, and four enormous, black pupils</q>; voice <q>like maddening static, a mosquito's whine in stereo</q>, ALL CAPS.</p>
+  <p><span class="lbl era mono">Eras</span> H1 human (2008) · H2 germ · H3 organism · H4 memory-self at the barbecue, in sunlight.</p>
+  <p><span class="lbl vox mono">Voice</span> Blunt, tactless, morbidly playful (<q>Special neutralization procedures</q>). His architecture is a character too: <q>sleek, white, plainly impregnable</q> — Hughes-white vs. the Foundation's Nineties wood-dark is the production-design axis.</p>
+</div>
+
+<div class="card">
+  <h3>Paul Kim</h3>
+  <p class="role">&ldquo;Junior researcher&rdquo; — a decade-plus veteran who can't remember it. The division's designated worrier; logs his own probable death before defending himself.</p>
+  <p><span class="lbl mono">Canon</span> None — weaponized: <q>Kim catches sight of a face in the mirrored surface and nearly falls over with shock, because it's a face he has never seen before, and it's apparently his own</q> (ch3). New Yorker; <q>too huge an intellect to specialise… a fusion of biochemistry and comparative literature… You spoke four languages.</q> Swiss Army knife on his keyring.</p>
+  <p><span class="lbl inv mono">Invent</span> Everything visual; Korean-American reads naturally from the name.</p>
+  <p><span class="lbl era mono">Eras</span> One anchor, two states — the second is <q>a being superficially resembling Paul Kim</q>, dead affect, knife held <q>as if it were a pencil or screwdriver.</q></p>
+</div>
+
+<div class="card">
+  <h3>O5-8 <span style="font-weight:400">(&ldquo;Brent&rdquo;)</span></h3>
+  <p class="role">Overseer. Amnesiac executive → dozy survivor led by the hand → the epilogue's hollowed confessor, asking SCP-055: <q>Do we deserve to be back?</q></p>
+  <p><span class="lbl mono">Canon</span> Deliberately withheld: <q>an O5 never looks like you imagine</q>; <q>strange-looking… very unlike what he expected.</q> Net worth <q>essentially infinite.</q> Invisible ward that eats bullets with <q>an earsplitting electronic shriek and a flash of luminous green light.</q> His limousine is <q>a gloss black armoured mechanoid</q> that stands up and walks.</p>
+  <p><span class="lbl inv mono">Invent</span> Cast someone subtly <i>off</i> — proportions or stillness slightly wrong — rather than describing wrongness in prompts.</p>
+</div>
+
+<div class="card">
+  <h3>SCP-3125</h3>
+  <p class="role">The antagonist. Never a body — an idea with a five-fingered silhouette, arriving from a higher, worse place.</p>
+  <p><span class="lbl mono">Canon</span> The diagram: <q>a mutated, fractally complex grasping hand with fivefold symmetry… five long human fingers pointing in five directions… a pentagonal opening which could be a mouth</q>, in green marker. The glyph వ — its unpronounceable name. The █ rectangle: carved on the ancient memorial, painted on mirrors by its cult, eating the film frame itself. On the possessed Earth: <q>the red-black eye socket at the horizon</q>, fixed; spider-scraper figures; <q>standing there. Like a human stands.</q> Death: <q>folds up, limb after branching limb winking out of existence.</q></p>
+  <p><span class="lbl vox mono">Voice</span> Mocking, personal, everywhere: <q>The eternal sole survivor. You don't deserve that kind of luck.</q></p>
+</div>
+
+<div class="card">
+  <h3>The Hostile's Faces</h3>
+  <p class="role">3125's human mouthpieces — three bodies, one design language: skinny twenty-something men, unwashed, wounded, grinning. Casting decision available: one actor plays all three.</p>
+  <p><span class="lbl mono">Canon</span> <b>&ldquo;Red&rdquo;</b> (ch11): <q>skinny, with discoloured, pale skin… dark rings around his eyes. It looks as if he hasn't slept in a year. He reeks</q>; surfaced, <q>grinning like a ventriloquist's puppet… a hole where a human should be.</q> <b>The rider</b> (ch12): <q>jeans, trainers, dirty brown hair… He's been shot… He's smiling</q>; <q>shoes are soaked in blood</q>; <q>Marion Wheeler! I owe you for the lake.</q> <b>The bleeding man</b> (ch17): <q>shirtless, and there is a deep, black pit in his clavicle… Fresh blood is still coming… which shouldn't be possible</q>; teleports closer between glances.</p>
+</div>
+
+<div class="card">
+  <h3>Daisy Ulrich</h3>
+  <p class="role">ω-0 &ldquo;Ará Orún&rdquo; operative; Adam's dead briefer, serving on as a guardian ghost. <q>We are the saints who guard! I will guard her!</q></p>
+  <p><span class="lbl mono">Canon</span> No body at all — a <q>synthesised, female</q> phone voice and handwriting on a blackboard. Anchored to the living world by Julia, a woman she knew for two days. Murdered mid-call: <q>a faint click, and then a dial tone.</q></p>
+  <p><span class="lbl inv mono">Decide</span> Whether she's ever embodied (noösphere scenes) or stays voice + handwriting. Voice casting matters more than any face here.</p>
+</div>
+
+<div class="sechead"><span class="mono">02</span><h2>Supporting</h2></div>
+<div class="cast-grid">
+  <div class="card">
+    <h3>Alastair Grey <span style="font-weight:400">(SCP-4739)</span></h3>
+    <p class="role">The kill agent nobody questions.</p>
+    <p><span class="lbl mono">Canon</span> <q>Male Caucasian business executive… The man's suit is sharp enough to cut. He wears a tie pin and a platinum wristwatch as big as a brick</q>; <q>Grey's white smile is a fixture.</q> No badge. Unmasked, visible <i>through</i> tables, walls, closed eyelids. Not sentient — loops your own phrases back (<q>Hell of a first day</q>). Dies, temporarily, in <q>a green snap of light.</q></p>
+  </div>
+  <div class="card">
+    <h3>Clay</h3>
+    <p class="role">The assistant who was never hired. Redaction incarnate.</p>
+    <p><span class="lbl mono">Canon</span> <q>Twenty-something, improbably youthful, like a teenager stuffed into one of his dad's business shirts. His haircut is barely regulation.</q> Tablet in hand, gun from nowhere, <q>face totally neutral now, like this is just how meetings go.</q> His tell: where does Clay even sit?</p>
+  </div>
+  <div class="card">
+    <h3>Dr. Lyn Patrick Marness</h3>
+    <p class="role">Founder of the Division — and the trap.</p>
+    <p><span class="lbl mono">Canon</span> 90+, <q>a tower of a man in his prime, two metres tall and built like a boxer</q>, now <q>crumpled up in bed like a dying spider.</q> Class-X reverses him on camera: <q>his sideburns are back.</q> Dies with spider pedipalps erupting from eye, trachea, abdomen. Two anchors: dying-90s and restored-50s.</p>
+  </div>
+  <div class="card">
+    <h3>Alex Gauss</h3>
+    <p class="role">Combat instructor, MTF leader.</p>
+    <p><span class="lbl mono">Canon</span> <q>Misleadingly stocky, perpetually unshaven… just shy of forty, and inarguably the most dangerous person on the Site.</q> Blunt, loyal; delivers the verdict on Adam with an un-Gauss-like soft smile: <q>He's the one.</q></p>
+  </div>
+  <div class="card">
+    <h3>Dr. Eli Moreno</h3>
+    <p class="role">The first-day casualty, unremembered by lunch.</p>
+    <p><span class="lbl mono">Canon</span> <q>A full head taller than Wheeler and half her age, with scraggly hair and exceedingly thick glasses.</q> Nervous, brilliant — deduces the Antimemetics War from a cold reception; reads hieroglyphs for fun. The only person who can see the thing on the memorial; it sees her back.</p>
+  </div>
+  <div class="card">
+    <h3>George Barsin</h3>
+    <p class="role">Anomalous Religious Expressions field agent. <q>They do cults.</q></p>
+    <p><span class="lbl mono">Canon</span> <q>Monolithic: nearly two metres tall and rectangular-shouldered, like a Bruce Timm cartoon. He is bald, bearded, and immaculately presented.</q> Argued that <q>a chat beats a fight</q>, and dies for it — his mythical shield failing <q>orange, crystalline</q> around him.</p>
+  </div>
+  <div class="card">
+    <h3>Michael Li</h3>
+    <p class="role">Chief of Antimemetics, Site 167 director; sleeper.</p>
+    <p><span class="lbl mono">Canon</span> None — invent. Quiet through the whole meeting, then <q>pulls a gun out of nowhere</q>, kills Hughes, and is opened at the throat by Marion's fountain pen — slides down frosted glass <q>into a spreading red lake.</q></p>
+  </div>
+  <div class="card">
+    <h3>Smaller parts</h3>
+    <p><b>Sanchez</b> — ω-0 commander; no description; calls ghost-Marion <q>a Swiss watch filled with glue.</q> <b>Luján</b> — conductor, <q>a little shorter than [Adam], but much heavier-set</q>; breaks the violin. <b>Bochner</b> — staging-area screener (<q>How many digits do you have?</q>); dies hoisted, <q>like a pin through paper.</q> <b>Julia</b> — Ulrich's anchor; a collapsed tent. <b>Julie Still, Graves</b>, the Site 200 receptionist, the CCTV botanist, ~25 barbecue guests.</p>
+  </div>
+</div>
+
+<div class="sechead"><span class="mono">03</span><h2>Bestiary</h2></div>
+<div class="card">
+  <p><b>SCP-4987</b> — Marion's domesticated memory-eater: only ever <q>a bright gold-white spot in the corner of her eye… a winking speck of glitter</q>; agitated, <q>a distant chorus of baying dogs</q> heard in the mind, not the ear.</p>
+  <p><b>The germs</b> — biological memory-prostheses: pale blue, single huge eye, <b>four pupils</b>, tendrils into the spine; they swivel in unison; pupils <q>shrink to violet pinpricks</q> in fear.</p>
+  <p><b>Cryptomorpha gigantes / the polo'ongakau</b> — <q>spindly, vertically elongated giraffes or brachiosauruses</q> over 1,000&nbsp;m tall, walking the ocean on <q>broad, dish-shaped feet</q>; <q>the ones who walk very slowly</q>, keepers of the horizon. <b>Nema</b>: <q>almost a kilometre tall at the shoulder</q>, eats the last metaspider and calls infrasonically to her family.</p>
+  <p><b>The metaspiders</b> — <q>an anorexic kaiju… a pillar made of spiders… dozens of eyes. Some of them are blinded</q>; skyscraper-sized, standing quietly in forests.</p>
+  <p><b>White worms &amp; black slugs</b> — the worms <q>everywhere, in every biome, in every room</q>; the slugs dropping from tear ducts, infestation made visible.</p>
+  <p><b>SCP-055</b> — never depicted. Correctly. An empty cell, an open door, and people forgetting mid-sentence.</p>
+</div>
+
+<div class="sechead"><span class="mono">04</span><h2>Motif discipline</h2></div>
+<ul class="motifs">
+  <li><span class="swatch sw-black"></span><span><b>The █ rectangle</b> — one sigil across 100,000 years: carved on the memorial, painted over mirrors by the cult, consuming the film frame, crushing Marion's ghost. Title-card language too.</span></li>
+  <li><span class="swatch" style="background:#C24; border-radius:50%"></span><span><b>The four-pupiled eye</b> — germ → Hughes-organism → 3125's dying eyeball. Design once, reuse at every scale.</span></li>
+  <li><span class="swatch sw-green"></span><span><b>Green = memory</b> — the hexagonal mnestic pill, the felt-tip diagram, the war-room collage, Grey's death-flash, O5-8's ward.</span></li>
+  <li><span class="swatch sw-gold"></span><span><b>Gold-white = the soul</b> — SCP-4987's glint, the sunbeam out of the city, the speck in Adam's eye, WILD LIGHT.</span></li>
+  <li><span class="swatch sw-blue"></span><span><b>Blue = Marion</b> — the glasses frames, the cheap ballpoint.</span></li>
+  <li><span class="swatch sw-white"></span><span><b>Hughes-white vs. Nineties wood-dark</b> — impregnable clean engineering against bookshelved bureaucracy.</span></li>
+  <li><span class="swatch"></span><span><b>Blades, not guns, for the possessed</b> — knives held like pencils. And <b>compose with holes</b>: empty chairs, empty sites, empty sky where the monster is. The absence is the franchise.</span></li>
+</ul>
+
+<div class="sechead"><span class="mono">05</span><h2>The poster twelve</h2></div>
+<div class="poster-grid">
+  <div class="poster"><span class="mono">ch 4</span><b>The boat in the air</b><span>A small boat hanging thirty metres above a golden lake, nothing holding it; a barefoot figure stepping off the edge.</span></div>
+  <div class="poster"><span class="mono">ch 5</span><b>Two Marions</b><span>Wheeler lit by her own beaten face on video — behind the screen-Marion, the two-metre green hand collage, mouth at her back.</span></div>
+  <div class="poster"><span class="mono">ch 3</span><b>Grey through the tables</b><span>The deserted cafeteria; a smiling executive rendered faintly through every table between him and camera.</span></div>
+  <div class="poster"><span class="mono">ch 7</span><b>The horizon-walkers</b><span>Kilometre-high silhouettes standing on the open ocean at dusk, keeping sky and water apart.</span></div>
+  <div class="poster"><span class="mono">ch 9</span><b>Husband on the carpet</b><span>Adam face-down in deep cream carpet, bent spectacles, his wife's knees on his wrists.</span></div>
+  <div class="poster"><span class="mono">ch 10</span><b>The corridor filled</b><span>The eight-tonne mass rounding the corner to the ceiling; Hutchinson small before it, two bullets left.</span></div>
+  <div class="poster"><span class="mono">ch 12</span><b>The empty-sky monster</b><span>Moreno's terrified upturned face — and the full sky she's looking at holds nothing at all.</span></div>
+  <div class="poster"><span class="mono">ch 13</span><b>The painted-over mirror</b><span>Where Adam's reflection should be: a tall, black, dripping rectangle radiating oven-heat.</span></div>
+  <div class="poster"><span class="mono">ch 6</span><b>The graffiti elevator</b><span>Wheeler small in a freight elevator, ray gun on her knees, walls dense with the handwriting of the dead.</span></div>
+  <div class="poster"><span class="mono">ch 14</span><b>The chalk ghost</b><span>Marion drawn and erased five times a second, chalk-white — the blue glasses the only color in the room.</span></div>
+  <div class="poster"><span class="mono">ch 18</span><b>The eye opens</b><span>A pink iris tens of metres wide, four black pupils, regarding one man with a stolen security card.</span></div>
+  <div class="poster"><span class="mono">ch 19</span><b>Nema at the fence</b><span>A kilometre-tall silhouette no one perceives, a metaspider in her jaws, calling to her family on the horizon.</span></div>
+</div>
+
+<div class="sechead"><span class="mono">06</span><h2>Frame list — 128 candidates, book order</h2></div>
+<p class="note">★-numbered entries are the poster tier. Chapter in brackets. Full version with staging notes and complete quotes: <b>antimemetics/frames.md</b>.</p>
+
+<div class="parthead"><span class="mono">Part One</span>The Division · ch 1–6</div>
+<ol class="frames">
+<li><span><b>The unfilmable cell</b> <span class="ch">[1]</span> — slow push to a massive containment door standing open; no guards, by design. We never cut inside.</span></li>
+<li><span><b>The debrief loop</b> <span class="ch">[1]</span> — two men at a bare table, both faces going blank at the same instant. <q>It isn't round at all!</q></span></li>
+<li><span><b>The lighter</b> <span class="ch">[2]</span> — ECU: Marion turning her mother's lighter over and over, slight tremble.</span></li>
+<li><span><b>The gun that was always there</b> <span class="ch">[2]</span> — static wide of the dark office; at frame edge Clay already aiming, <q>like this is just how meetings go.</q></span></li>
+<li><span><b>&ldquo;Don't look&rdquo;</b> <span class="ch">[2]</span> — two men rigid at the desk; the empty air behind them given weight by composition alone.</span></li>
+<li><span><b>The green pill</b> <span class="ch">[2]</span> — hexagonal, green, at fingertips against the dark window. The whole mythology in one macro.</span></li>
+<li><span><b>Clay against the bookcase</b> <span class="ch">[2]</span> — the boy-assistant sliding down leather-bound shelves, two red blooms, Marion aiming the third.</span></li>
+<li class="star"><span><b>Grey through the tables</b> <span class="ch">[3]</span> <span class="starmark">★</span> — the executive rendered through every table and chair, <q>like an augmented reality holoprojection jammed inside Kim's eyeball.</q></span></li>
+<li><span><b>Seen through closed eyes</b> <span class="ch">[3]</span> — Kim's eyes screwed shut; in the black of his eyelids, Grey's white smile.</span></li>
+<li><span><b>The unreachable colleague</b> <span class="ch">[3]</span> — a hand pushing on a shoulder <q>like reaching through tar</q>; a soundless scream in a bright lunchroom.</span></li>
+<li><span><b>A stranger in the elevator door</b> <span class="ch">[3]</span> — <q>a face he has never seen before, and it's apparently his own.</q></span></li>
+<li><span><b>Grey dwindling upward</b> <span class="ch">[3]</span> — from the descending elevator: Grey visible through the floors above, <q>still smiling broadly down.</q></span></li>
+<li><span><b>The tally</b> <span class="ch">[3]</span> — a wall of tally marks onscreen — <q>please add a mark</q> — Kim's finger adding one for himself.</span></li>
+<li><span><b>The morningstar</b> <span class="ch">[3]</span> — Kim whirling a drive array on plaited ethernet cable; <q>a green snap of light.</q></span></li>
+<li><span><b>The resurrection on the lake</b> <span class="ch">[4]</span> — a ninety-year-old in a hospital gown on a boat deck, golden hour; hospice tenderness staged like an execution.</span></li>
+<li><span><b>Sideburns</b> <span class="ch">[4]</span> — decades pouring off Marness's face: <q>his sideburns are back.</q></span></li>
+<li><span><b>The pedipalp</b> <span class="ch">[4]</span> — <q>a waving black pedipalp… forces its way out through Marness' left eye</q>; he grips it two-handed.</span></li>
+<li><span><b>The puppet</b> <span class="ch">[4]</span> — shot Marness rising limp off the deck <q>as if suspended by wires</q>; Marion firing <q>almost directly into the sky.</q></span></li>
+<li class="star"><span><b>The boat in the air</b> <span class="ch">[4]</span> <span class="starmark">★</span> — a small boat thirty metres above a placid lake; a barefoot figure steps off. The poster.</span></li>
+<li><span><b>The map of holes</b> <span class="ch">[4]</span> — pinned reports whose threads converge on empty spaces. <q>The outline of an enemy is becoming visible.</q></span></li>
+<li><span><b>Post-Its like autumn leaves</b> <span class="ch">[5]</span> — the white war room from above, floor drifted with colored notes.</span></li>
+<li class="star"><span><b>Two Marions</b> <span class="ch">[5]</span> <span class="starmark">★</span> — Wheeler lit by her own beaten face on video; behind the screen-Marion, the green hand collage — she <q>sits directly in front of the mouth, with her back to it.</q></span></li>
+<li><span><b>The knife in the airlock</b> <span class="ch">[5]</span> — Wheeler curled in the rotating cylinder, Kim blocking the light, Swiss Army knife methodical and ordinary.</span></li>
+<li class="star"><span><b>The graffiti elevator</b> <span class="ch">[6]</span> <span class="starmark">★</span> — ray gun across her knees, walls dense with dead ghosts' handwriting, white worms on the floor.</span></li>
+<li><span><b>The empty hangar</b> <span class="ch">[6]</span> — a hectare of dusty floor, one limping figure, and the absence of the machine. <q>Hughes! It's time!</q> — only echo.</span></li>
+<li><span><b>The invisible bomb</b> <span class="ch">[6]</span> — a ring of not-people with knives around prone Wheeler; behind them, a flatbed truck they cannot see is anything.</span></li>
+<li><span><b>Last words</b> <span class="ch">[6]</span> — ECU on Wheeler's lips, knife-tip at frame edge: <q>There is no Antimemetics Division.</q> Hard cut to black.</span></li>
+</ol>
+
+<div class="parthead"><span class="mono">Interludes</span>ch 7–8</div>
+<ol class="frames" style="--fr-start: 27">
+<li class="star"><span><b>The horizon-walkers</b> <span class="ch">[7]</span> <span class="starmark">★</span> — kilometre-high silhouettes standing on the open ocean at dusk, keeping <q>the sky and the water</q> from mixing.</span></li>
+<li><span><b>The fading negative</b> <span class="ch">[7]</span> — a creature's image on film visibly <q>faded into transparency</q> on the lightbox.</span></li>
+<li><span><b>The corroding page</b> <span class="ch">[7]</span> — the SCP file drowning in spreading ██ blocks, densest at the bottom.</span></li>
+<li><span><b>The photograph that kills</b> <span class="ch">[7]</span> — one floodlit close-up of vast wrong anatomy; reverse: a thousand-metre animal folding dead into the sea.</span></li>
+<li><span><b>Vault 1-053</b> <span class="ch">[7]</span> — an archivist alone among pencil sketches of a creature nobody remembers.</span></li>
+<li><span><b>The room where you may know</b> <span class="ch">[8]</span> — one person under one lamp inside the lead cuboid — the only place on Earth where a thought is safe.</span></li>
+<li><span><b>Three minutes of forgetting</b> <span class="ch">[8]</span> — amnestic gas flooding the airlock; grief to blankness, no cut.</span></li>
+<li><span><b>The unopened seal</b> <span class="ch">[8]</span> — the container-sized vault airlock, hermetic, dusted, dark. Nobody inside has broken the seal.</span></li>
+<li><span><b>The last memo</b> <span class="ch">[8]</span> — Marion's sign-off glowing on a monitor, the glyph వ sitting in the English like a hole; elsewhere a sentence dead mid-word: <q>Fhomg?</q></span></li>
+<li><span><b>&ldquo;I found your body&rdquo;</b> <span class="ch">[8]</span> — 2017: Adam kneeling by skeletal remains in ruined Site 41. Him, her, dust.</span></li>
+<li><span><b>The interloper walks</b> <span class="ch">[8]</span> — one lanky man in a ruined suit on a dead highway.</span></li>
+</ol>
+
+<div class="parthead"><span class="mono">The Marriage</span>ch 9–10</div>
+<ol class="frames" style="--fr-start: 38">
+<li><span><b>The pillows in the bed</b> <span class="ch">[9]</span> — Marion flat against the bedroom wall, gun two-handed, decoy under the covers.</span></li>
+<li class="star"><span><b>Husband on the carpet</b> <span class="ch">[9]</span> <span class="starmark">★</span> — Adam face-down, <q>cheek pressed into deep cream carpet</q>, bent spectacles, his wife's knees on his wrists.</span></li>
+<li><span><b>The gold-white speck</b> <span class="ch">[9]</span> — macro on Marion's eye: <q>a winking speck of glitter</q> — the only way SCP-4987 is ever seen.</span></li>
+<li><span><b>Sunlight that isn't</b> <span class="ch">[9]</span> — Adam asleep in the containment apartment, drenched in fake window light <q>authentic enough to tan.</q></span></li>
+<li><span><b>The blinding</b> <span class="ch">[9]</span> — Adam clutching his eyes, gold-white strobing into violet only he and the camera perceive; Marion holding him.</span></li>
+<li><span><b>The stranger's kiss</b> <span class="ch">[9]</span> — cold and symmetrical: <q>there's nothing there Adam recognises.</q></span></li>
+<li><span><b>The deadlock</b> <span class="ch">[9]</span> — the containment door slammed, the building shaking; her lips: <q>My husband's dead.</q></span></li>
+<li><span><b>The waiting room</b> <span class="ch">[10]</span> — an ordinary ER, and slowly the frame reads: half the patients <q>clutching partially or entirely severed fingers.</q></span></li>
+<li><span><b>The escaping finger</b> <span class="ch">[10]</span> — a severed finger inchworming down a polished corridor; Adam following.</span></li>
+<li><span><b>The door closes itself</b> <span class="ch">[10]</span> — from inside the dark annex: <q>something reached out and gently pushed the door closed with a click.</q></span></li>
+<li><span><b>One open eye</b> <span class="ch">[10]</span> — the gurney: a coiled-up human being slowly consumed, <q>growing out of his throat.</q></span></li>
+<li class="star"><span><b>The corridor filled</b> <span class="ch">[10]</span> <span class="starmark">★</span> — the mass rounding the corner to the ceiling; Hutchinson small before it, two bullets left.</span></li>
+<li><span><b>The hand from above</b> <span class="ch">[10]</span> — low angle up the riser shaft: flashlight in her teeth, one hand descending — <q>a human one with the conventional number of fingers.</q></span></li>
+<li><span><b>The axe</b> <span class="ch">[10]</span> — <q>waterfalls of gore coming down the stairs</q>, Adam in socks refusing to watch — and she's chatting about Bach.</span></li>
+<li><span><b>Rooftop dawn</b> <span class="ch">[10]</span> — two figures small on the hospital roof, <q>a faint, dull red where the Sun is due to come up.</q> Where they fall in love.</span></li>
+</ol>
+
+<div class="parthead"><span class="mono">The Fall</span>ch 11–15</div>
+<ol class="frames" style="--fr-start: 53">
+<li><span><b>The monolith at the door</b> <span class="ch">[11]</span> — Barsin's huge silhouette at 6 a.m. before the rotting white house, <q>drums of filthy green water.</q></span></li>
+<li><span><b>The black mirror</b> <span class="ch">[11]</span> — <q>a wall decoration which was once a mirror but has been completely painted over in black.</q></span></li>
+<li><span><b>The stream</b> <span class="ch">[11]</span> — Red in monitor glow murmuring words with holes in them — <q>tloi kwrlu dlth</q> — to a hundred thousand viewers.</span></li>
+<li><span><b>The spiral in the eye</b> <span class="ch">[11]</span> — the red-and-blue spiral cognitopoison reflected in a locked-open eye.</span></li>
+<li><span><b>The shadow on the sun</b> <span class="ch">[11]</span> — the room dims as an unseen shape crosses outside; Red gives it <q>a curt nod.</q> Never show the shape.</span></li>
+<li><span><b>The puppet sits up</b> <span class="ch">[11]</span> — behind Barsin, Red already upright, <q>grinning like a ventriloquist's puppet… a hole where a human should be.</q></span></li>
+<li><span><b>The unreachable gun</b> <span class="ch">[11]</span> — Barsin's arms ending, to his eyes and ours, in perceptual stumps; his orange crystalline shield flickering out.</span></li>
+<li><span><b>The new skyscraper</b> <span class="ch">[12]</span> — Moreno points past Wheeler at the megalith over the forest: <q>It blots out the Sun</q> — and it cannot be new.</span></li>
+<li><span><b>The ascending slot</b> <span class="ch">[12]</span> — two tiny figures on stairs in a sheer basalt groove, rain falling the full height of frame.</span></li>
+<li><span><b>A tombstone in typography</b> <span class="ch">[12]</span> — a fingertip beside engraved rows of tiny █ blocks — <q>hundreds of millions of them.</q></span></li>
+<li><span><b>Summit vertigo</b> <span class="ch">[12]</span> — the plateau <q>just ends at a straight line not far out, and the horizon itself is below it.</q></span></li>
+<li><span><b>The flame on the summit</b> <span class="ch">[12]</span> — Wheeler at the edge, clicking her mother's lighter against grey sky — the only warm point in frame.</span></li>
+<li class="star"><span><b>The empty-sky monster</b> <span class="ch">[12]</span> <span class="starmark">★</span> — Moreno's terrified upturned face — and the full sky she's looking at holds nothing. <q>There isn't even a hole in the rain.</q></span></li>
+<li><span><b>The pillar of spiders</b> <span class="ch">[12]</span> — if ever shown: <q>an anorexic kaiju… dozens of eyes. Some of them are blinded</q> — a casual young man riding it.</span></li>
+<li><span><b>The thrown radio</b> <span class="ch">[12]</span> — a walkie-talkie arcing off the monument into rain — the only message that might survive.</span></li>
+<li><span><b>CPR on the memorial</b> <span class="ch">[12]</span> — top-down: two specks on the vast slanted stone, fifteen futile minutes on a monument to everyone ever forgotten.</span></li>
+<li><span><b>The spider cascade</b> <span class="ch">[12]</span> — the rider backlit at the stairhead, spiders flooding the passage <q>like wet leaves.</q></span></li>
+<li><span><b>The serene exit</b> <span class="ch">[12]</span> — Wheeler strolls out of the forest lighting a cigarette, serene; Moreno simply no longer exists in the film.</span></li>
+<li><span><b>The slug in the sink</b> <span class="ch">[13]</span> — a tiny black slug in white porcelain; in the mirror, <q>its tail protruding from his tear duct.</q></span></li>
+<li><span><b>The ritual video</b> <span class="ch">[13]</span> — shaky phone footage: hands rollering a black rectangle over a mirror, mouths chanting swapped-phoneme gibberish.</span></li>
+<li><span><b>The orchestra turns</b> <span class="ch">[13]</span> — Adam solo under the spot; behind him seventy musicians stopped, standing, staring.</span></li>
+<li><span><b>The violin underfoot</b> <span class="ch">[13]</span> — the century-old violin's neck crushed <q>perfunctorily, as if crushing a box for recycling.</q></span></li>
+<li class="star"><span><b>The painted-over mirror</b> <span class="ch">[13]</span> <span class="starmark">★</span> — where his reflection should be: <q>a tall, black, dripping rectangle</q> radiating oven-heat, a faint woodchipper rumble.</span></li>
+<li><span><b>The rectangle at the end of the corridor</b> <span class="ch">[13]</span> — the far darkness resolves into another vertical rectangle; unhurried footsteps of a multitude.</span></li>
+<li><span><b>The open doors</b> <span class="ch">[13]</span> — a gridlocked road, every vehicle abandoned, <q>most have their doors left open</q>; figures so tall the eye fails them.</span></li>
+<li><span><b>The discarded man</b> <span class="ch">[13]</span> — the converted toss aside a broken stranger to advance on Adam; his <q>inhuman, traumatised cry.</q></span></li>
+<li><span><b>The frame redacts</b> <span class="ch">[14]</span> — as the chisel comes down, black bars eat the image; months pass inside the black, atrocity in shrinking slivers.</span></li>
+<li><span><b>The sunbeam out</b> <span class="ch">[14]</span> — one <q>narrow yellow nourishing sunbeam</q> over the city walls; behind the climbing figure <q>a black slug drops from his tear duct… and shrivels.</q></span></li>
+<li><span><b>The rainbow mural</b> <span class="ch">[14]</span> — Adam tossed <q>like a ragdoll</q> beneath a cheerful school mural; the mangled hand against scrubbed floor.</span></li>
+<li><span><b>The ringing phone</b> <span class="ch">[14]</span> — a long red-lit school corridor, one door ajar, a corded phone ringing in a dead world.</span></li>
+<li class="star"><span><b>The chalk ghost</b> <span class="ch">[14]</span> <span class="starmark">★</span> — Marion <q>drawn and erased and redrawn, five or ten times per second</q>, blue glasses the only color; beside her: <q>He killed everybody I love except for you.</q></span></li>
+<li><span><b>The dark dot</b> <span class="ch">[14]</span> — his fingerprint smudging the frozen drawing's hair; then the same wake-up, blackboard blank. We remember; he doesn't.</span></li>
+<li><span><b>The sun that isn't</b> <span class="ch">[14/15]</span> — the swollen red disc: <q>Either the world's stopped turning completely, or the thing hanging out there isn't the Sun.</q></span></li>
+<li><span><b>Pinned under memory</b> <span class="ch">[15]</span> — Marion's ghost <q>pinned beneath a huge lead block of memory</q> — crushed under a monolithic █.</span></li>
+<li><span><b>The cupped hands</b> <span class="ch">[15]</span> — a ghost holding <q>a pitiful glowing ideoform. A thought of someone</q> — Adam as a guttering seed of light.</span></li>
+<li><span><b>Julia's campsite</b> <span class="ch">[15]</span> — <q>a collapsed tent. A scuffed-out firepit</q>; a ghost kneeling at the cut end of a thread of memory. The quietest frame in the film.</span></li>
+<li><span><b>The dial tone</b> <span class="ch">[15]</span> — Ulrich turns mid-call: the gaunt man has been waiting behind her, grinning. Cut to Adam gently hanging up.</span></li>
+</ol>
+
+<div class="parthead"><span class="mono">The Counterattack</span>ch 16–18</div>
+<ol class="frames" style="--fr-start: 90">
+<li><span><b>The bone canyon</b> <span class="ch">[16]</span> — Hughes tiny between a hundred-metre foreleg bone and a ship-hull organ container; ahead, the skull, <q>eye sockets vacant black.</q></span></li>
+<li><span><b>The germ goes on</b> <span class="ch">[16]</span> — the pale-blue creature lowered over Hughes' face <q>like a sleep mask</q> — clinical, tender, wrong.</span></li>
+<li><span><b>Ten fingers</b> <span class="ch">[16]</span> — spread hands filling frame for the counting ritual; <q>His right thumb is &lsquo;five&rsquo;.</q></span></li>
+<li><span><b>The board of parasites</b> <span class="ch">[16]</span> — five people at a pastel conference table inside a monster's skull; <q>the four huge eyeballs of the four germs swivel in unison.</q></span></li>
+<li><span><b>Startled by paper</b> <span class="ch">[16]</span> — Hughes recoiling from two sides of A4 — the jump scare that is only a document.</span></li>
+<li><span><b>The red lake</b> <span class="ch">[16]</span> — Li sliding down frosted glass <q>into a spreading red lake</q>, designer colors beyond.</span></li>
+<li><span><b>The fountain pen</b> <span class="ch">[16]</span> — Wheeler mid-lunge, pen in fist, Herman Miller chairs toppling.</span></li>
+<li><span><b>The limousine stands up</b> <span class="ch">[16]</span> — <q>exactly as if O5-8's limousine got up and started walking</q>: a gloss-black mechanoid in the torn airlock.</span></li>
+<li><span><b>Bochner lifted</b> <span class="ch">[16]</span> — hoisted chair and all into warehouse darkness by a javelin-thin feeler, blood sheeting into fluorescent light.</span></li>
+<li><span><b>Written on skin</b> <span class="ch">[16]</span> — the escape-pod number inked on her own hand with the bloodied pen, towing a drugged Overseer. <q>With me.</q></span></li>
+<li><span><b>The germ in the duct</b> <span class="ch">[16]</span> — a small blue creature fleeing alone down a ventilation shaft, carrying the last copy of Bart Hughes. <q>But he can think.</q></span></li>
+<li><span><b>The pendulum</b> <span class="ch">[17]</span> — a rock on wire swinging in a dead library — the only proof the Earth still turns.</span></li>
+<li><span><b>Walking at the eye</b> <span class="ch">[17]</span> — a lone silhouette walking toward <q>the red-black eye socket at the horizon</q>, shadow streaming for miles.</span></li>
+<li><span><b>The stalker on the horizon</b> <span class="ch">[17]</span> — a skyscraper-sized figure passing in the distance while Adam holds still in a ditch.</span></li>
+<li><span><b>The crater threshold</b> <span class="ch">[17]</span> — the same forest road across a visible seam: virulent red one side, <q>fractionally yellower, more natural</q> the other.</span></li>
+<li><span><b>Motion-sensor morgue</b> <span class="ch">[17]</span> — corridor fluorescents flickering on, bank by bank, over a seated corpse with a knife.</span></li>
+<li><span><b>The circle of thirteen</b> <span class="ch">[17]</span> — torchbeam finding thirteen bodies ringed around a fourteenth, her hand on the warhead control unit, as he reads her name.</span></li>
+<li><span><b>The snack machine</b> <span class="ch">[17]</span> — Adam asleep beside a full vending machine he won't break into. The apocalypse at its most mundane.</span></li>
+<li><span><b>The bleeding man resolves</b> <span class="ch">[17]</span> — <q>The light collapses. The figure smashes into focus</q>: shirtless, blood dried black, still bleeding years later.</span></li>
+<li><span><b>The orbital strike</b> <span class="ch">[17]</span> — face to the asphalt, palms in his eyes; a diagonal pillar of light exists for one frame; then a scorched ellipse, and Adam talking to it.</span></li>
+<li><span><b>They were here all along</b> <span class="ch">[17]</span> — the spider-scrapers dispersing through the trees, noticed only as they leave.</span></li>
+<li><span><b>The laser's edge</b> <span class="ch">[18]</span> — Site 167 bisected: intact street furniture one side, <q>blackened, level wreckage</q> the other, boundary straight to the horizon.</span></li>
+<li><span><b>The shaft</b> <span class="ch">[18]</span> — the lip of a thirty-metre hexagonal shaft under a yellow gantry crane, wind pulling downward.</span></li>
+<li><span><b>First sight of Hughes</b> <span class="ch">[18]</span> — over a steel wall: <q>the curve of its back… glossy, moist black, mottled with green</q> — kilometre-scale, breathing.</span></li>
+<li class="star"><span><b>The eye opens</b> <span class="ch">[18]</span> <span class="starmark">★</span> — a vivid pink iris tens of metres wide, four enormous black pupils, regarding one man with a stolen card.</span></li>
+<li><span><b>On the retina</b> <span class="ch">[18]</span> — Adam <q>mounted on the back of his retina, drowning beneath yellow pinpricks of focused light</q>, older figures half-dissolved beside him.</span></li>
+<li><span><b>The man made of lights</b> <span class="ch">[18]</span> — Hughes seeing himself: <q>a complex of brilliant lights in the shape of a man.</q> He waved. He waved back.</span></li>
+<li><span><b>The barbecue</b> <span class="ch">[18]</span> — hard cut from the vault to conifers and smoke: <q>an outstandingly beautiful day, and nothing terrible is happening at all.</q> Adam staring at his restored hand.</span></li>
+<li><span><b>Marion at the grill</b> <span class="ch">[18]</span> — back to camera, tongs in hand, the center of every conversation — the countermeme introduced as a woman at a barbecue.</span></li>
+<li><span><b>The orange pen</b> <span class="ch">[18]</span> — the Class Z autoinjector in Hughes' outstretched hand, sunlight starting to smear at the frame edges.</span></li>
+<li><span><b>Six-fifteen, October</b> <span class="ch">[18]</span> — pre-dawn and freezing: Marion at her car door, Adam on the porch, breath fogging. <q>She turns around.</q></span></li>
+<li><span><b>The mismatched kiss</b> <span class="ch">[18]</span> — <q>head heights as mismatched as ever</q>, the memory-sun rising too fast, the scene overexposing.</span></li>
+<li class="star"><span><b>WILD LIGHT</b> <span class="ch">[18]</span> <span class="starmark">★</span> — <q>She flexes what could be wings</q>: a woman-shaped abstract of gold-white light on the ascent.</span></li>
+<li><span><b>The collision</b> <span class="ch">[18]</span> — SCP-3125 <q>folds up, limb after branching limb winking out of existence</q>; <q>a final wild photon, outbound to the deepest limit of ideatic space, never to return.</q></span></li>
+</ol>
+
+<div class="parthead"><span class="mono">Epilogue</span>ch 19</div>
+<ol class="frames" style="--fr-start: 124">
+<li><span><b>The confession</b> <span class="ch">[19]</span> — O5-8 alone in a cell, apologizing to something the camera cannot hold in frame, knowing he won't remember doing it.</span></li>
+<li><span><b>Routing around nothing</b> <span class="ch">[19]</span> — city aerials: traffic and crowds bending around invisible voids, blocks that read as smudges.</span></li>
+<li><span><b>A great new star</b> <span class="ch">[19]</span> — the night sky over a recovering, oblivious city.</span></li>
+<li class="star"><span><b>Nema at the fence</b> <span class="ch">[19]</span> <span class="starmark">★</span> — a kilometre-tall silhouette no motorcade perceives, a 200-metre metaspider in her jaws, calling to her family on the horizon.</span></li>
+</ol>
+
+<p class="note"><b>Screen-language problems to solve early</b> — they'll shape the whole shoot: how the camera &ldquo;sees&rdquo; antimemes the characters can't (frames 5, 26, 66, 111); the █ redaction of the film frame itself (80); the chalk ghost's five-times-a-second redraw (84); and the de-familiarized view of converted humans (74, 78).</p>
+
+<footer>
+  Source: &ldquo;There Is No Antimemetics Division&rdquo; and &ldquo;Five Five Five Five Five&rdquo; by qntm (SCP-055 with CptBellman), from the SCP Foundation Wiki, CC BY-SA 3.0. First-printing text, not the 2025 Tor edition. Full text and per-chapter URLs: <b>antimemetics/book/</b>. This dossier and any derivative film inherit CC BY-SA.
+</footer>
+</div>
