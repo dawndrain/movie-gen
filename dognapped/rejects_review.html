@@ -1,0 +1,91 @@
+<!doctype html><meta charset="utf-8"><title>DOGNAPPED — rejected takes</title>
+<style>
+body{background:#141417;color:#e8e8ea;font:15px/1.6 -apple-system,sans-serif;max-width:1100px;margin:24px auto}
+h2{color:#fc6;margin:30px 0 6px}
+.pair{display:flex;gap:16px;flex-wrap:wrap}
+.pair div{flex:1;min-width:420px}
+.pair b{display:block;margin-bottom:4px}
+.rej b{color:#f88}.kept b{color:#8f8}
+video{width:100%;background:#000}
+p.why{color:#bbc;margin:6px 0 0;font-size:14px}
+</style>
+<h1>DOGNAPPED — rejected takes vs kept takes</h1>
+<p>Every re-rolled shot, with the specific defect that got the take rejected.
+Audio up for the dialogue ones.</p>
+
+<h2>b01_zoomies (3 takes)</h2>
+<div class="pair">
+ <div class="rej"><b>REJECT take 1 — original prompt</b>
+  <video controls preload="metadata" src="outputs/rejects/b01_zoomies_take1.mp4"></video>
+  <p class="why">Dog strolls across the tabletop, exits frame early, never returns
+  — no zoomies energy for the rest of the clip.</p></div>
+ <div class="rej"><b>REJECT take 2 — "floor level" rewrite</b>
+  <video controls preload="metadata" src="outputs/rejects/b01_zoomies_take2.mp4"></video>
+  <p class="why">Same failure on a floor-level prompt rewrite — dog still starts on
+  the table (it's painted there in the start frame), one pass, gone.</p></div>
+ <div class="kept"><b>KEPT take 3 — restaged as a table sprint</b>
+  <video controls preload="metadata" src="outputs/video1/b01_zoomies.mp4"></video>
+  <p class="why">Embraced the frame: full sprint down the table, leap-off, floor
+  return pass in the background.</p></div>
+</div>
+
+<h2>b04_pee</h2>
+<div class="pair">
+ <div class="rej"><b>REJECT take 1</b>
+  <video controls preload="metadata" src="outputs/rejects/b04_pee_take1.mp4"></video>
+  <p class="why">Staging scrambled (opens on Voss alone; characters drift in and
+  out) and whisper caught an ad-libbed line between the scripted ones:
+  "I just want it fluckin'."</p></div>
+ <div class="kept"><b>KEPT take 2</b>
+  <video controls preload="metadata" src="outputs/video1/b04_pee.mp4"></video>
+  <p class="why">All four in frame as staged; the three lines word-perfect,
+  nothing extra.</p></div>
+</div>
+
+<h2>a08_photos</h2>
+<div class="pair">
+ <div class="rej"><b>REJECT take 1 — listen ~7s in</b>
+  <video controls preload="metadata" src="outputs/rejects/a08_photos_take1.mp4"></video>
+  <p class="why">"These people are be-SUCKED" — the rare word 'besotted' garbled
+  (confirmed by ear-check, not just whisper).</p></div>
+ <div class="kept"><b>KEPT take 2</b>
+  <video controls preload="metadata" src="outputs/video1/a08_photos.mp4"></video>
+  <p class="why">'Besotted' lands cleanly (whisper still mishears it — Gemini
+  ear-check confirms correct).</p></div>
+</div>
+
+<h2>a09_car</h2>
+<div class="pair">
+ <div class="rej"><b>REJECT take 1 — listen to the last word</b>
+  <video controls preload="metadata" src="outputs/rejects/a09_car_take1.mp4"></video>
+  <p class="why">Ends "This is a kidnap HIM" — broke the joke. (Also "got him by
+  himself".)</p></div>
+ <div class="kept"><b>KEPT take 2</b>
+  <video controls preload="metadata" src="outputs/video1/a09_car.mp4"></video>
+  <p class="why">"Kidnapping" restored. Note: still says "got 'im by himself" —
+  accepted as elision after two seeds agreed; flag it if you want a third
+  roll or a dub.</p></div>
+</div>
+
+<h2>b23_meeting</h2>
+<div class="pair">
+ <div class="rej"><b>REJECT take 1 — listen ~8s in</b>
+  <video controls preload="metadata" src="outputs/rejects/b23_meeting_take1.mp4"></video>
+  <p class="why">Inserts a garbled "We're plebiscite" between "He's a liability"
+  and "We're professionals", and opens "with a dog run around".</p></div>
+ <div class="kept"><b>KEPT take 2</b>
+  <video controls preload="metadata" src="outputs/video1/b23_meeting.mp4"></video>
+  <p class="why">The whole monologue word-perfect.</p></div>
+</div>
+
+<h2>b06_receipt (not a bad take — a wrong download)</h2>
+<div class="pair">
+ <div class="rej"><b>What landed as b06 (actually c04's clip)</b>
+  <video controls preload="metadata" src="outputs/video1/c04_quiet.mp4"></video>
+  <p class="why">My server-side recovery matched jobs by the phrase "plush
+  hedgehog" — which appears in TWO shots' prompts. It grabbed c04_quiet's
+  result. Whisper heard silence where the receipt lines should be.</p></div>
+ <div class="kept"><b>KEPT — the real b06, freshly rolled</b>
+  <video controls preload="metadata" src="outputs/video1/b06_receipt.mp4"></video>
+  <p class="why">"£40 on a plush hedgehog." / "His name is Mr Spikes."</p></div>
+</div>
