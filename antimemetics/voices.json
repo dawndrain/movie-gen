@@ -1,0 +1,142 @@
+{
+ "marion": {
+  "voice_id": "m8AHWg36LJTQWKmfeGVv",
+  "library_name": "Sloane - Bold and Polished",
+  "library_voice_id": "m8AHWg36LJTQWKmfeGVv",
+  "public_owner_id": "64cbc624eb5aab4e95a968e1f41d75402277cca6e549036ed17e56ea33bbbc9e",
+  "audition": "auditions_lib/marion_4.mp3"
+ },
+ "adam": {
+  "voice_id": "u1DIUtJ9VCfZDLvK9FmZ",
+  "library_name": "Dominic - Unhurried, Unguarded, Present.",
+  "library_voice_id": "u1DIUtJ9VCfZDLvK9FmZ",
+  "public_owner_id": "f5875b2ccd72a86f847fde733e3b324207673479b57f597478996f031a07bc2d",
+  "audition": "auditions_lib/adam_1.mp3"
+ },
+ "hughes": {
+  "voice_id": "n27L8GNoVt7SPUboEQb7",
+  "library_name": "Erby - Nerdy Regular Dude",
+  "library_voice_id": "n27L8GNoVt7SPUboEQb7",
+  "public_owner_id": "809a5c5713427ba3ae395bc0dfcd2b284391cd358622272fe207ed6e3cb9de33",
+  "audition": "auditions_lib/hughes_3.mp3"
+ },
+ "gauss": {
+  "voice_id": "I76lZv6YIUH0xcVzHMnd",
+  "library_name": "Plain",
+  "library_voice_id": "I76lZv6YIUH0xcVzHMnd",
+  "public_owner_id": "90201c7392a2ac6c678f05010a17be5745125530b667e24f186fd530255422f1",
+  "audition": "auditions_lib/gauss_1.mp3"
+ },
+ "moreno": {
+  "voice_id": "imUL0PI6vneM0Ei5YNAz",
+  "library_name": "Kira - Bright and Supportive",
+  "library_voice_id": "imUL0PI6vneM0Ei5YNAz",
+  "public_owner_id": "64cbc624eb5aab4e95a968e1f41d75402277cca6e549036ed17e56ea33bbbc9e",
+  "audition": "auditions_lib/moreno_2.mp3"
+ },
+ "barsin": {
+  "voice_id": "GwgxNQwmgtBTVysWUO5t",
+  "library_name": "Jim - Calm & Friendly",
+  "library_voice_id": "GwgxNQwmgtBTVysWUO5t",
+  "public_owner_id": "a85bd1c0289f1401e9bd77999b6b24694f15d1761f10ca8669c20855d1b3164b",
+  "audition": "auditions_lib/barsin_1.mp3"
+ },
+ "hostile": {
+  "voice_id": "vrzf30JViL81pJHyaGSU",
+  "library_name": "Luke C",
+  "library_voice_id": "vrzf30JViL81pJHyaGSU",
+  "public_owner_id": "1cab9104179251587e938165c376a3c995bc4e8a1809381dbeb4081fe8e9de7d",
+  "audition": "auditions_lib/hostile_3.mp3"
+ },
+ "ulrich": {
+  "voice_id": "cKLbkUTUBoxzpe6oCPbr",
+  "library_name": "Jenifer - Professional, Approachable",
+  "library_voice_id": "cKLbkUTUBoxzpe6oCPbr",
+  "public_owner_id": "b62411be1a71479f21a24388dec65944df3bf113b4a7a841842696b3303bcf69",
+  "audition": "auditions_lib/ulrich_1.mp3"
+ },
+ "marness": {
+  "voice_id": "YXpFCvM1S3JbWEJhoskW",
+  "library_name": "Wyatt- Wise Rustic Cowboy",
+  "library_voice_id": "YXpFCvM1S3JbWEJhoskW",
+  "public_owner_id": "4e120f88d43f125a4c1f56885db63990e17568c80c5cca2f9f3a6459230fbeb1",
+  "audition": "auditions_lib/marness_2.mp3"
+ },
+ "grey": {
+  "voice_id": "WO6BRtitFM5DfWVsBzbJ",
+  "library_name": "Jawhny - Warm, Professional & Friendly",
+  "library_voice_id": "WO6BRtitFM5DfWVsBzbJ",
+  "public_owner_id": "8a574cf428b58a10ef6106b9ddbeb86e5244a8a54f87751520b9681258451ca4",
+  "audition": "auditions_lib/grey_4.mp3"
+ },
+ "marness_alt": {
+  "voice_id": "V2bPluzT7MuirpucVAKH",
+  "library_name": "Frank - Wise, Deep and Motivational",
+  "library_voice_id": "V2bPluzT7MuirpucVAKH",
+  "public_owner_id": "6a7f6a1c3cba8a6f4606cd78c398042a7ccab4791e6ee21a7309f451d870edf6",
+  "audition": "auditions_lib/marness_1.mp3"
+ },
+ "kim": {
+  "voice_id": "TKaUqol7GKx4m7enpCpP",
+  "library_name": "Tex - American-Chinese, Smart Technical",
+  "library_voice_id": "TKaUqol7GKx4m7enpCpP",
+  "public_owner_id": "c3baf2d209324c6fa687bbe91ce2beea56d52aee5418108bdd954ef8ef202726",
+  "audition": "auditions_lib/kim_7.mp3"
+ },
+ "marness_old": {
+  "voice_id": "NOpBlnGInO9m6vDvFkFC",
+  "library_name": "Spuds Oxley - Grandpa ",
+  "library_voice_id": "NOpBlnGInO9m6vDvFkFC",
+  "public_owner_id": "ae23ca715ed6b339e4ad22f2d45dd40b36a6449e031b4f8970bfe29524bd1bbc",
+  "audition": "auditions_lib/marness_old_2.mp3"
+ },
+ "clay": {
+  "voice_id": "MVc9udK5w93ZDKCXnhBy",
+  "library_name": "Deon M - Calm, Composed AI Assistant",
+  "library_voice_id": "MVc9udK5w93ZDKCXnhBy",
+  "public_owner_id": "7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6",
+  "audition": "auditions_lib/clay_4.mp3"
+ },
+ "li": {
+  "voice_id": "fJE3lSefh7YI494JMYYz",
+  "library_name": "Richard Yu - Calm, Serious, and Polished",
+  "library_voice_id": "fJE3lSefh7YI494JMYYz",
+  "public_owner_id": "0a516c980e8b25c02b4f0cd61e059b343d3ee1c21932f8eee654634864387ab4",
+  "audition": "auditions_lib/li_1.mp3"
+ },
+ "o5_8": {
+  "voice_id": "ib8aaABAPZQpTo6hx8Jr",
+  "library_name": "Severin - Powerful & Commanding",
+  "library_voice_id": "ib8aaABAPZQpTo6hx8Jr",
+  "public_owner_id": "bb2cf94b50b0c896a7379e353e0cbf14e27975948e820bb6e749f0013e238cc8",
+  "audition": "auditions_lib/o5_8_10.mp3"
+ },
+ "hughes_organism": {
+  "treatment": "organism_3_both: Hughes' voice vocoded onto static + detuned mosquito saws",
+  "script": "make_organism_voice.py",
+  "source_voice": "hughes",
+  "audition": "auditions_lib/organism_3_both.mp3"
+ },
+ "lujan": {
+  "voice_id": "YqZLNYWZm98oKaaLZkUA",
+  "library_name": "Edoardo - Dark, Measured, Natural",
+  "library_voice_id": "YqZLNYWZm98oKaaLZkUA",
+  "public_owner_id": "fb580f4adc1c6ca6f2aabe4add40188c5e4996c36c0a2ef6bcec2850d80c08a2",
+  "audition": "auditions_lib/lujan_2.mp3"
+ },
+ "bochner": {
+  "voice_id": "54FMJGnzgRE67pxXGHg4",
+  "library_name": "Nicole - Warm Conversational & Friendly",
+  "library_voice_id": "54FMJGnzgRE67pxXGHg4",
+  "public_owner_id": "665e1401560842dc2556184f5503564935bcbca0c7a0dc0e70e54f64ec9ebab5",
+  "audition": "auditions_lib/bochner_1.mp3"
+ },
+ "sanchez": {
+  "voice_id": "BK54EYgZPb4sYkI91RFj",
+  "library_name": "Nik - Aviation Storyteller",
+  "library_voice_id": "BK54EYgZPb4sYkI91RFj",
+  "public_owner_id": "6a3d0842aaa0d3d65ded02de9fac1da55f83c2c31c4a8f0ef9ff5a03a31b92d6",
+  "audition": "auditions_lib/sanchez_4.mp3",
+  "note": "source read is ~16 dB quiet (-33.7 LUFS raw): level every line to -18 LUFS before mixing"
+ }
+}

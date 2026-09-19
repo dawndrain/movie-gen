@@ -115,6 +115,35 @@ DESIGNS = {
         "take long. It never takes long."),
 }
 
+# Characters cast from the library only (added after voice design was
+# dropped) — audition line, no design brief. Lines are canon dialogue,
+# lightly stitched.
+LIBRARY_LINES = {
+    "clay": "We don't have an Antimemetics Division. And there is no S.C.P. "
+            "fifty-five. S.C.P. numbers aren't assigned sequentially. There "
+            "are gaps. That number hasn't been assigned. Uh, should I be "
+            "taking those?",
+    "li": "The construction crew have been amnesticized and dismissed. We "
+          "have your cover story prepped. We're faking your death. It's "
+          "time. Name somebody else. Being serious. Who in the world, other "
+          "than you, stands a credible chance of solving this problem? It's "
+          "just you. That's good enough for me.",
+    "marness_old": "Marion. Hutchinson. Yes. Yes, I remember. Doctor Lyn "
+                   "Patrick Marness, of the Foundation. Antimemetics "
+                   "Division founder.",
+    "sanchez": "Keep pushing her. At least once per shift. Thirty-one "
+               "twenty-five is coming, and there is nothing left which can "
+               "stop it. This is our sole remaining lead. I know you admire "
+               "Wheeler more than anyone.",
+    "lujan": "From the top of the second movement, please. Strings, watch "
+             "me, not the page. Again. Their eyes need fixing.",
+    "bochner": "This way, please. They went in almost an hour ago. Open "
+               "your mouth, please. Any psychic intrusions? How many digits "
+               "do you have? Tilt your head back and look at the ceiling, "
+               "please. Eyes wide open.",
+}
+LINES = {**{c: d[1] for c, d in DESIGNS.items()}, **LIBRARY_LINES}
+
 
 def design(char: str, desc: str, line: str, registry: dict) -> str:
     done = [OUT / f"{char}_{i}.mp3" for i in (1, 2, 3)]

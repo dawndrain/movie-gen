@@ -1,5 +1,138 @@
 # Project log — dated postmortems, war stories, and corrections
 
+> Addendum (2026-09-19, later — ANTIMEMETICS casting round 2: gaunt men
+> are celebrities, and ethnicity isn't a filter): Picks: Kim = Tex (kim_7,
+> "for now"); Marness SWITCHED to Wyatt, Frank now the alternate (account
+> voices renamed to match; voices.json is truth). O5-8 looks C/D/E: the
+> "tall, gaunt, long-faced man of 55" brief returned a Peter Capaldi
+> lookalike (grey swept hair) and then a Nick Cave lookalike (slicked black
+> hair) on consecutive rolls — an unnamed description that lands in a thin
+> region of face-space resolves to whoever famously lives there. Both
+> shelved in anchors/_prev/, never shown as candidates. Fix that worked:
+> change COLOURING to one with no famous owner (pale sandy-red, freckles,
+> blond lashes) and keep the bone structure. O5-8 voices: round 1 was four
+> smooth executives, none picked, so round 2 (`--more`) searched DIFFERENT
+> briefs (quiet/measured, hollowed-old, British) instead of deeper into the
+> same one; "transatlantic" is not a library accent (pool 0). Small parts
+> cast (Clay, Li, old Marness, Sanchez, Lujan, Bochner). Li: the
+> accent=chinese filter returns accented narrators, not Chinese-AMERICAN
+> actors — that fact lives only in free-text descriptions, so use the
+> `search=` keyword and hand-pick (`--ids`); 4 of 6 hand-picks then failed
+> the quality() gate, so budget 3x. pick() doesn't dedupe actors across
+> characters (Matthew Schmitz turned up a fourth time). Monsters: only the
+> Hughes-organism has lines, and it is a TREATMENT of Hughes' cast voice,
+> not a casting — his read as a vocoder modulator over noise / detuned-saw
+> carriers (make_organism_voice.py); Gemini still transcribed the static
+> and blended variants verbatim, the pure mosquito one garbled.
+> Same-day picks: O5-8 = look C (promoted to the canonical `o5_8` anchor,
+> A/B/D/E to _prev/) voiced by Severin — a BRITISH read from the round-2
+> "different brief" search, after four American executives drew no pick;
+> old Marness = Spuds Oxley (not the same-actor Wyatt read — a voice seam
+> across the on-camera de-aging to solve in the mix); Clay = Deon M; Li =
+> Richard Yu; organism = variant 3 (whine riding on static).
+> Last three cast: Lujan = Edoardo, Bochner = Nicole, Sanchez = Nik. Two
+> director notes exposed holes in the audition chain. (1) Nik "needs to be
+> louder / kind of muffled": his read was -33.7 LUFS against a field of
+> -15 to -25 — HF was fine (-15 dB), he was just 17 dB quiet, and quiet
+> auditions as muffled. Reads were never loudness-matched, so every
+> comparison so far had a loudness bias. Fixed: level() gains each read to
+> -18 LUFS (static gain + limiter); all 81 existing reads re-levelled.
+> (2) Jeff "a little echoey": quality() has NO reverb measure — room echo
+> fills the gaps between words, which only nudges the SNR number (preview
+> 40.9 vs the 38 floor; his READ measured 34). Added a second gate on the
+> read itself (read_dirty, ⚠ on the page); it flags Jeff, and also two
+> standing picks marginally (Jim/Barsin SNR 35, Jenifer/Ulrich HF -32).
+> (3) "Some of these are just a little monotone, not low quality per se"
+> (Quang Anh, Keith, Cooper — all three wore my ⚠ "noisy/dull" tag). The
+> tag conflated two recording defects and implied a third thing it never
+> measured. Tried to measure flatness: 10-90th percentile F0 spread in
+> semitones put her three mid-pack (5.4 / 6.1 / 6.6 st) with several PICKS
+> below them (Edoardo 4.4, Tex 5.0, Dominic 5.1) — pitch range is not what
+> she hears. Gemini absolute ratings were useless too: E=8-9 for all eight
+> clips, monotone or not (it flatters; no anchor). So: no instrument for
+> liveliness yet — the director's ear is the gate. Tag reworded to name
+> the actual defect ("dark mic" / "room noise/echo") and nothing else.
+> (4) CALIBRATION: the director hand-rated all 30 flagged reads on a
+> 5-step scale (antimemetics/auditions_lib/quality_labels.json). Result:
+> the gate has NO ordering power inside the set it flags — Spearman vs her
+> rating: HF -0.11, SNR -0.07, a decay-slope reverb proxy +0.13, envelope
+> range -0.21 (n=30, all p>0.25). Half the flags were false alarms (15/30
+> "okay" or "good"; Keith at HF -41 dB is "good", Tom at HF -13 "unusable").
+> The +0.4 correlations that appear when her PICKS are added as "good" are
+> selection bias, not signal. Gemini did no better: a forced-critical
+> 8-defect checklist + 1-5 overall gave rho 0.07 — it answers
+> "slight, slight, none…" for nearly every clip. So as of today there is
+> no automatic instrument for library-voice quality; the numbers catch
+> only gross cases and the ear is the gate. Missing piece: she only rated
+> FLAGGED clips, so recall is unknown (Brady J, unflagged, was "somewhat
+> poor"). First attempt at a blind page reused the 52 unrated AUDITIONS —
+> the director: "can you do fresh voices? These aren't blind." Right: she
+> had heard every one with its name and tag attached. make_quality_blind.py
+> now pulls 40 never-heard library voices with NO gate applied (the set
+> needs the awful end too), one fixed line, levelled to -18 LUFS, opaque
+> filenames (b01..b40, key in auditions_lib/blind/_key.json), with a free
+> text "what's wrong?" box per clip. Ben resolved: "bad".
+> BLIND RESULT (39 of 40 rated, auditions_lib/blind/_ratings.json): the
+> UNGATED library is mostly fine on its own — 1 unusable, 6 bad, 13
+> somewhat poor, 15 okay, 4 good. The gate barely moves that: passers
+> average 2.48 vs failers 2.25, okay-or-better 13/23 vs 6/16, and 4 of the
+> 7 bad-or-worse clips PASSED it (preview HF rho +0.20, SNR -0.10, n.s.).
+> So the gate is a mild lean, not a filter; what keeps bad voices out of
+> the film is four candidates per role and the director's ear. Her call:
+> "it's fine if like a third of the voices are still mediocre. So let's
+> stop worrying about this." CLOSED — gate stays as a cheap pre-screen, no
+> further metric work. Keep: loudness-levelling, and honest tag wording.
+
+> Addendum (2026-09-19 — ANTIMEMETICS casting review: library voices are
+> real, and so are their bad microphones): The director picked 10 of 12
+> roles by ear from the library round (Sloane/Marion, Dominic/Adam,
+> Erby/Hughes, Plain/Gauss, Kira/Moreno, Jim/Barsin, Luke C/Hostile,
+> Jenifer/Ulrich, Frank/Marness with Wyatt as alternate, Jawhny/Grey —
+> added as AMD_<char>, ids in antimemetics/voices.json) and flagged that
+> "*a lot* of these have very poor audio quality". Measured: two failure
+> modes — noisy rooms (Lee: 24 dB speech-to-gap SNR) and muffled
+> band-limited mics (Eddard Voss: nothing above ~2 kHz) — and the actor's
+> own preview shows the identical defect, so it is the SOURCE recording,
+> not our TTS call. Her ten picks were nearly all in the clean half: the
+> ear was already doing the screening the script should have. quality()
+> gate added (preview HF >= -30 dB, SNR >= 38 dB); 9 of 20 Kim round-two
+> candidates failed it. Kim ("a little bit more asian"): six new reads
+> from Asian-American and light-Korean-accent voices (kim_5-10); one read
+> (Keith) came out duller than its preview, so the gate is a filter, not
+> a guarantee. O5-8: she read the anchor as "a (masculine) woman" — my
+> "perfectly symmetrical unlined face + close-cropped white hair" is a
+> Tilda Swinton recipe; canon withholds his looks but he is he/him.
+> "Strange" must come from proportion and stillness, not from smoothing
+> the face — smoothness reads as androgyny. Alternative o5_8_b generated
+> for her call. Also learned: library voices don't use voice slots, so
+> yesterday's add->TTS->delete dance was unnecessary.
+
+> Addendum (2026-09-18 — ANTIMEMETICS: the cast goes to the library, and
+> refs carry their age): The director, reviewing casting.html: "if you use
+> a prompt to generate a voice through elevenlabs, then you basically just
+> end up with one of ten different voice presets" — the attractor-pool
+> finding, rediscovered by ear on auditions made a week BEFORE the
+> embedding study. All 12 roles recast from the Voice Library via
+> antimemetics/make_library_auditions.py: search shared-voices by
+> gender/age/accent (pools of ~200), rank by description keywords (+acting
+> use-case, -novelty tags: asmr/gamer/meditation), download the top 45
+> FREE previews and measure F0, pick four spread across the character's
+> target register, then add -> TTS the audition line -> DELETE (48
+> candidates > 41 free slots; owner/voice ids live in library_cast.json
+> for re-adding winners). ~11k chars total. Gotchas: one read came back at
+> -44.7 dB mean (F0 script read it as 0 Hz — a 0 means "check the level",
+> not "no voice"); loudnorm'd. One actor (Matthew Schmitz) surfaced under
+> three different voice_ids for three roles — dedupe by voice_id doesn't
+> dedupe the PERSON. Picking is by metadata + pitch only; the ear is the
+> director's. Same session: she noticed the young Marion/Adam anchors
+> "don't look that much younger". Canon: married 1995, "seventeen years",
+> so the present is 2012 and both are ~50; the Fresh Hell flashback
+> predates the wedding, so ~30. The era variants were reffed from the
+> age-50 anchors with "but aged 30" and the ref dragged its age along
+> (she read ~40, he ~50 — and wore his wedding ring before the wedding).
+> Re-rolled with the youth spelled out physically and low-balled to 28;
+> old versions in anchors/_prev/. Promoted to the playbook.
+
 > Addendum (2026-09-05 — SKYLIGHT v7: the doors gag, the gray, and real
 > voices): The director asked for the Severance nod (Macrodata / Microdata /
 > Mesodata Refinement doors) as if it were new — it had shipped in v6 as a

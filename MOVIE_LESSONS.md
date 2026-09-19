@@ -339,7 +339,14 @@ outward until the prompt gave the camera's room, the subject's side, and
 the travel direction three different ways; "two tiny riders" became
 hobbit-sized people until "ADULT women, small only because they are far
 away"; pursuit shots want depth staging (pursuers twenty paces back,
-charging TOWARD camera), not adjacency.
+charging TOWARD camera), not adjacency. **A face ref carries its AGE
+along with its identity**: "the same woman as the reference image but
+aged 30", reffed from her age-49 anchor, came back ~40, and the man's
+came back still ~50 (Antimemetics 2026-09-18). Era variants need the
+youth written physically and low-balled — "as she looked TWENTY YEARS
+EARLIER, 28: smooth unlined skin, fuller cheeks, no crow's feet, no grey
+at all" — and era-wrong props negated by name (the young husband-to-be
+inherited the wedding ring until "bare hands, no rings").
 
 ## Voices, dubbing, and QC
 
@@ -523,7 +530,18 @@ every vo dir, or skip-existing keeps the wrong take under the new index.
 - The community library is addable by API (`GET /v1/shared-voices` search,
   then `POST /v1/voices/add/{owner}/{voice_id}`) — a far deeper casting pool
   than the ~20 premades. Note: shared voices resolve only for the account
-  that added them.
+  that added them, and they do NOT consume custom-voice slots (11 added,
+  count unchanged, 2026-09-19) — no need to add-then-delete. **Screen the
+  recording before auditioning**: "professional" is the clone type, not a
+  mic check. A clone reproduces its source — room noise and muffled
+  band-limited mics come through in every line — and ~40% of candidates
+  fail. The actor's FREE preview predicts the read (HF and SNR matched
+  within a few dB), so gate on the preview: 6-12 kHz vs 300-3k Hz energy
+  >= -30 dB and speech-vs-gaps SNR >= 38 dB (`quality()` in
+  antimemetics/make_library_auditions.py). Accent filters worth knowing:
+  korean / chinese / singaporean / filipino are English-with-accent pools;
+  Asian-AMERICAN voices are tagged plain "american" and surface only via
+  search terms and names.
 - TTS: `POST /v1/text-to-speech/<voice_id>` (JSON: `text`, `model_id`
   `eleven_multilingual_v2`). STS: `/v1/speech-to-speech/<voice_id>`
   (multipart: audio file, `model_id` `eleven_multilingual_sts_v2`). PCM output

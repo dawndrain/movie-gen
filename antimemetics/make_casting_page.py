@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""Build casting.html: each character's anchor portrait beside their three
-voice-design candidates (with median-F0 stats), plus galleries for the era
+"""Build casting.html: each character's anchor portrait beside their four
+library-voice candidates (with median-F0 stats), plus galleries for the era
 variants, creature designs, and location plates.
 
 Usage: python3 make_casting_page.py   (re-run any time; cheap, local only)
 """
 import html
+import json
 import subprocess
 from pathlib import Path
 
 import numpy as np
 
-from make_voice_auditions import DESIGNS
+from make_voice_auditions import LINES
 
 HERE = Path(__file__).parent
 ANCH = HERE / "anchors"
@@ -31,14 +32,26 @@ CAST = {
     "ulrich": (None, "ω-0 guardian ghost — voice only, no body"),
     "marness": ("marness_restored", "Founder of the Division (restored era)"),
     "grey": ("grey", "SCP-4739, the kill agent"),
+    # small parts — cast 2026-09-19
+    "marness_old": ("marness_old", "Marness on his deathbed, 90+ (de-ages on "
+                    "camera into the restored pick — #5 is that same actor)"),
+    "clay": ("clay", "The assistant who was never hired"),
+    "li": ("li", "Site 167 director; sleeper"),
+    "sanchez": ("sanchez", "ω-0 commander (noösphere)"),
+    "lujan": ("lujan", "Conductor"),
+    "bochner": ("bochner", "Screener at the staging area"),
 }
 
 EXTRAS = [
     ("marion_young", "Marion — field agent era (~1990s)"),
     ("adam_young", "Adam — young violinist era"),
-    ("marness_old", "Marness — dying, 90+"),
-    ("clay", "Clay — the assistant who was never hired"),
-    ("li", "Michael Li — sleeper"),
+]
+# the one creature that talks: a treatment of Hughes' voice, not a casting
+ORGANISM = [
+    ("organism_1_static", "1 — static (noise carrier)"),
+    ("organism_2_mosquito", "2 — mosquito whine, detuned L/R"),
+    ("organism_3_both", "★ PICKED — 3 — whine riding on static"),
+    ("organism_0_dry", "reference — Hughes' untreated read"),
 ]
 CREATURES = [
     ("germ", "The germ — memory prosthesis (four pupils)", "tall"),
@@ -96,21 +109,49 @@ def img_or_note(anchor, cls="port"):
 
 
 def main():
+    lib_json = HERE / "auditions_lib" / "library_cast.json"
+    lib = json.loads(lib_json.read_text()) if lib_json.exists() else {}
+
+    def gallery(items, cls):
+        cells = []
+        for item in items:
+            name, label = item[0], item[1]
+            c = item[2] if len(item) > 2 else cls
+            cells.append(f'<figure>{img_or_note(name, c)}'
+                         f'<figcaption>{html.escape(label)}</figcaption></figure>')
+        return "".join(cells)
+
     cards = []
     for char, (anchor, role) in CAST.items():
-        line = DESIGNS[char][1]
+        line = LINES[char]
         rows = []
-        for i in (1, 2, 3):
-            mp3 = AUD / f"{char}_{i}.mp3"
-            if not mp3.exists():
-                rows.append(f'<div class="cand">candidate {i}: pending</div>')
-                continue
-            f0 = median_f0(mp3)
+        for c in lib.get(char, []):
+            i = c["slot"]
+            tags = " · ".join(str(c[k]).replace("_", " ") for k in
+                              ("age", "accent", "descriptive", "use_case")
+                              if c.get(k))
+            # recording defects only — says nothing about the PERFORMANCE
+            # (flat/monotone reads measure fine; that call is the director's)
+            warn = (f' <span class="warn">⚠ recording: '
+                    f'{html.escape(" + ".join(c["read_flags"]))}</span>'
+                    if c.get("read_flags") else "")
+            star = {True: "★ PICKED — ", "alt": "☆ alternate — "}.get(c.get("picked"), "")
             rows.append(
-                f'<div class="cand"><div class="vname">Candidate {i} '
-                f'<span class="f0">{f0:.0f} Hz</span></div>'
-                f'<audio controls preload="none" src="auditions/{char}_{i}.mp3">'
-                f'</audio></div>')
+                f'<div class="cand{" picked" if star else ""}"><div class="vname">{star}{i}. '
+                f'{html.escape(c["name"])} '
+                f'<span class="f0">{c["read_f0"]} Hz · {html.escape(tags)}'
+                f'</span>{warn}</div><audio controls preload="none" '
+                f'src="auditions_lib/{char}_{i}.mp3"></audio></div>')
+        if not rows:
+            rows.append('<div class="cand">library candidates pending</div>')
+        old = "".join(
+            f'<div class="cand"><div class="vname">designed {i}</div>'
+            f'<audio controls preload="none" src="auditions/{char}_{i}.mp3">'
+            f'</audio></div>' for i in (1, 2, 3)
+            if (AUD / f"{char}_{i}.mp3").exists())
+        if old:
+            rows.append('<details><summary>superseded voice-design previews'
+                        f'</summary>{old}</details>')
         cards.append(f"""
 <div class="card">
   {img_or_note(anchor)}
@@ -122,14 +163,10 @@ def main():
   </div>
 </div>""")
 
-    def gallery(items, cls):
-        cells = []
-        for item in items:
-            name, label = item[0], item[1]
-            c = item[2] if len(item) > 2 else cls
-            cells.append(f'<figure>{img_or_note(name, c)}'
-                         f'<figcaption>{html.escape(label)}</figcaption></figure>')
-        return "".join(cells)
+    organism = "".join(
+        f'<div class="cand"><div class="vname">{html.escape(label)}</div>'
+        f'<audio controls preload="none" src="auditions_lib/{name}.mp3"></audio></div>'
+        for name, label in ORGANISM if (HERE / "auditions_lib" / f"{name}.mp3").exists())
 
     page = f"""<!doctype html><meta charset="utf-8">
 <title>Antimemetics Division — casting &amp; anchors</title>
@@ -150,6 +187,7 @@ img.port, .noimg.port {{ width:220px; aspect-ratio:3/4; border-radius:6px;
 .role {{ color:#97a29b; margin:0 0 6px; font-style:italic; }}
 .line {{ color:#8fc7a4; font-style:italic; margin:4px 0 12px; }}
 .cand {{ margin:8px 0; }} .vname {{ font-size:14px; margin-bottom:2px; }}
+.warn {{ color:#c9803f; font-size:12px; margin-left:6px; }}
 .f0 {{ color:#6a756e; font-size:12px; margin-left:6px; }}
 audio {{ width:100%; max-width:440px; height:32px; }}
 .grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr));
@@ -160,17 +198,29 @@ img.wide, .noimg.wide {{ aspect-ratio:16/9; object-fit:cover; }}
 img.tall, .noimg.tall {{ aspect-ratio:3/4; object-fit:cover; }}
 figcaption {{ font-size:13px; color:#97a29b; margin-top:4px; }}
 p.note {{ color:#97a29b; }}
+.cand.picked .vname {{ color:#d9b45e; font-weight:600; }}
+details {{ margin-top:10px; color:#6a756e; font-size:13px; }}
 </style>
 <h1>There Is No Antimemetics Division — casting &amp; anchors</h1>
-<p class="note">Three voice-design candidates per character (none saved to the
-voice roster yet — picks get promoted from their preview IDs, so re-casting is
-free). Portraits are first-look anchors: faces are invented where qntm gives
+<p class="note">Four REAL library voices per character (professional actor
+clones from the ElevenLabs Voice Library, screened by register — voice design
+was dropped because it keeps returning the same half-dozen speakers). None
+hold a voice slot yet; picks get re-added from library_cast.json. Portraits are first-look anchors: faces are invented where qntm gives
 none; canon details are in characters.md. Re-roll any anchor by deleting its
 PNG and re-running make_images.py.</p>
 {''.join(cards)}
 <h3 class="sec">Era variants &amp; remaining cast</h3>
 <div class="grid">{gallery(EXTRAS, "tall")}</div>
 <h3 class="sec">Creatures &amp; design objects</h3>
+<div class="card"><div class="meta"><h2>HUGHES-ORGANISM</h2>
+<p class="role">The only creature with lines. &ldquo;Its voice isn't truly
+audible&hellip; like maddening static, a mosquito's whine in stereo.&rdquo; It is
+Bart Hughes, so this is his cast voice used as a vocoder modulator
+(make_organism_voice.py) — headphones for the stereo beat. The rest are sound
+design, not voices: SCP-4987 = distant baying dogs, Nema = infrasonic call,
+SCP-3125 speaks only through the Hostile, SCP-055 never speaks.</p>
+<p class="line">DO YOU HAVE IT &mdash; NO DOCTOR. NO MACHINE &mdash; WHEELER</p>
+{organism}</div></div>
 <div class="grid">{gallery(CREATURES, "tall")}</div>
 <h3 class="sec">Location plates</h3>
 <div class="grid">{gallery(LOCATIONS, "wide")}</div>

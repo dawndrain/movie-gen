@@ -27,11 +27,17 @@ ANCHORS = [
      "jacket sleeves rolled to the forearm over a plain white shirt. "
      + PORTRAIT_STYLE, []),
     ("marion_young", "3:4",
-     "The same woman as the reference image but aged 30: same small "
-     "sharp-featured face, high cheekbones, grey eyes, dark brown hair with "
-     "no grey pulled back in a low ponytail, no glasses. She wears a plain "
-     "dark field jacket over a grey t-shirt, 1990s American government field "
-     "agent. " + PORTRAIT_STYLE, ["marion_chief"]),
+     # canon: married 1995, flashbacks predate it -> both ~30, a full twenty
+     # years before the present. A ref image drags its AGE along with its
+     # face, so the youth has to be spelled out physically, and low-balled.
+     "The woman from the reference image as she looked TWENTY YEARS EARLIER, "
+     "a young woman of 28: recognisably the same bone structure, high "
+     "cheekbones and grey eyes, but a visibly young face — smooth unlined "
+     "skin, fuller cheeks, soft jawline, no crow's feet, no forehead lines, "
+     "no under-eye hollows. Glossy dark brown hair with no grey at all, "
+     "pulled back in a low ponytail, no glasses. She wears a plain dark "
+     "field jacket over a grey t-shirt, early-1990s American government "
+     "field agent. " + PORTRAIT_STYLE, ["marion_chief"]),
     ("adam_50", "3:4",
      "A British man of fifty, tall and lanky, angular features, long "
      "straight nose, thick dark hair greying heavily at the temples swept "
@@ -39,10 +45,14 @@ ANCHORS = [
      "suit with a discreet platinum wristwatch, platinum cufflinks and a "
      "plain platinum wedding ring. " + PORTRAIT_STYLE, []),
     ("adam_young", "3:4",
-     "The same man as the reference image but aged 30: same angular "
-     "features and long straight nose, thick dark hair with no grey, rimless "
-     "spectacles. He wears white-tie concert dress, black tailcoat and white "
-     "bow tie, a professional orchestral violinist. " + PORTRAIT_STYLE,
+     "The man from the reference image as he looked TWENTY YEARS EARLIER, "
+     "a young man of 28: recognisably the same angular bone structure and "
+     "long straight nose, but a visibly young face — smooth unlined skin, "
+     "fuller cheeks, no forehead lines, no creases beside the mouth, no "
+     "hollows under the eyes. Thick glossy dark hair with no grey at all, "
+     "rimless spectacles. He wears white-tie concert dress, black tailcoat "
+     "and white bow tie, a young professional orchestral violinist. Bare "
+     "hands, no rings, no wedding ring. " + PORTRAIT_STYLE,
      ["adam_50"]),
     ("kim", "3:4",
      "A Korean-American man in his mid thirties, slight build, short black "
@@ -54,12 +64,24 @@ ANCHORS = [
      "a flurry of wild curly greying hair, thick-lensed thick-rimmed black "
      "glasses. He wears a white short-sleeved engineer's shirt with a "
      "laminated ID badge on a lanyard. " + PORTRAIT_STYLE, []),
+    # O5-8: look C picked 2026-09-19 out of five (A ageless/symmetrical read
+    # as a masculine woman; B overcorrected to a weathered heavy; D pharmacist
+    # and E young-face/old-eyes lost). Strangeness = elongation + mismatched
+    # colouring, sex unambiguous. Losers in anchors/_prev/o5_8_{a,b,d,e}.png.
     ("o5_8", "3:4",
-     "A man of indeterminate age, could be 45 or 75, tall and very still, "
-     "perfectly symmetrical unlined face with deep-set pale eyes that look "
-     "much older than the face, close-cropped white hair, unusually long "
-     "elegant hands folded in front of him. He wears an immaculate "
-     "midnight-blue suit with no tie. " + PORTRAIT_STYLE, []),
+     "A man of about fifty-five, plainly male, with El Greco proportions: "
+     "very tall and thin, a long narrow face with a high forehead, long "
+     "nose and long chin, hollow cheeks, dark five-o'clock shadow, heavy "
+     "dark eyebrows over large pale grey eyes set slightly too far apart, "
+     # gaunt + long face + grey swept hair = Peter Capaldi; + slicked black
+     # hair = Nick Cave. Both shelved in _prev/. Pale sandy colouring has
+     # no famous owner.
+     "thin pale sandy-red hair cropped short and receding at the temples, "
+     "pale freckled skin, almost invisible blond eyelashes, long thin "
+     "neck, very long "
+     "spidery fingers folded in front of him, standing preternaturally "
+     "still. He wears an immaculate midnight-blue suit with a white shirt "
+     "and no tie. " + PORTRAIT_STYLE, []),
     ("hostile", "3:4",
      "A gaunt young American man of about twenty, skinny, pale discolored "
      "skin, dirty brown grown-out hair that was once a fashionable haircut, "
@@ -110,6 +132,26 @@ ANCHORS = [
      "precise side-parted black hair going grey, thin steel-rimmed "
      "glasses, in a conservative mid-grey suit and dark tie. "
      + PORTRAIT_STYLE, []),
+    # faces invented — qntm describes none of these three beyond Lujan's build
+    ("sanchez", "3:4",
+     "A Mexican-American man of about forty-eight, compact and wiry, "
+     "close-cropped black hair greying at the sides, deep-set tired dark "
+     "eyes, clean-shaven with a hard narrow mouth, a thin old scar through "
+     "one eyebrow. He wears a plain dark grey tactical field jacket zipped "
+     "to the collar, no insignia. " + PORTRAIT_STYLE, []),
+    ("lujan", "3:4",
+     "A Spanish orchestra conductor of about sixty, medium height and very "
+     "heavy-set, barrel chest and thick neck, broad fleshy face, swept-back "
+     "thinning grey hair worn a little long at the collar, neat grey "
+     "goatee, heavy-lidded dark eyes. He wears white-tie concert dress, "
+     "black tailcoat, white waistcoat and white bow tie. "
+     + PORTRAIT_STYLE, []),
+    ("bochner", "3:4",
+     "An American woman of about thirty-five, medium build, plain tired "
+     "face with no makeup, light brown hair in a tight practical bun, "
+     "rectangular rimless glasses. She wears pale blue medical scrubs "
+     "under an open white lab coat with a laminated ID badge on a lanyard "
+     "and blue nitrile gloves. " + PORTRAIT_STYLE, []),
     # ---- creatures & design objects ------------------------------------
     ("germ", "3:4",
      "Creature design reference: a soft-bodied pale blue biological "
