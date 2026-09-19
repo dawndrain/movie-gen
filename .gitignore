@@ -1,3 +1,6 @@
+# --- projects adapting copyrighted sources (playbook rule) ---
+tk/
+
 # --- generated media & bulk outputs (kept on disk, not in git) ---
 outputs/
 **/outputs/
@@ -78,3 +81,20 @@ other_movies/homo_sapien/animatic.py
 # curated showcase assets are the exception to the media bans
 !docs/**
 long_game/submission_kit/dawns_info.md
+eye_of_argon/
+unsong/
+amigara/
+
+# local model weights (whisper ggml etc.)
+tools/models/
+
+# song lyrics / timed transcripts of commercial songs — never committed
+**/audio/
+**/lyrics_timed.md
+*.srt
+
+# raw scraped wiki pages (extract.py input; the clean chapter text is committed)
+antimemetics/book/html/
+
+# !docs/** above re-includes these; ignore again
+docs/**/.DS_Store
