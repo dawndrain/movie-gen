@@ -58,6 +58,18 @@ def run(job):
         out = r.stdout.strip().splitlines()
         if r.returncode == 0 and out and Path(out[-1]).exists():
             subprocess.run(["cp", out[-1], str(dest)])
+            # pipelined QC: if the project defines qc_hook.py, fire it on the
+            # fresh clip (detached — never blocks a worker slot)
+            hook = ROOT / "qc_hook.py"
+            if hook.exists():
+                qdir = outdir / "qc"
+                qdir.mkdir(exist_ok=True)
+                with open(qdir / f"{name}.log", "w") as lg:
+                    subprocess.Popen(
+                        [sys.executable, str(hook), name, str(dest)],
+                        cwd=ROOT, stdout=lg, stderr=lg,
+                        env={**__import__("os").environ,
+                             "KMP_DUPLICATE_LIB_OK": "TRUE"})
             return f"OK {name}" + (" (std: has audio ref)" if upgraded else "")
         (outdir / f"{name}.err").write_text(r.stdout + r.stderr)
     return f"FAIL {name}"

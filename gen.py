@@ -88,6 +88,8 @@ def run(kind: str, args: argparse.Namespace) -> Path:
             cmd += ["--audio", ref]
         if args.no_audio:
             cmd += ["--generate_audio", "false"]
+        if args.genre:
+            cmd += ["--genre", args.genre]
     else:
         cmd = [
             "higgsfield", "generate", "create", "nano_banana_2",
@@ -129,7 +131,7 @@ def main() -> None:
     video = sub.add_parser("video", help="Seedance 2.0 video")
     video.add_argument("prompt")
     video.add_argument("--model", default="seedance_2_0",
-                       choices=["seedance_2_0", "seedance_2_0_mini"])
+                       choices=["seedance_2_0", "seedance_2_0_mini", "seedance_2_5"])
     video.add_argument("--resolution", default="480p",
                        choices=["480p", "720p", "1080p", "4k"])
     video.add_argument("--duration", type=int, default=5)
@@ -143,6 +145,7 @@ def main() -> None:
     video.add_argument("--video", action="append", help="video reference (up to 3)")
     video.add_argument("--audio", action="append", help="audio reference (up to 3)")
     video.add_argument("--no-audio", action="store_true")
+    video.add_argument("--genre", help="Seedance foley genre (action/comedy/horror/epic/...)")
 
     image = sub.add_parser("image", help="Nano Banana Pro image")
     image.add_argument("prompt")

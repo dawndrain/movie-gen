@@ -190,8 +190,12 @@ CLIPS = [
      f"At the mouth of a firelit cave 40,000 years ago, {W['may_sapien']} holds "
      f"out a scrappy little wildflower to {W['ollie_sapien']}, beaming with "
      f"total confidence, and pushes it toward him insistently when he doesn't "
-     f"react. He stares at the flower, then at her, completely stunned, and "
-     f"very slowly takes it. They are the ONLY two people in the frame; the "
+     f"react. He stares at the flower, then at her, completely stunned, "
+     f"hesitates, then takes it. SHE BEAMS THE ENTIRE CLIP — her proud "
+     f"delighted grin stays at full brightness from the first frame to the "
+     f"last frame, never fading, never falling, never going neutral; she is "
+     f"having the best moment of her life throughout. They are the ONLY two "
+     f"people in the frame; the "
      f"cave is otherwise completely EMPTY, no other people. {STATIC} "
      f"{FRAME_LOCK} {NOSOUND} {NEG}",
      ["may_sapien", "ollie_sapien", "loc_cave"]),
