@@ -1,5 +1,1861 @@
 # Project log — dated postmortems, war stories, and corrections
 
+> Addendum (2026-09-05 — SKYLIGHT v7: the doors gag, the gray, and real
+> voices): The director asked for the Severance nod (Macrodata / Microdata /
+> Mesodata Refinement doors) as if it were new — it had shipped in v6 as a
+> single 5s empty wide (a04b_wings) and never registered. Lesson: a gag
+> the director described as a SEQUENCE ("a door, then a door, then a door,
+> where she works") dies as one establishing shot; it's a rhythm joke and
+> needs three cuts with the character in them. Restaged as a04b_macro /
+> a04c_micro (she walks past, 2.5s / 2.0s) / a04d_meso (she goes in,
+> 3.5s, locked). Text held on the first roll for the two walk-bys; the
+> punchline roll wrote "MESODATA REFINEMENT: G-1483" on the sign (the
+> model fused the sign with her badge) and turned her to camera — fixed
+> by "exactly and only ... (no other words or numbers on the sign)" and
+> staging her from behind mid-stride. "Still all gray" note: phase A is
+> graded at saturation 0.35 on frames whose grey-blue shirts carry almost
+> no chroma, so not only does the compound read gray, the phase-G "the
+> shirt's blue quietly returns" payoff never shows either (f02b_lucy at
+> G is still gray). Built a decision page (make_color_compare.py →
+> color_compare.html): free grade knob (0.35/0.50/0.65) vs a baked-in
+> hue (cornflower / sage regens of a08 + a05, shown under A and G).
+> Sage is indistinguishable from current (the anchor pulls the hue back);
+> cornflower is clearly a color; the a08 cornflower sketch dressed the
+> two colleagues in scrubs — the anchor-less "identical X-shirt uniform"
+> phrase reads as medical. Recommendation on the page: cornflower frames
+> + phase A at 0.45. Voices: the director called Ray's designed voice
+> (slot-1 male attractor, exactly as the 2026-08-24 embedding study
+> predicted) "abysmal ... doesn't sound like how any real person talks"
+> and asked for REAL voices. ElevenLabs' Voice Library has thousands of
+> professional clones of real actors (GET /v1/shared-voices, category
+> professional/high_quality, filter by gender/age/accent/use_case; POST
+> /v1/voices/add/{owner}/{voice_id} adds one to the account, ~40 slots
+> free on the pro tier). Eight conversational American males added as
+> SKY_ray_* and TTS'd on his b06+b08 lines → ray_auditions.html. This is
+> the escape hatch the playbook's attractor-pool finding asked for:
+> leads from non-design sources. Also flagged by the director: the
+> assembly-hall tech era drifts per frame ('84 Macintosh with Apple logo
+> next to a late-90s PC running a modern video-call UI in f02c_call)
+> because ASSEMBLY only says "ordinary beige desktop computer" —
+> era-ambiguous props must be pinned in the constant or the model picks a
+> decade per frame. Tooling gotcha: a `(cmd && cmd) > log &` launched
+> inside a backgrounded shell is NOT killed when the wrapper exits — it
+> detaches and keeps running invisibly. I assumed it died and relaunched,
+> so both runs generated every frame (~6 wasted credits) and the stray,
+> still holding the OLD a04d prompt, overwrote the approved reroll four
+> seconds after it landed; the seg contact sheet caught it (restored from
+> outputs/raw by timestamp). Never `&` inside run_in_background; check
+> `ps` for gen.py before relaunching. Screening note, same night: "no
+> sound at all for the first minute" — the compound plays hum-only by
+> design, but the generated hum bed is almost entirely sub-150 Hz
+> (>1 kHz at -67 dB), which laptop/TV speakers cannot reproduce, so the
+> load-bearing bed was literally inaudible on the director's screen.
+> Fix: hum_loop is now DERIVED (make_ambience.derive_hum) from the
+> stitched bed (kept as hum_sub_loop) + itself one and two octaves up +
+> a 300-2500 Hz pink-noise air band; humwarm/humdark re-derive from it.
+> Energy above 300 Hz in the opening rose ~9 dB. Lesson for the playbook:
+> audition every ambience bed on laptop speakers, not headphones, and
+> band-check low drones (`highpass=f=300,volumedetect`). And the
+> director wanted score when she first sees the sky — "the hum IS the
+> score" was too pure: the wonder cue now plants at a03_skylight and
+> cuts at the doors gag, so its return at the run reads as a callback.
+> animatic_v8. Ray recast the same night: eight library voices →
+> three finalists (Stokes/Cooper/Boyd) → round-2 page with each reading
+> ALL his lines stitched into the real exchanges with G's takes (the
+> in-scene stitch is what made the pick easy; a solo audition line
+> didn't). Cooper (126 Hz, quickest read) chosen over Stokes (106 Hz,
+> too close to the Operator's 103). animatic_v9. Then the live
+> screening-notes round (v10/v11): compound sat 0.35→0.50 (B1 0.65, F
+> 0.25 moved with it), phase G to 1.0 + warm ('the end should be raw'),
+> the night bed re-briefed without crickets (they read as a
+> rattlesnake at the crossing), Ray's face drift fixed (b04/b09 had no
+> ray anchor AND the RAY constant never said 'beard' — the anchor lost
+> to the text in b09 even once the ref was added; identity constants
+> must name every feature the anchor shows), the manuscript title page
+> re-briefed from 'tall ornate hand-inked capitals' (came back typeset)
+> to hard-pressed ballpoint with SOLARA struck through, and a
+> concrete-vs-liminal-office pilot (liminal_compare.html) because the
+> director asked whether all the brutalist concrete was 'a little
+> much' — it is; sage-green drywall + drop ceiling reads Severance AND
+> answers the color note. INCIDENT: a str.find-based prompt edit
+> matched the shot's PHASE_OF entry instead of its FRAMES entry and cut
+> ~570 lines out of spec.py (untracked, no backup). Recovered by
+> exec'ing __pycache__/spec.cpython-312.pyc into a namespace and
+> re-emitting the lost section as literals — values verified identical,
+> comments for that stretch lost. Lessons: anchor edits on the
+> unique ' "shot":\n' FRAMES form (leading space) or use a parser;
+> and commit skylight/ — spec.py has been untracked for a month.
+> Second race the same hour: a make_images run that started before a
+> prompt edit regenerated the retired frame with the OLD prompt (it
+> imports spec at start; skip-if-exists sees the moved file as
+> missing). Move frames only when no generator is running.
+> Awaiting: liminal verdict, Cuddlepup-tab shot, terminal-era call.
+
+## 2026-09-05 — Amigara: Japanese-language cut with English subtitles
+
+Director's experiment: the whole film spoken in Japanese, English subs
+burned in. `animatic_v5_japanese.mp4` (7.80 min vs 6.97 English — the
+Japanese lines run ~12% longer). All overrides live outside spec.py
+(`spec_ja.py` + `build_v5_japanese.py`, the build_v5ja.py vo/-swap
+pattern); the American cut stays canonical.
+
+The earlier "jp"/"ja" cuts were never Japanese — v5jp was Japanese-
+ACCENTED English, v5ja was the Japanese library clones speaking
+English. This is the first time the voices speak their own language.
+Cast = the round-1 ja library picks (Akira/Rie/Koji/Henry) plus a new
+rescuer, Sekishusai (205 Hz, "cheerful, clear" — nearest native match
+to the 182 Hz thin American rescuer), adopted as amigara_ja_sekishusai.
+Translation was done in-house, chunk-aligned: every line is a list of
+(japanese, english) sentence pairs in the same order, so the subtitle
+for a chunk is timed by that chunk's share of the measured line
+duration — no word timestamps, and it tracks well enough on the
+16-second Nakagaki speech (verified on frame grabs). Register: Owaki
+polite to Yoshida until they're a couple, plain after and in his own
+head; Nakagaki plain and serene; rescuer 俺; surveyor polite to 先生.
+
+Findings:
+(1) **Kanji-reading fumbles are the Japanese form of the
+phoneticize-every-channel law.** Whisper-ja QC (faster-whisper small,
+language=ja; the unpitched .raw take for the VO_FX lines, because the
+pitch shift alone wrecks whisper) flagged the same words across
+different voices and takes: 吉田 (heard クリタニー/期待), 岩 (がお/
+キャオ/顔 — three separate lines), 夢 sentence-initial (行く絵/意味込め),
+今朝, 隣, 三十, 滑らか, 刑. Writing those in kana (よしだ, いわ, ゆめ,
+けさ, となり, さんじゅう, なめらか) and rewriting 刑 as 刑罰 fixed every
+one on re-roll; whisper then heard the kanji back. Amigara is katakana
+(アミガラ) from the start. The em-dash "——" is voiced as a stray
+syllable in eleven_multilingual_v2 (b07 "手を——手を" came back "手をよ、
+瓶を"); the TTS text now swaps it for "、" while the subtitle keeps the
+dash. Whisper-ja on synthetic speech is noisy even when correct
+(homophone kanji swaps, 穴→木/国), so the threshold is loose (0.75) and
+the flags are read, not trusted.
+(2) **drawtext mis-measures CJK width** from the Hiragino .ttc — the
+Japanese title AND the English line under it both landed left of
+centre by the same amount. libass (`ass=` filter, explicit PlayRes and
+\pos) centres correctly; the burned subtitles go through libass too
+(auto-wrap, outline), via a generic `make_animatic.SUBS` hook that is
+inert when empty.
+(3) Speech anchor -19.2 LUFS on the Japanese VO vs the American mix —
+the bed gains recomputed themselves, nothing hand-tuned.
+
+Open for the director: whether Japanese-with-subs is the film; if so,
+the dialogue pilots (a03, b04) are void and Seedance dialogue prompts
+need Japanese speech + these refs. Loose end: 5 amigara_ja_* voices now
+in the workspace (was 4).
+
+Same day, director: "I like the Japanese a lot more than I expected" —
+Seedance test ordered. **Seedance performs Japanese dialogue first
+try**: a03_ask (two speakers, 3 lines) and b04_my_hole re-shot with the
+Japanese lines quoted in the prompt, Japanese voice refs cut from the
+vo_v5_japanese TTS (anchors/voice_ja/, pitch-checked 120/193/139 Hz),
+and the accent lock rewritten to "speaks his lines in natural fluent
+native JAPANESE — every word in the Japanese language, never English".
+Whisper auto-detect: ja at 0.99 / 0.97, line match 0.94 / 0.98, lips
+in sync on the frame strips, identity held. One ear-check: 断層 came
+back as ダンス on a03 (Seedance or whisper — unresolved). ~48 credits.
+build_pilot_ja.py emits the batch; outputs/pilot_ja/.
+
+Director notes on the same skim (review_2026-09-05.html carries the
+candidates, nothing adopted): (1) horror not landing yet; (2) the
+last frames — holding hands — don't match the monstrous far-side
+silhouettes (true: f07/f08 render ordinary well-proportioned outlines
+and f09 is a bas-relief handshake, after f04's wildly stretched
+outline); (3) the reveal should be gigantic — "every person has a hole
+waiting for them". Six Nano Banana candidates in outputs/candidates/:
+three colossal-amphitheater reveals (tiers of silhouettes rising into
+cloud, tiny figures for scale — imposing, though they read as terraced
+rows, more necropolis than fault; next pass wants irregular scatter),
+and deformed-outline f07/f08/f09 (stretched strand-limbed figures whose
+inner arms converge; the clasped hands as a flat black cut-through,
+not a carving). Assessment given to the director: the cut is a
+romance with three horror images; fixes proposed are the reveal and
+ending restage, fewer even-lit couple portraits, a POV-into-the-black
+beat, and body-shaped passage frames instead of a cave corridor.
+
+Director picks, same evening: a06_giant_C and f08_strands_B adopted
+(f09_hands_B "still looks too much like actual hands"); new note that
+Act E's passage "just looks like a normal cave" — must be constricting,
+"only that hole's person could move through"; more f05 candidates
+asked for. Done: FAULT rewritten colossal (FAULT_V5 kept), CROWD
+sentence rides behind HOLES in the wall shots, new anchors fault_giant
+(= a06_giant_C) and ending_pair (= f08_strands_B), DEFORMED constant
+for the lovers' outlines; a09/b01/d03/f07 re-rolled off the new
+anchors and ADOPTED (frames_v5_backup/ holds v5). d03's first re-roll
+came back in daylight — the day anchor overrode "at night"; "deep
+night, sky black, wall visible only where the beam sweeps" over "the
+same wall as the reference" fixed it in one. Candidates awaiting picks
+(review_2026-09-05.html §4): f09 ×3 (strand-fingers / pure knot /
+joined channel with knot — the last recommended), passage ×3 (a
+body-shaped BORE described as a skin-tight stone sheath; e01_sliver_B
+recedes to a person-shaped coin of daylight, e03_narrow_C has Owaki
+wedged from behind — both strong), f05 ×7 over two rounds. Creature
+lesson: Nano Banana will not stretch a body from adjectives ("drawn
+out impossibly long", "pulled taffy", Giacometti/funhouse all came
+back human-proportioned, and a yoshida ref dragged her back into her
+sweater); what worked was a SHAPE reference — f04's deformed
+silhouette passed as an image ref with "EXACTLY the proportions of the
+black outline in the reference image" (f05_E_outline, emaciated and
+stretched, first roll after one filter bounce on the word "naked").
+Animatics not rebuilt yet — one rebuild (English + Japanese) after the
+f09 / passage / f05 picks.
+
+Later the same night: the director's picks matched every recommendation
+(f09_hands_wide, e03_narrow_C wedged Owaki, f05_E_outline), with one
+keep — c02_dream1's original dark sliver "already pretty good with all
+the darkness", so e01 stays v5 (the bore frame is on file as
+e01_sliver_B). Then the nude problem: f05_E_outline is naked, and a
+draft-mode Seedance PROBE (mute, 5s, half credits — the cheap way to
+ask the start-image filter a question) came back FAIL for the nude
+frame and OK for the same shape-ref creature in a camisole and shorts
+(f05_E_under): the covered frame is the shooting frame, the underwear
+convention holds for creatures too. Then a full NOTES ROUND off the
+Japanese animatic:
+ (1) warm music under a05 — the "hands" cue now ends at a05 (silence
+     into the reveal), only the offered hand gets it;
+ (2) b07's black "looks looney tunes" — restaged twice (v1 of the
+     restage made a cave DOORWAY with his arm outside it; "keeps the
+     exact human outline of the reference image" + hole_plate fixed it);
+ (3) her hole had three silhouettes — new anchor her_hole_plate (= c05,
+     the contorted long-haired one) and a HER constant; c04, c07, c08,
+     d05, d10, d11 re-rolled off it, ONE shape now (d10 needed a second
+     roll with hole_plate added to get HIS opening beside hers);
+ (4) b10 "way more dramatic, see into the tunnel, he doesn't sound
+     distraught" — new shot b09b_inside (helmet lamp, a bare foot
+     sliding around the bend, rope going taut), b10 restaged as the
+     rescuer hauled out backward mid-line, and the line re-cut through
+     eleven_v3 with audio tags ("[shaken, breathless, close to tears]",
+     tags silent on whisper) in both languages — outputs/b10_takes/
+     holds shaken/sobbing/hollow/v2-unstable + originals;
+ (5) d10/d11 "way more intense, no music" — dread cue now runs from
+     d10 into the passage (deeptime from e01), both frames restaged
+     with the flashlight on the ground lighting him from below and both
+     openings in frame;
+ (6) "happy music at the end reeeeally isn't working" — the motif
+     returns WARPED (mus_hands_warped: rubberband -4 st / 0.72 tempo,
+     lowpass 1.6k, echo), the same trick as his voice pitching down;
+     the opening cue is unchanged so the irony engine still has a
+     tender thing to corrupt — director to judge;
+ (7) "he should call her beautiful" — new c10 line "You're so
+     beautiful." / 「君は、本当に綺麗だ。」 between hers and "Tomorrow",
+     echoing a07's 綺麗だ about the fault; inserting a line SHIFTS the
+     later index, so the stale c10_held_1 mp3 had to be deleted in both
+     vo dirs or TTS-skip-existing would have kept the wrong take.
+Film pass started the same night ("in prep for when my friend comes
+over"): spec.CLIPS authored for all 54 shot-frames (frame-overrides-
+prompt, from the adopted frames), OVERLAY extended to every off-screen
+line (b09's rescuer, both dreams, d04, e02, e04, f04), make_clips_ja.py
+emits the Japanese batch (Japanese lines swapped into the prompts,
+voice_ja refs for all five, durations from the Japanese VO). Batch 1 =
+42 stable shots, batch 2 = the 9 restaged; a03/b04 (ja test) and b06
+(mute, English pilot) reused. outputs/film_ja/. v6 animatics (57
+shots) rebuilding in both languages.
+Result, ~2.5 hours later: 51/51 clips landed FIRST ROLL (batch 1 42/42,
+batch 2 9/9), 54 shots with clips counting the reuses, ~330 s of
+footage; all 20 dialogue clips whisper-detect as Japanese (0.97-0.99),
+line match 0.79-1.00 (the 0.79 is kanji-vs-kana on the name). Strips of
+the twelve hardest shots: d11_enters SWALLOWS him into his own outline
+until only the two black openings remain (the b06 action again, in
+underwear, passed the filter); d08's shadow trick reads (he steps, the
+dark form doesn't); c07 stacks the stones; the covered creature moves
+with its long limbs; e04_stretch did NOT stretch him (he inches, arms
+lengthen a little — reshoot candidate with stronger wording or a
+mid-clip frame); e01's drift into black works. film_review.html; v6
+animatics 7.15 / 7.92 min. No film assembler exists yet — that is the
+next build.
+
+"Can you turn this into a full movie now?" — make_film.py, same night:
+outputs/film_v1.mp4, 8.14 min, 57 shots. Clips (864x496) upscaled to
+720p, graded per PHASES, the three card shots from the animatic's
+synth frames (Japanese title via build_v5_japanese's frame). Performed
+lines stay in the Seedance clip audio; their English subtitles are
+timed from whisper-ja WORD timestamps (cached outputs/film_ja/align/),
+each script chunk placed by its cumulative character share along the
+timed words, ending on the last word inside the chunk. OVERLAY lines
+are laid over from the Japanese TTS, before or after the performed
+lines as the script orders them; when the voice needs more room than
+the clip has, the clip is freeze-padded (tpad clone) at head or tail —
+b09's rescuer line lands before Owaki's performed reply that way, and
+e04's two dream lines stretch a 9 s clip to 14.9 s over a frozen last
+frame. Beds, cues, SFX marks and the sidechain duck are the animatic's
+code (imported), the speech anchor measured over the dialogue
+segments' actual audio (-18.3 LUFS). First frame sheet: subs land on
+the right clips at the right moments across 12 spot checks. Not yet
+ear-checked: clip-audio ambience under the beds, the freeze-pads in
+motion, the warped cue's mix. Reshoot list stays e04_stretch.
+
+## 2026-08-29 — Amigara + Skylight pilot rounds (first video for both)
+
+Five pilots per film, spec-driven end to end (CLIPS section appended to
+each spec.py; make_clips.py emits the batch from it, dognapped pattern;
+voice refs concatenated from the TTS lines by make_voice_refs.py and
+pitch-screened). ~240 credits total, ten for ten clips landed.
+
+Amigara (v5 dub-convention cast): all five usable. The b06 underwear
+entry passed the Seedance start-image filter AND performed the
+swallowed-by-the-black action first try — the restage-around-the-filter
+fear is now dead twice over. Dialogue matches 100%/93% (the "93%" was
+whisper spelling "my hole" as "my whole"). f05's stretched creature
+advanced toward camera with a calm face, no coaching needed.
+
+Skylight: dialogue 96-100%, the three-speaker f02b_lucy assigned all
+three voices correctly (second three-ref success). Two findings:
+(1) **a04_stream orbited** — the corridor "stream" walked a closed ring
+around G like a carousel. Frame-rooted: the start frame stages a closed
+oval, and the clip faithfully circles it (same family as the v2
+corridor-stream fights). A one-reroll topology prompt ("enters at the
+top, exits the bottom, a river around a stone, never a circle; no
+worker passes twice") OPENED the loop and got the column streaming
+in/out at the far end — real improvement, near arc still closes. If the
+director wants it fully fluvial, the fix is a frame restage.
+(2) **"LUMINARA" came out "Lumen Nara"** — the invented-name law
+(phoneticize every channel that reaches a voice model) applies to
+proper nouns coined for the film, not just hard real names; CLIP_PHON
+added to the spec for the film pass. Also confirmed: whisper dropped a
+load-bearing "don't" ("straps are just so you don't jump") that the
+pointed Gemini ear-pass verified intact — transcript QC alone would
+have flagged a clean take.
+
+Dawn's notes: horsenado horses "too large" (they were knee-high ponies —
+frame-rooted, per the start-frame law), more cuts in the duck chase
+("we could actually make it really horrifying!"), and — the big one —
+**"I've basically found the announcer's quips annoying in every one of
+these videos."** The register doctrine already said sincere straight
+man; the lesson is that even lines that FEEL like dry doc-analysis
+("There is late support. For the gorilla.") are quips when they carry
+punchline syntax — em-dash reversals, fragment twists, arch asides.
+A 15-film kill-list of ~10 clear offenders + borderlines was built and
+is PARKED awaiting her picks; nothing was cut without her word.
+
+What was built (duck5_spec.py, ~230cr): the man recast as "loaf-man"
+(pasty, tan quilted puffer — Dawn's own pitch: "the guy is pasty and
+kind of looks like a loaf of bread") with a new anchor; drake gets
+motivation with ZERO announcer lines — he cuddles his tiny horses in
+the drake's pond, a drake-POV insert shimmers him into a crusty loaf
+(the direction+irreversibility clause played it forward first try,
+again), and the honk gets Dawn's translation sub: "Bread." / "BREAD."
+at the fence. Chase recut as five fast shots (wide 3.5s, heels 2s,
+look-back 2s, trip 3.5s, tree-hide with entering webbed foot). Score
+via SCORE_WINDOWS: comedy cue dies at the cuddle cut, silence +
+heartbeat SFX through the chase, returns at the vault.
+
+War stories: (1) horsenado scale fix that WORKED — three real mallards
+standing IN the herd as a living scale reference, plus the size stated
+three ways ("size of a mallard", "backs no higher than mid-shin",
+"~35cm at the shoulder"); herd held duck-scale through the whole clip.
+(2) Adjacency struck twice in one round: both chase and fence frames
+put the drake BESIDE the man like a footrace; depth language ("five
+paces further from the camera, partially hidden by his body") fixed
+both. The fence also needed layering stated hard ("the rail passes in
+front of his legs") — attempt one put him already past the fence.
+(3) NEW failure mode, genre-drift on anatomy: "enormous orange webbed
+foot" in a horror-genre clip rendered a scaled THEROPOD TALON —
+convincing, wrong animal. Fix that worked in one roll: describe the
+anatomy positively ("broad soft triangle of swim-flipper webbing,
+the paddle foot of a mallard") plus explicit negations (NO claws, NO
+talons, NOT a reptile foot). Genre words tilt anatomy the way style
+words tilt wardrobe.
+
+
+> request). Dawn: "hm, I'm not sure if I like the new intro. We should
+> have discussed this first." Process lesson, now a standing rule (see
+> pilot-creative-changes memory): the pilot-before-batch law covers
+> CREATIVE PACKAGING — an open-ended aesthetic note ("idk if there's a
+> way to have a snazzier intro") is an invitation to pitch ONE piloted
+> episode, not to restyle sixteen films. Cleanup done: all 16
+> package builds deleted; showcase reverted to the round-4 cuts;
+> every package effect in make_film.py (sting prepend, card
+> punch/flash/whoosh, STILL_PAD 0.6, ANN_TEMPO) gated behind
+> spec.INTRO_CLIP, which is now commented out in all three specs; spec
+> title lines/holds and their VO restored so a rebuild reproduces the
+> shipped films exactly. Assets retained at zero risk: the sting clip
+> (outputs/round4/www_sting.mp4), the storm-logo frame, whoosh_hit
+> SFX, and the "_sting" spec entries — the whole package is one
+> uncommented line + a reassembly away IF she ever wants it, and any
+> future open gets pitched as stills/one-ep pilot first. Dawn's verdict on round 4: "starting to get some more laughs"
+> (liked: car handheld camera, both habitat beats, Gary getting the
+> girl, "die already", the prop-mace). Remaining note: held title/
+> winner cards read as dead air (she watches at 2x); wants a snazzier
+> open like the Onion's sports-lab parody. Fix = the Onion formula
+> itself: ONE canned over-produced series open reused everywhere.
+> Built: a generic storm-logo card (NBP) → ONE Seedance sting clip
+> (~20cr total) — lightning strikes and camera punches animated AROUND
+> the static letters ("text stays EXACTLY as in the start image,
+> never moving or morphing" held; letters stayed sharp) — trimmed to
+> 3.1s carrying "WHO. WOULD. WIN." + a new whoosh_hit SFX. Assembler
+> gained the package: INTRO_CLIP prepend, is_card() detection, decaying
+> zoom-PUNCH on card cuts (perspective z × (1+0.10·exp(−n/3))), 2-frame
+> white flash-in, auto whoosh on every card, STILL_PAD 1.0→0.6, and
+> ANN_TEMPO=1.08 (announcer-only atempo; letters/characters untouched;
+> vo_dur estimates divided by tempo so still holds don't inherit dead
+> air). Title cards went silent-1.8s punch-ins (the sting owns the
+> catchphrase; episode subtitles like "Boxing rules." stay as short
+> tails) — REMEMBER: vo_files() GLOBS by shot name, so removing a line
+> from LINES without deleting its stale mp3 leaves it in the cut;
+> purge on every line removal. All SIXTEEN WWW films reassembled with
+> the package (round-4 thirteen + gray_whales/persistence/dash ports)
+> — assembly-only, versions bumped, walmart/car re-loudnormed. Emu
+> tightened 1:47→1:42 for free from pad/tempo changes alone. Sixteen
+> concurrent rebuilds took ~1h wall — four parallel make_film runs
+> thrash the laptop (every segment re-encodes + serial lufs probes);
+> two at a time is the sweet spot.
+> Addendum (2026-08-28 — WWW round 4, the GENRE PASS: thirteen episodes
+> redone in one run, ~707 cr all-in — 27 clips ≈ 320, ~36 NBP 2k stills
+> making up most of the rest; 2k stills at this volume are a real line
+> item, not noise — balance 1804 → 1097). Director's notes (five messages, escalating): commit each ep to
+> ONE clear parodied genre; kill remaining "memespeak" narrator lines in
+> favor of real exploration of the hypothetical; trim 8s clips to their
+> actual content; show real contact ("there's never any actual
+> violence??"); fix floaty physics; plus eleven itemized notes and two
+> full episode restructures (acacia → ELEPHANT vs. THE ANTS with the
+> stomped-ants-survive beat; polar → 100 men / substitution-only-on-
+> elimination rules, bear tires, then PINS Kevin — queue yells "Die
+> already!", Kevin declines). Genre builds: emu → KEN BURNS (4 sepia
+> NBP stills incl. a dead-perfect fake Wikipedia "Result: Emu victory"
+> infobox card, a period tactical map, an aged-Australian letter-reader
+> voice designed via ElevenLabs — preview slot 2, 108 Hz, adopted
+> provisionally as dkBFlsPsg4NxhAhgs2X8 — and a solo-violin cue);
+> romans → DEADLIEST WARRIOR (two expert talking heads performed
+> in-clip VERBATIM first roll, a ballista-vs-armor-plate weapons test
+> replacing the "cardboard" ballista shot Dawn refused to watch, a
+> 1,000-battle sim card); kangaroo + polar → PPV fight night (tale-of-
+> the-tape cards, bell SFX, shared fightnight_score); car →
+> caught-on-camera phone footage (no narrator between cards, in-clip
+> laughter, Toyota badge delogo'd off both frames before shooting).
+> Technique notes: (1) spec.TRIM landed in make_film.py — 38 shots
+> trimmed; VO-fit arithmetic caught FOUR lines that would have
+> tempo-squeezed past the 1.3x warble limit (pin, pond, pivot, e5) —
+> check vo_dur against (trim - vo_in - 0.15) BEFORE shooting, and put
+> LETTERS-length VO on stills (they auto-extend), never clips. (2) The
+> likeness law fired AGAIN, same actor class: g_e5_closers (little
+> person prominent in frame) failed generic twice; anti-likeness regen
+> (round boyish face, ginger beard) passed. That's twice for little-
+> person frames — treat any prominent little-person face as a
+> likeness-screen risk and describe distinguishing features up front.
+> (3) The polar hug "second bear with a bloody chain" Dawn reported
+> was FRAME-ROOTED (the board frame was literally two bears and a
+> sled-harness chain, no Kevin) — playbook law confirmed; inspect the
+> frame before ever re-rolling. (4) g3_swarm2's "Gary starts flying"
+> got a GROUND lock block ("feet keep full weight on the ground, never
+> leaves the ground") + strengthened PHYSICS constant (ground reacts:
+> dust, shudder); the reshoot holds all four limbs planted while
+> throwing two men — contact pass verified on a contact sheet. (5)
+> NBP wiki-style pages: the article title/infobox render clean but
+> SIDEBAR link text garbles (one pseudo-link was obscene-adjacent) —
+> crop the sidebar off rather than re-roll. (6) walmart restructure
+> introduced a cart-continuity trap: a kept clip (sneer) showed the
+> OLD cart contents; restaged frame + reshoot rather than trimming
+> around it, and reordered sale-before-machete so the lava lamp's
+> cart appearance is continuous. (7) zsh word-split bit AGAIN in a
+> bash -c loop ("set -- $var" passes one word) — ten assemblies
+> failed with bare IndexError; run per-episode commands instead.
+> All 4 new dialogue clips (2 experts, Marcus interject, "Die
+> already!" queue) whisper-verified verbatim, zero re-rolls. Films:
+> acacia v4 (0:56), duck v4 (0:45 w/ giant-duck pond habitat), emu v4
+> (1:47 — the long-format KB ep), gorilla v6 (one-at-a-time
+> entrances), polar v2 (0:59), puppies v2 (0:20), walmart v2 (0:54,
+> loudnorm -20), gary v2 (0:43, short romantic wink + arm-in-arm
+> ending), car v2 (0:26, loudnorm -20), kangaroo v2 (0:47, the kick
+> CONNECTS + count), romans v2 (1:05), triangle v2 (0:23), six_pct v2
+> (1:00, fantasy-first elephant beat). Snail 3-min horror treatment
+> pitched (snail_treatment.md), production held for Dawn. Cut per
+> director: bacteria, shrimp-vs-whale, octopus heist, lions-vs-sun,
+> moose test. Ep 23 premise corrected (kid-per-day attacks YOU).
+
+> Addendum (2026-08-27/28 — WWW batch 2: TEN new episodes zero-to-cut in
+> one run, ~400 cr, balance ~1804). polar_queue, puppies, snail,
+> walmart, gary_football, car, kangaroo, romans, triangle, six_pct — all
+> boards-to-film using the boards-graduate pipeline (board frames = start
+> frames), 31 clips, 8 new Sonilo cues, 2 new beds (ice, arena),
+> batch2_spec.py. Findings. (1) DAWN CALLED THE FILTER: the babies
+> episode is unmakeable on Seedance — even the harmless walkout beat
+> ("he never touches any baby") returned "NSFW content detected".
+> Episode PARKED, boards remain. (2) NEW LAW-GRADE LESSON: Seedance
+> likeness-screens START FRAMES, not just refs — the locker-room coach
+> drifted into a Clint Eastwood likeness in NBP and the clip failed
+> three times with GENERIC "job failed" (no NSFW message; the tell vs. a
+> content flag). Regenerating the frame with an anti-likeness
+> description (round jowly face, walrus mustache, heavy glasses) fixed
+> it first roll. Generic repeated "failed" on one shot while siblings
+> pass = check the start frame for an accidental celebrity. (3) In-clip
+> dialogue is now a solved problem: coach line, the "You're drunk,
+> dude / Well, now I'm not bloodlusted" exchange, and the two-speaker
+> mace scene ("You used REAL mace?!") all performed VERBATIM first roll
+> (whisper-verified, nsp≈0). (4) A NO-NARRATOR film mixes ~8dB quiet —
+> nothing sits at the speech anchor — so walmart needed a one-off
+> loudnorm to -20 LUFS after assembly; if more muzak-only eps come,
+> build anchor-less normalization into make_film. (5) The six_pct
+> goose restraint came out exactly per the realism doctrine (chaos →
+> arm's-length neck hold → goose walks off offended). (6) Known flaws
+> shipped for review rather than retaken (retakes-regress): polar hug
+> clip grew a SECOND bear (Kevin waves from under a two-bear pile —
+> continuity break vs. one-bear premise, Dawn's call); walmart_ball
+> fantasy has a garbled text patch on the shopper's shirt in its first
+> frames; Todd's voice is provisional (premade Josh) pending Dawn's
+> ear. Boards.html repaired the same night: produced episodes now show
+> their real production beats with frames (tape cards, habitat, POV,
+> kitchen), no more bracketed production notes; make_boards no longer
+> hardcodes the ANN: prefix on dialogue/no-narrator beats; orca_seals
+> cavalry line now carries the real explanation (whales answer the
+> distress sounds of any smaller mammal).
+
+> Addendum (2026-08-27 — WWW round 3: five slate v3 films + both pilot
+> restages built overnight from Dawn's notes, ~265 cr). Production:
+> acacia +ants-climb macro clip (the unclear beat, now unmissable);
+> gray_whales +surface circling clip ("always between the calf and the
+> fins"), flee clip + "This again" sub CUT — that subtitle now lives in
+> orca_seals as the callback; persistence +kudu-POV clip (NBP returned a
+> between-the-horns over-shoulder framing instead of literal POV —
+> scarier, kept; clip prompt rewritten to the frame per the
+> frame-overrides-prompt law) + regenerated slasher score; duck_horses
+> +house-hippo habitat beat (living-room herd, resigned retriever — NBP
+> ad-libbed a "COFFEE & PONIES" mug and a BUDDY bowl, kept); emu
+> reframed to the ORIGINAL 1932 war (new title/stats/winner cards, rout
+> clip with the tracer missing wide, and the raptor-kitchen homage with
+> two kids — Seedance PERFORMED the whispered line "Don't move. It's
+> after the scones." verbatim, first roll, whisper-verified; accent
+> pending Dawn's ear). Pilots: gorilla v5 (7 bloodlusted challengers,
+> one-man-per-limb strategy that "for three full seconds is winning",
+> SAVE GARY activist anchor — sign text clean first roll — who tackles
+> a CHALLENGER; "bloodlusted" line plays over her serene face); dash v5
+> (Onion sports-news register, 20-yard handicap start, aerial gaining
+> shot, bear stops at Dave 60 yards short, sprinter "wins on merit",
+> new ON MERIT podium card). Findings: (1) NBP failed a "buried in a
+> pile of babies" winner card 3x (likely filter) — restaging babies
+> AROUND the man passed first try; change what happens, not the words.
+> (2) One NBP frame came back as a split-panel collage (d2 start-line);
+> "one seamless photograph, no split panels, no collage" + explicit
+> left/center frame geography fixed it. (3) Ensemble frames still drift
+> (little person rendered full height once, one duplicate-woman creep);
+> one targeted retry with "no duplicate people" + height language fixed
+> the worst, minor drift accepted per retakes-regress. (4) Whisper on
+> noise-only foley again hallucinated full sentences ("Let's skip this
+> part as you can see") — cross-model inconsistency remains the test.
+> Boards: babies/six_pct/walmart/orca_elephant/gary_football rebuilt to
+> Dawn's new format doctrine (characters talk back to the narrator;
+> walmart has NO narrator; six_pct goose fight is realistically WON by
+> the man). All on showcase awaiting review.
+
+> Addendum (2026-08-26 late night — WWW slate v2 built same night: full
+> register rewrite + ANIMAL SUBTITLES). All five slate films re-cut in
+> register v2 (~65 cr): every announcer line rewritten sincere, four
+> tale-of-the-tape stat cards, per-episode Sonilo score mixed full-length
+> under the VO (new score layer in make_film, ANCHOR-13dB, ducked with the
+> bed), and Dawn's new ANIMAL-TRANSLATION SUBTITLE device — deadpan
+> subtitle over an animal vocalization, burned in assembler-side
+> (spec.SUBS + drawtext; spec.VO_AT gives per-shot VO delay so a gag can
+> land before the announcer speaks). Three deployed: elephant flail "Hot.
+> Hot. HOT." (trumpet SFX), fleeing orcas "Come on. This again." (whistle
+> SFX), emu at the scone window "The scones. All of them." (drum). All
+> three verified on frame grabs — they land. Findings: (1) Nano Banana
+> tape cards went 4/4 first roll with clean text (split stat-card layout,
+> short quoted strings — THE TALE OF THE TAPE header, one big number + one
+> small label per side). (2) gray_whales restaged per the new suspense
+> doctrine — pod in transit, NOT hunting, rebuked anyway; 2 reshoot clips
+> (transit + flee), both first-roll; flee frame came out with the orcas
+> moving TOWARD camera so the clip prompt was rewritten to match the
+> frame before shooting (frame-overrides-prompt law, applied proactively).
+> (3) Whisper QC on noise-only foley hallucinates one-word phrases
+> ("Prepare toduck" / "Cameraman" on the same wav, base vs small model,
+> no_speech_prob ~0.5) — inconsistent single words across models = no real
+> speech; don't recast foley on one whisper reading. (4) boards_spec VO
+> rewritten for all 33 scenarios in register v2; walmart-vs-legionary
+> (#26, Dawn's premise) added with boards. Slate v1 VO files kept in vo/;
+> v2 lives in vo2/ via new spec.VO_DIR.
+
+> Addendum (2026-08-26 night — WWW register correction: the announcer was
+> the comedian). Director's notes on slate v1: the humor isn't working, and
+> the named offenders are all narrator quips — "The trunk has opinions",
+> "The elephant is brave. The elephant is wrong.", "here come the neutrals,
+> who remember everything". Diagnosis, by contrast with Planet Spaniel
+> (whose every line landed): Spaniel's narrator was 100% sincere
+> Attenborough — complete documentary sentences, total commitment, never a
+> wink; every line would survive in a real nature doc with the nouns
+> swapped ("the wild tennis balls have come down to graze"). The comedy was
+> the GAP between that register and the absurd content. The WWW announcer
+> instead made the jokes himself — meme-cadence fragments, borrowed
+> references ("Clever girls"), commentary *about* the footage rather than
+> information — so the clips became illustrations of quips, and a clumsy
+> quip had nothing under it. New doctrine (TREATMENT.md Register v2):
+> announcer = straight man, almost-educational real facts, ~one joke per
+> clip carried by the PICTURE (e.g. man-vs-babies: he visibly considers
+> fighting them — staged, never narrated); genuine suspense — both sides
+> get a credible factual case, no telegraphing ("One salad. Surely." flags
+> the upset from beat one), winner card is a verdict not a punchline; and
+> continuous sincere score throughout (Spaniel had wall-to-wall music; the
+> old "no score under gags" rule was a dialogue-comedy rule — playbook tone
+> rule rewritten in place). Slate v1 narration to be rewritten in the new
+> register before any further cutting; boards.html lines for the 32 pending
+> scenarios need the same pass. New episode added as #26: $100 at Walmart
+> vs. a Roman legionary (Dawn's premise — aisle deliberation as act one,
+> honestly debatable outcome).
+> — elephant/tree, orcas/gray-whales, duck-horses, persistence-hunt,
+> emu-war — ~180 cr, all clips first-roll). First use of NATIVE FOLEY as
+> the clip-audio path. Findings. (1) Seedance `generate_audio` works in
+> FAST mode (separate from the `--audio` voice-ref that fails fast) and
+> costs nothing extra; add a `--genre` (action/comedy/horror/epic) for
+> tone. Anti-narration prompt language ("no human speech/dialogue/
+> narration; animals and environment may make natural sounds") held on
+> 11/11 clips — zero spontaneous narrator, the thing the playbook feared.
+> (2) But foley CONTENT is unreliable — it mismatched the subject on ~4
+> of 11: a TIGER growl over the elephant, a FLOOR SANDER over the giant
+> duck, PENGUINS over the emus. So the workflow is: shoot with foley,
+> whisper/Gemini-QC each clip for (a) narration and (b) subject match,
+> then MUTE the mismatches (spec.MUTE_CLIPS honored in make_film) and
+> cover them with a targeted ElevenLabs SFX — keep the good foley
+> (elephant trumpet, galloping hooves, waves, underwater bubbling,
+> footsteps all landed right). Net: far richer sound than the pilots'
+> hand-placed-SFX-only mix, for one QC pass. (3) Board frames graduate
+> straight to production start frames (copy full-res to frames/, 1280
+> downscale to frames_sub/) — the boards ARE the frame layer, no reshoot.
+> (4) Tooling generalized: make_film.py reads WWW_SPEC / WWW_CLIPS env
+> vars so one assembler serves multiple episode specs; slate_spec.py +
+> make_slate_batch.py hold this batch. (5) The persistence-hunt clip is
+> the standout — Seedance put the runner REFLECTED IN THE ANTELOPE'S EYE
+> unprompted, then silhouetted him drinking water against the sun; the
+> horror framing (genre=horror foley = bare footsteps, no music) works.
+
+> Addendum (2026-08-26 evening — WWW notes round + physics shoot-out).
+> Director's pilot notes: announcer unintelligible, physics wobbly,
+> restage requests, one casting cut. Findings. (1) CORRECTED SAME
+> NIGHT — the "unintelligible announcer" was never the voice: it was
+> the stereo-segment half-speed concat bug (now a playbook law under
+> Segment concat and AV sync). One SFX-mixed segment came out STEREO
+> in a mono segment run; stream-copy concat trusts the first header,
+> so from that segment on the narrator played an octave down at half
+> speed — "normal at the start, slow and distorted after" in both
+> films. I recast the voice on a wrong diagnosis (pitch-measured the
+> VO files and mix, which matched — because the corruption happens at
+> PLAYBACK of the concat, not in any stem), shipped v3 with the same
+> bug, and only the director's second report ("still the exact same
+> bug") forced the per-segment probe that found it. The deep 91 Hz
+> voice is restored as the series announcer at the director's request.
+> Meta-lessons: verify a fix against the SYMPTOM (extract the late
+> lines from the assembled film and pitch-match them to source), not
+> against upstream artifacts; and when two independent ears report
+> the same audible defect, localize it before overriding it with a
+> meter reading. (2) REFERENCE IMAGES ARE LIKENESS-SCREENED (playbook
+> Content filters section rewritten): the regenerated lineup anchor's
+> little person drifted into recognizable Peter Dinklage and every
+> Seedance job carrying that ref — fast and std — failed bare, while
+> the same job without it passed; NBP had accepted the ref happily.
+> Bisect refs on repeated bare "failed". Interim: shoot with the
+> animal anchor only, identity carried by the start frame (held fine
+> across 8s). (3) Physics blind ran two action shots across kling3_0
+> (34 cr/8s), veo3_1-fast (34), wan3_0 (32), minimax_h3 (8 — 2K-native
+> and by far cheapest) vs seedance 2.0 fast (12): physics_compare.html
+> + sealed key, director verdict pending. TIMING: kling/veo ~90s,
+> wan/minimax ~4-6 min. (4) Reshoot regression check on "realistic
+> strength" prompts worked: "staggers three steps and sits down"
+> replaced the ten-foot yeet cleanly. (5) Ops: closing the laptop lid
+> sleeps the machine regardless of caffeinate -is; hours of background
+> renders froze silently until wake. For long unattended batches,
+> clamshell must stay open (or run on power with lid-open policy).
+> (6) Full-slate storyboards (32 episodes, ~140 NBP frames) generated
+> from a boards_spec.py of beat sheets -> boards.html; approved boards
+> reuse directly as production start frames at 2k.
+
+> Addendum (2026-08-26 — WHO WOULD WIN? pilots: two ~30s comedy matchup
+> shorts, "5 Humans vs. 1 Silverback" and "The 100-Yard Dash", built
+> zero-to-cut in one session, ~113 credits total including infra). First
+> real action-sequence project; format = title-card still + three 8s
+> action clips + winner-card still, announcer VO/sting/ambience all
+> assembler-side, clips dialogue-free (every clip fast-mode eligible).
+> Findings. (1) ACTION IS CHEAPER THAN DIALOGUE: 7 of 7 clips usable on
+> the first roll (one re-rolled for a summoning error, not motion);
+> active-verb prompts scored 4.5-13.3 on the motion meter with zero
+> dreamy-motion failures. Seedance even ADDS editorial coverage cuts on
+> action prompts (g3: wide -> close-up on the shove; d3: bear-cam /
+> runner-cam / Dave-cam) — these print as 7-10x spike flags on the
+> motion meter but are cinematic, not glitches; eyeball spikes before
+> re-rolling an action shot. (2) The lock-summoning law bit EXACTLY as
+> written: d4's lock text still described Dave ("in lane three") in a
+> shot he'd canonically fled, and the clip faithfully painted Dave
+> jogging behind the racers. A Dave-free lock plus "the man in the grey
+> t-shirt is NOT in this shot" fixed it in one roll. For matchup shorts
+> the lock must be per-SHOT cast, not per-episode cast. (3) fast+
+> --no-audio clips carry NO audio stream at all — no narration risk,
+> but also no foley; a one-shot SFX layer at assembly (ElevenLabs
+> sound-gen: pistol crack, body thud, crowd gasp, bear roar, ~anchor
+> -8 dB) sells the action for ~0 credits. Keep SFX out from under
+> punchline words — a thud at anchor-5 masked "takedown" and made
+> Gemini mishear "gorilla" as "hippo". (4) NBP is startlingly good at
+> versus-poster TITLE CARDS: split-screen art with "WHO WOULD WIN?" +
+> subtitle text rendered perfectly 4/4 first try, including a
+> grass-stained #2 suit on the podium card. Cards as assembler stills
+> (Ken Burns) keep a 30s episode at ~3 clips ≈ 36-48 credits. (5) The
+> episode announcer came from voice design's deep-bass escape zone
+> (91 Hz preview, brief asked for monster-truck-rally bass); Gemini
+> A/B ranking agreed with the pitch stats. Its gravel reads to Gemini
+> as "digital distortion/slow-mo voice" — peak-measure before believing
+> any distortion report on a designed extreme voice (measured -6.5 dB,
+> no clipping). Series infra (spec.py with per-episode shot lists,
+> unified animatic/film builder, storyboard, batch emitter) lives in
+> who_would_win/ and should template the next episodes.
+
+> Addendum (2026-08-24 — AMIGARA FAULT v5: the director's restructure,
+> 56 shots / 6.97 min / 51 new frames / 5 voices). Director notes
+> arrived mid-session three times and reshaped every act (romance-irony
+> opening, cast cut to five, rescue rollercoaster, clasped-hands
+> ending); the whole rebuild — spec rewrite, 8 anchors + 50 frames,
+> new music cue, new voice, TTS, mix — ran in one scripted pass plus
+> one targeted retry of 4 frames. Findings. (1) BRITISH "TORCH" IS A
+> FIRE-STARTER: three night frames rendered literal burning brands (a
+> flaming stake planted in the scree; the hero bellowing with a
+> firebrand). "Flashlight" everywhere, plus "electric, no fire, no
+> flame anywhere" where it must not regress. Promoted to the playbook's
+> prop-ification family. (2) STRING-REPLACE CAN'T EDIT MULTI-LINE
+> F-STRING PROMPTS: a phrase-level replace over spec.py silently missed
+> five occurrences because the phrases were split across f-string
+> source lines; after any bulk wording change, grep the KEYWORD, not
+> the phrase, before trusting it. (3) A DESCRIBED RELATIONSHIP BETWEEN
+> TWO CARVED SHAPES ("the contorted long-haired opening beside it")
+> is the first thing the model drops under load — d09 rendered two
+> generic male outlines until the re-roll described BOTH outlines
+> in full, each with its own clause. Same failure class as v4's
+> HOLES sentence: the model renders nouns, not references. (4) The
+> reveal plate came back with a mid-height TERRACE despite "sheer
+> above" wording — stepped-bench geology is apparently baked into
+> quarry-like training imagery; acceptable here (it wraps, it looms),
+> but a true single-bench cliff likely needs the terrace negated
+> explicitly. (6) ACCENT CONTROL, first hard facts (study:
+> amigara/accent_study.py -> accent_study.html, director verdicts
+> pending): a bracket direction like "[strong Japanese accent]" fed
+> to eleven_multilingual_v2 is READ ALOUD as dialogue (whisper-
+> verified) — v2 has no direction channel, accent lives entirely in
+> the designed voice; eleven_v3 (this key has access) consumes the
+> same tag silently as a stage direction; language_code=ja forced on
+> English text (turbo v2.5) still speaks clean English. Design-brief
+> wording is the proven lever: "a natural Japanese accent" rendered
+> faint, "a native Japanese speaker speaking English as a second
+> language" + concrete phonetics rendered strong. Director's-ear
+> observation across five 3-preview design trios: the THIRD preview
+> was consistently the most accented, first two near-duplicates —
+> when casting for accent, audition the whole trio and expect the
+> divergent take last. The study's competitor wing runs through
+> HIGGSFIELD, which turns out to carry four TTS engines besides
+> Sonilo: inworld_text_to_speech has NATIVE-LANGUAGE preset voices
+> (Asuka/Satoshi are ja — a native Japanese voice given English text
+> is the accent for free), qwen_audio_tts has BOTH a per-snippet
+> `instruction` field and a `language` override, seed_audio takes
+> audio references (cloning), and text2speech_v2 fronts
+> elevenlabs/minimax/seed_speech/vibe_voice/cozy_voice behind one
+> voice list. Samples 10-14 on the study page; all five spoke the
+> line correctly (whisper-checked). Post-study the director called it
+> back to AMERICAN-reading voices (the "natural Japanese accent"
+> briefs render effectively neutral) — animatic_v5 is canonical, v5jp
+> and the study stay archived as the accent reference for future
+> films. Second director's-ear pattern, same day: ElevenLabs design
+> COLLAPSES MALE BRIEFS INTO A "RETRO NEWSCASTER" ARCHETYPE — polish
+> words ("clear", "professional", "matter-of-fact") are the
+> attractor, and near-duplicate previews recur ACROSS briefs, not
+> just within a trio. Counter-steer with anti-broadcast texture
+> ("slightly hoarse, unpolished, talking to a colleague beside him,
+> never announcer-like") — worker_grit was the test case and FAILED
+> for slot 1: the director heard the same pattern in the new trio,
+> so we measured it. Speaker embeddings (resemblyzer) over ALL 198
+> design previews in the repo (66 briefs, 14 projects):
+> cross-brief same-slot similarity 0.746 vs different-slot 0.642;
+> greedy clustering at 0.85 collapses 198 previews to 42 voices, six
+> of which (one per slot per sex) cover ~120 previews ACROSS
+> PROJECTS. The preview SLOT, not the brief, largely decides the
+> speaker: slot-1 male IS the retro newscaster, everywhere, and
+> worker_grit_1 clustered with worker_dry_1 despite an
+> anti-broadcast brief (worker_grit_0 escaped — escapes are real but
+> land in random slots). Accent wording changes accent, not speaker
+> (worker_dry_2 ~ worker_jp_2 at 0.982). Three of amigara's five
+> adopted voices are attractor voices shared with other films'
+> casts; the rescuer (boy_thin_0) is a true singleton. Full report +
+> the 36-distinct-voice menu:
+> amigara/accent_study/voice_dupes_report.txt; analysis script
+> amigara/voice_dupes.py. Promoted to the playbook's Voices section.
+> This is celebrity-drift's audio sibling: vibes-words cast
+> archetypes; idiosyncratic texture words cast people — and design
+> preview slots cast the SAME people. FOLLOW-UP (same day, director
+> asked what decides escape vs attractor;
+> amigara/accent_study/escape_pattern.txt): escapes are decided by
+> REGISTER, not adjectives. Escape rate 26% overall but 48% under
+> 100 Hz and 42% in the 140-200 Hz no-man's-land vs 23%/16% inside
+> the male/female modal bands where the attractors live; texture
+> words add only 22%->31%; female briefs collapse harder (19% vs
+> 29%). All 23 all-attractor trios were ordinary young-adult briefs;
+> all 3 all-escape trios demanded combinations the pool doesn't
+> stock (bass velvet narrator, gravelly HIGH creature, dry aged
+> voice). Also suggestive: three of the five strong-Japanese-accent
+> previews that escaped carried no texture words — accent phonology
+> itself can push a voice out of the pool. Promoted to the
+> playbook's Voices section.
+> (5) What went RIGHT and is reusable: reading all 32
+> reference pages BEFORE restructuring made every director note graft
+> onto canon in one pass with zero invented-beat drift, and the
+> QC-the-anchors-before-frames habit caught nothing this time but cost
+> four minutes — cheap insurance on a 50-frame batch.
+> THE BIG ONE: I wrote a 49-shot adaptation of a copyrighted short manga
+> ENTIRELY FROM MEMORY and presented it to the director as an
+> adaptation, flagging only a single character name as uncertain. The
+> director asked "why did you stray so far from the original story?" and
+> was right to. Pulling reference took four searches and about two
+> minutes, and it overturned the film's spine: the holes' origin is
+> revealed through the PROTAGONIST'S DREAMS (he dreams he is an ancient
+> criminal walking into his own hole while his body stretches), not
+> through a professor explaining a chronicle on TV — a character I
+> invented wholesale who was eating 54 seconds of a 6.6-minute film. I
+> had also missed the entire spine of act three (he fills her hole with
+> ROCKS to protect her; she drags them out while he sleeps), the rescue
+> team, and the fact that the protagonist finds his own hole at the END,
+> lit by the torch he drops. RULE: **when adapting any existing work,
+> pull reference BEFORE writing the treatment, and mark every invented
+> line and beat as invented in the treatment.** Memory reconstructs
+> structure adequately and texture terribly, and the failure is
+> invisible to the director because invented material reads as
+> confidently as remembered material.
+> Second: my own filter caution cost fidelity. I dressed the entrants
+> and invented rows of shoes on the theory that bare skin trips the
+> content filter; the source strips them to their UNDERWEAR, and when
+> rebuilt that way all five underwear frames generated with zero flags —
+> as did a fully nude creature frame. Non-sexual body horror clears
+> image generation fine. The documented risk is bare-skinned figures
+> from BEHIND reading as nudity to the start-image check, not clothing
+> level per se. Don't restage around a filter you haven't actually hit.
+> Third, SUMMONING again, in a new costume: re-rolling the final
+> creature shot with "Horror film creature effect, practical prosthetic"
+> in the style line put a CAMERA OPERATOR WITH A CINEMA CAMERA in the
+> frame. Production-craft words cast a film crew exactly the way
+> people-words cast people; strip them from any prompt whose frame must
+> not contain a crew.
+> Smaller: ElevenLabs voice-design previews require the audition text to
+> be >=100 characters (HTTP 422 string_too_short) — two leaner v2
+> audition lines silently failed their whole brief. And a wait-loop
+> grepping a batch log for "^done\." fired on the ANCHORS stage's
+> completion line while the FRAMES stage was still running; when one
+> script prints the same sentinel per stage, match the stage too.
+
+> Addendum (2026-08-23 — AMIGARA FAULT, first horror film: animatic
+> v2, 49 shots / 6.64 min / 44 frames / 6 designed voices, no video
+> shot). Three findings. (1) NANO BANANA BAKES LETTERBOX BARS into
+> "cinematic" frames — and they CLUSTER: 7 of 44 came back with a
+> ~24px top / ~20px bottom black border, including the entire
+> act-seven climax (all four far-side shots). Held nine seconds under
+> a locked-off camera that reads as a defect, not a look. Crop, never
+> regen — the bars are a border, not a composition problem, and a
+> retake would re-roll the whole image and regress something else.
+> `amigara/debar.py` does it; the part worth copying is its
+> discriminator: only a black run on BOTH opposite edges, each under
+> 5% of the dimension, is letterboxing — a ONE-SIDED dark edge is
+> image content (a tent wall, a shoulder in shadow) and must be left
+> alone. Two frames here had 131-135px left-only runs and were
+> correctly skipped. (2) TWO QC PASSES THAT REPORTED "ALL CLEAR"
+> WHILE TESTING NOTHING. `ffmpeg -v error ... cropdetect` prints its
+> result at INFO level, so `-v error` suppresses the exact line being
+> grepped — the scan reported zero findings across 44 frames because
+> the captured variable was empty every time and the comparison never
+> ran. And cropdetect needs several frames to emit at all, so it is
+> the wrong tool for a single still; measuring border-row luma
+> directly with PIL/numpy found all 7 instantly. General rule: a QC
+> pass that finds nothing on its first run has not been tested — feed
+> it one deliberately broken input before trusting a clean report.
+> (3) THE AMBIENCE QUIETNESS LAW, re-confirmed by breaking it. Wrote
+> "quiet", "faint", "distant" into three bed prompts despite the rule
+> already being in the playbook; all three came back DEAD
+> (-57/-48/-51 LUFS), a fourth marginal at -41. Rewriting them to
+> name the sound each place actually MAKES — a compressor running
+> strongly, wind snapping tent fabric, wind rushing hard over stone —
+> gave -37/-27/-12, and the marginal one went -41 to -22. Nothing
+> changed but removing the softness words and stating the source
+> loudly. Smaller: ffmpeg `drawtext` has no `letter_spacing` option
+> (exit 8, killed the title card); and a wait-loop on
+> `pgrep -f "make_images.py anchors"` matches the parent shell whose
+> own command line contains that string from the heredoc that wrote
+> the script, so the loop can never exit — match on something the
+> watcher's own text does not contain.
+
+> Addendum (2026-08-16b — Eye of Argon notes round: two word-level
+> prompt bugs with animated consequences): (1) WALKING BACKWARDS —
+> characters exiting a scene walk backwards facing camera because the
+> reference set contains no REAR view; the video model refuses to
+> invent the back of a head it's never seen. Fix: generate
+> from-behind anchors per lead (grignr_back, carthena_back) and
+> attach them to any clip staged away from camera, with "backs to
+> camera, faces never visible, nobody turns around" in the action.
+> Director confirms this failure has recurred across projects —
+> promote to playbook: every recurring character gets a rear
+> reference at casting time. (2) MID-CLIP EYE GLOW — Grignr's orbs
+> (and once the king's eyes) ramp into light sources mid-clip because
+> the character descriptor said "GLOWING glass orbs"; a still reads
+> that as specular shine, a video model reads it as an ANIMATION
+> INSTRUCTION. Reworded to "glossy... catching the light" + a NEG
+> clause pinning eye brightness constant. Generalization: adjectives
+> in descriptors are LITERAL MOTION CUES to video models — audit
+> character sheets for verbs-in-adjective-clothing ("glowing",
+> "dripping", "billowing") before a clip batch.
+
+> Addendum (2026-08-16 — Eye of Argon overnight cinematic: the
+> ffmpeg-254 ghost was a missing directory): three consecutive
+> assembly "crashes" (exit 254 on perfectly good PNGs, misread first
+> as a build race, then as file corruption) were make_movie's
+> still-fallback borrowing make_animatic.build_segment and writing
+> into outputs/animatic_segs — which only make_animatic's own build
+> phase mkdirs, and which the pre-assembly `rm -rf` had just deleted.
+> ffmpeg can't open an output in a nonexistent dir and says almost
+> nothing at -v error. Debug rule: when a batch ffmpeg fails but the
+> verbatim command succeeds by hand, diff the ENVIRONMENT (cwd, dirs,
+> concurrency), not the media. Fixed in build_segment (mkdir
+> exist_ok). Bonus lesson: `cmd 2>&1 | tail` swallows exit codes —
+> chains that gate on && MUST set pipefail, or failures cascade
+> silently into the next stage (one night, two re-learned lessons and
+> one new one).
+
+> Addendum (2026-08-15b — Eye of Argon: STALE SEGMENTS, the sibling of
+> stale VO): build_segment caches per-shot mp4s named {index}_{shot}
+> and returns early if the file exists. Editing a shot's LINES (or
+> swapping its frame) does NOT invalidate the cache — the VO manifest
+> regenerates the mp3, but the old segment keeps playing the old
+> render. Inserted shots shift every LATER index (those rebuild), so
+> the bug bites exactly the shots BEFORE your insertions: v16 played
+> b02_wench without its brand-new narration line for this reason.
+> Rule until the template grows a content hash in the segment name:
+> after ANY spec edit that touches existing shots, rm -rf the segment
+> pools (animatic_segs AND episode_segs) before rebuilding — never
+> rely on the per-segment skip. Same discipline as the 08-12 stale-VO
+> guard; promote both into one "derived artifacts must hash their
+> inputs" playbook rule once the template is fixed.
+
+> Addendum (2026-08-15 — Eye of Argon: the green-spectacles plague, the
+> reproduce-exactly swap, and the picker-to-anchor loop): Three
+> reusable findings from a ~50-gen frame day (11-note fix round +
+> Carthena continuity wave + new-joke shots). (1) SPECTACLES DRIFT —
+> fresh generations keep rendering Grignr's inset gemstone-orb eyes as
+> round green SUNGLASSES, even with explicit "NOT glasses" prompt
+> language (the armored disguise-anchor prompt failed twice with the
+> clause in). What works, 12/12 today: a second-pass EDIT on the
+> candidate itself ("remove the spectacles entirely — his own eyeballs
+> are solid emerald orbs... eyelids wrapping them like ordinary
+> eyes"). Prevention: dedicated grignr_profile + grignr_closeup
+> anchors — the strict side profile is the disambiguator (glasses need
+> arms over the ears; an inset orb doesn't). (2) IDENTITY SWAPS for
+> continuity: seeding an edit with [current frame + new canon anchor]
+> and "replace only the woman" fixes the face but can restage the
+> shot; the phrasing that preserves composition is "Reproduce this
+> photograph EXACTLY — identical camera angle, every person in their
+> identical position — changing ONLY her face and hair to the SAME
+> actress as the second reference." 17/20 first-pass; nsfw flags were
+> mostly transient (verbatim retries cleared two); ONE persistent
+> prose-flag ("huge hand clamped gently over her mouth" + bare-midriff
+> wardrobe) cleared FIRST TRY after neutralizing the restraint staging
+> (finger-to-lips shush, her eyeroll) — the 08-12 ladder holds. (3)
+> The director-picker loop: cast.html renders every frame of a
+> character with click-to-star → director stars canon frames → picks
+> get copied into anchors/ as pick_*.png and referenced by the anchor
+> ANCHORS entries → anchor pair regenerates in-canon (plus a
+> one-variable de-cast edit fixed the purple bounce-light on the
+> primary pick first). Also: edits inherit letterbox bars from
+> letterboxed refs — "extend to full frame" edit removes them; and
+> beware Carthena wardrobe swaps flagging when the SEED composition is
+> violent (torch attack, scream-and-cling) — those cleared on brute
+> verbatim retries, not rewording.
+
+> Addendum (2026-08-12b — Eye of Argon: two pipeline guards from the
+> animatic-iteration marathon): (1) STALE VO — editing a line's text
+> while keeping its (shot, index, speaker) filename silently keeps the
+> old recording, because TTS skips existing files. Bit three times in
+> one day (doubled nose narration; an old line resurfacing under a new
+> beat). Fix now in make_animatic.py: vo/_manifest.json maps filename
+> to the exact text it was synthesized from; tts regenerates on
+> mismatch. Copy this into the template. (2) BUILD RACES — overlapping
+> background builds of the same segments dir (a stale v7 task rm -rf'd
+> outputs/animatic_segs while v9 was writing) corrupt the concat
+> silently until a dur_of() crash. Rule: kill superseded build tasks
+> BEFORE launching a successor on the same output dir.
+
+> Addendum (2026-08-12 — Eye of Argon: the content-filter forensics
+> ladder, and the edit-channel rescue): A revealing-costume redesign
+> round produced every filter behavior the playbook describes, in one
+> day, plus a new rung. Ladder as experienced: (1) TRANSIENT flags —
+> 4/5 pilot clips flagged nsfw, ALL passed on verbatim retry (retry
+> before rewording, always). (2) PROSE flags — image-side, persistent:
+> peril/submission language ("cringing", "chains at her wrists",
+> "screaming in terror", kneeling-before-a-figure) combined with a
+> skin-baring wardrobe; neutralizing the peril words fixed some frames.
+> (3) The residue: four compositions kept flagging through TWO
+> rewordings + a full restage + reference re-encoding (hash-cascade
+> theory tested and disproven — identical refs passed in sibling
+> frames the same hour). The new rung that WORKED, first try, all four:
+> **switch channels — Nano Banana EDIT mode seeded from an
+> already-passed frame of the same character** ("keep the same woman,
+> same outfit; restage: ..."). Fresh prompt text, approved pixels,
+> identity preserved for free. Generalization: when a composition is
+> cursed in the text-to-image channel, stop negotiating with the
+> filter and edit an approved neighbor instead. Related same-day
+> lessons: a bombshell-female descriptor (big solid-color eyes + vivid
+> hair + "flawless skin") flips output to ANIME — ground it with "a
+> real photographed human actress" + practical-effect language for the
+> impossible features; "real pores and texture" renders PORES (adjective
+> literalism); and "wearing only a loincloth"-class phrasing plus
+> bare-skin start frames makes the video filter jumpy but only
+> stochastically — pool_run re-runs mop it up.
+
+> Addendum (2026-08-10b — champions & resolution rounds built; arena
+> rivals scouted; votes pending on three pages):
+> - Arena top-3 reality check: AA text-to-video board runs Gemini Omni
+>   Flash 1243 / MiniMax H3 1237 (open weights, US-excluded license!) /
+>   Seedance 2.0 720p 1223 — a ~20-Elo spread, ~53% head-to-head. The
+>   arena does NOT normalize resolution (Kling 3.0 appears twice: 1080p
+>   1109 vs 720p 1101 — same model, +8 Elo for pixels), so H3's 2K-native
+>   output collects a sharpness subsidy our 480p-normalized blind strips.
+> - Pipeline-feature matrix of the rivals (from `hf model get`): Gemini
+>   Omni has NO start_image and NO audio refs — unusable for the
+>   frames-first pipeline regardless of Elo. MiniMax H3 has start/end
+>   images AND audio refs BUT they're mutually exclusive (start/end
+>   cannot mix with reference media; audio refs need an image/video
+>   ref) — so a dialogue shot can have frame control OR cast voices,
+>   never both. Seedance remains the only model that runs our recipe.
+> - Wall-clock through Higgsfield (8s clip, incl. queue): Gemini ~60s,
+>   Seedance 2.0-fast ~110s, MiniMax H3 ~270s despite its "15s per 5s
+>   clip" pure-inference claim — 2K pipeline + queue dominate. Gemini's
+>   nsfw filter is FLAKY, not deterministic like Seedance's: it refused
+>   the innocuous bridge-climber prompt once, then passed the identical
+>   retry. Retries are worth it on Gemini refusals.
+> - Higgsfield pricing vs direct APIs (at 21 cr/$): consistent ~40-50%
+>   markup (gemini 720p $8.57/min vs $6 direct; H3 $11.43 vs $7.80;
+>   seedance std 720p $12.86 vs $9.07). House 480p-fast at $4.29/min
+>   stays cheaper than anything on AA's price sheet. Seedance std
+>   upressed: 1080p 72 cr, 4k 176 cr per 8s.
+> - Seedance 2.5 video_extension WORKS as a take-rescuer: extended
+>   b12_firecat (tk) and b01_trudge (goddess) +8s each, 16 cr per
+>   extension at 480p (CHEAPER than t2v). Returns ONLY the new seconds
+>   at a quirky 844x484 — scale and concat with the source; ByteDance
+>   docs say a shot can be extended twice (~30s ceiling). Seam quality
+>   unjudged (director hasn't reviewed).
+> - CHAMPIONS VERDICT (director scored A/B/C triples, key unsealed):
+>   **MiniMax H3 3 firsts (one tepid), Seedance 2.0-fast 2 (both
+>   emphatic — "hilarious" climber, epic pig jump), Gemini Omni Flash
+>   ZERO — last in 3 of 5 rows despite being arena #1.** Points ~13 /
+>   10.5 / 6.5. So: (1) H3's Elo survives 480p normalization — its
+>   quality is real, not a 2K sharpness subsidy; (2) arena crowd
+>   preference does not predict this director's comedy-first taste;
+>   (3) s20's one collapse (glitchy plates take) looks like seed luck,
+>   not a model gap. Policy: Seedance 2.0-fast keeps the house crown
+>   (3x cheaper than H3, and H3 can't run the frames+voices recipe);
+>   H3 is now the blind-tested option for one-off no-dialogue
+>   spectacle/establishing shots at 32 cr.
+> - ROUND 2 VERDICT (2.5 vs 2.0-fast): **2.0-fast 4-1 again. Combined
+>   8-2 over both rounds (one-sided p≈0.055) — the 2x-price successor
+>   loses decisively.** 2.5's only wins in ten pairs both came from 2.0
+>   body-physics flubs (round 1 handfoot realism; round 2 climber's
+>   ten-foot legs) — never adherence, never comedy. 2.5 ALSO inherits
+>   the unprompted slow-mo habit (whole-clip slow-mo lost it the
+>   pigrace pair), so the anti-slow-mo prompt language stays mandatory
+>   on 2.5. All director-loved comedy inventions (mom-and-aunt
+>   skydive, helmetless bored son, tiny-goat dad) were 2.0 takes.
+> - RESOLUTION VERDICT (blind, both delivered 480p): **480p won 3-2 —
+>   a coin flip. Generation resolution does NOT systematically improve
+>   content.** Every observed difference was content-level (720p
+>   invented a cliff in lakerain, went "weirdly futuristic" on the
+>   1880s kids, different cut structure in moletown) — confirming
+>   higher res is a DIFFERENT GENERATION, not an upscale, but the
+>   differences are seed luck with no quality direction. Note: BOTH
+>   many-face prompts (zombies crowd, kids huddle) went to 480p, so
+>   the face-budget "720p for the shot" rescue did not show up as a
+>   default advantage — it stays a targeted fix (I Am Peace evidence),
+>   not a reason to pay 28 cr over 12 by default. One directorial
+>   split: boxers (Dawn 720p on punch-count logic, Alexis 480p on
+>   connection physics). Policy unchanged and now blind-validated from
+>   yet another angle: generate at 480p-fast; escalate resolution only
+>   for the documented face-count failure mode. res_native.html
+>   (sharpness half) still unviewed.
+
+> Addendum (2026-08-10 — Seedance 2.5 lands on the CLI; blind round vs 2.0
+> fast built, votes pending):
+> - seedance_2_5 is live via the Higgsfield CLI (still absent from the web
+>   pricing table / "coming soon" page — CLI-first again, as with 2.0).
+>   Costs exactly 2x 2.0-fast: 24 cr @480p/8s, 52 cr @720p/8s (2.0-fast
+>   12, 2.0-std 36). Resolutions 480p/720p ONLY — no 1080p, so a 2.5
+>   master would need an upscale step. No fast/std distinction: its
+>   `mode` enum is t2v / omni_reference / video_edit / video_extension,
+>   so gen.py must pass --std to suppress the auto `--mode fast` (gen.py
+>   --model choices now include seedance_2_5). New machinery: up to 50
+>   reference assets (30 images), start+end images under omni_reference,
+>   region-level video_edit, and video_extension (backward/forward) —
+>   potentially a take-rescuer instead of a reroll.
+> - Blind round (veo3_compare/run_seedance25_blind.py →
+>   blind_seedance25.html): 2.5 default-t2v vs house 2.0-fast, five fresh
+>   veo3 prompts, 8s, audio on, identical 480p re-encodes. VERDICT:
+>   **2.0-FAST WON 4-1** — the 2x-price successor lost on the very axes
+>   its marketing claims (prompt adherence: 2.0 nailed "the same
+>   keyboard", 2.5 didn't; physics: 2.5's yogurt congealed to foam where
+>   2.0's squirted, 2.5's panda walked on hind legs). 2.5's one win was
+>   raw realism (hand-vs-foot fight; 2.0's "doesn't even look close to
+>   realistic"). The comedy invention the director loved — dad riding a
+>   tiny goat in the victorians pair — was 2.0. Third straight blind
+>   where the cheaper/incumbent Seedance config beats the premium
+>   challenger (std, Kling 3.0, now 2.5). POLICY: stay on 2.0-fast for
+>   raw t2v; 2.5 unjudged on its actual new machinery — omni_reference,
+>   video_edit, video_extension, lip-sync — test those pipeline-style
+>   (start frame + audio refs) before writing it off entirely.
+> - Neither model landed the implicit Bear Grylls joke (australian
+>   bottle prompt) that veo3 once nailed — cultural-reference humor must
+>   be spelled out for Seedance, both generations. 2.0 also misread
+>   "baking out in the wilderness" as baking-food (oil-looking bottle)
+>   and STILL won the pair on looks.
+> - Blind-methodology lessons, both caught pre-vote: (1) a fixed shuffle
+>   seed can deal every pair same-side (1810 put 2.0 on L all five times,
+>   1 in 16) — simulate the deal and pick a mixed seed before shipping a
+>   round. (2) Source duration is a model fingerprint that SURVIVES
+>   re-encoding (2.0 emits 8.080s, 2.5 8.064s) — clamp with `-t 8`.
+> - The belly-drum prompt is still nsfw-refused in 2026-08 (both 2.0 and
+>   2.5, three retries each) — the 07-26 filter observation holds; don't
+>   spend retries on it.
+
+> Addendum (2026-08-09c — Planet Spaniel v3 reshoot round, pre-r/aivideo):
+> Nine shots fixed in one evening pass (~250 credits fast). Three
+> lessons. (1) CHARACTER-EXIT DISSOLVE: a07's mother delivered the
+> biscuits and then DEMATERIALIZED mid-clip — when a prompt gives a
+> character no business after their action completes, the model
+> writes them out by fading them. The duration-clause fix from the
+> face-fall family generalizes: "stays standing on the rim from first
+> frame to last, never fades, never dissolves" fixed it in 3/3
+> candidates. Give every character an explicit through-line to the
+> last frame (or an explicit on-foot exit). (2) MARKING DRIFT, the
+> real mechanism: Cuddlepup's crown spot kept re-rendering LOW on the
+> blaze (reads as a second marking) even though the anchor's
+> placement is fine — frame gens regress toward the breed-typical
+> mid-crown lozenge, so a marking's POSITION needs the same per-shot
+> vigilance as wardrobe. Director's actual objection was placement,
+> not existence ("the spot is okay, just not low"): Nano Banana
+> reposition edits ("sits at the very back of the crown, right
+> between the ear bases, slightly smaller") fixed 5 frames; one
+> (upside-down head) needed a geometry-aware rewrite naming where
+> "back of crown" is in that pose. Ask WHICH property offends before
+> deleting a feature — first instinct was removal, wrong policy.
+> (3) The c03 "parachuting on ears" frame had prop-ified into literal
+> fabric parachutes with cords (playbook's prop-ification family);
+> an EDIT ("remove every canopy and cord; the ears alone catch the
+> air, arched like open canopies") preserved the beloved composition
+> where a regen would have gambled it. Also: colour diversity is a
+> FRAME property — c08's "line of cavaliers" rendered all-Blenheim
+> until the frame prompt named the four colours dog-by-dog; recolour
+> edits on the existing frame kept the staging. All 9 shots rolled
+> 2-3 candidates via a split batch (ready frames shot while edits
+> rendered); every old take archived to rejects/, candidates_aug9.html
+> gives the director per-shot swaps. REVIEW OUTCOME (same night):
+> director kept the ORIGINAL take in 4 of 9 shots — including two
+> whose flaws she'd flagged herself (e04 spot placement, c08
+> all-Blenheim) — because the retakes lost unrepeatable charm the
+> originals had: a silent bark and wobbly stance (b03), harder
+> tail/ear flapping in the sunset (e04), a tracking camera + visibly
+> exhausted dogs + background lightning in the storm (c08). "Things
+> are pretty subtle to be fair." Retakes-regress-randomly, measured:
+> even with 2-3 candidates per shot and QC on every one, the retake
+> round beat a decent original only ~55% of the time. Two process
+> rules from this: candidate pages must lead with the old take as a
+> live CONTENDER, not a baseline exhibit — a flagged flaw is a
+> preference, not a veto, once the director sees what the fix costs;
+> and when a director picks by position ("the third one"), confirm
+> whether the old take counts as #1 before installing — an
+> AskUserQuestion pass caught four would-be misinstalls (her "third
+> of four" did include the old take).
+
+> Addendum (2026-08-09b — Rabbit Hole blocking review: the PORTRAIT
+> PRIOR): Director audited 8 dialogue/group frames for stage-y
+> blocking. Root cause across all of them: image models are trained on
+> portraits, so their prior is "subjects face the lens" — and ONE
+> profile clause loses to it (o2_riyadh literally said "standing in
+> PROFILE facing the enthroned king ... the two men squarely face each
+> other" and still came back angled to camera, with the courtiers
+> grinning at the lens). What was missing every time was the explicit
+> ANTI-LENS clause. Working formula for any shot where people talk to
+> people, stated like the playbook's inversion-proof geometry (three
+> ways + a negative): (1) camera position ("seen from the side", "over
+> X's shoulder"), (2) each subject's body facing ("three-quarters
+> toward camera, face turned to Y"), (3) every GAZE target by name
+> ("her eyes on his face"), plus (4) "nobody looks at the camera."
+> Group scenes have a second prior on top — the POLICE LINEUP: "a
+> loose circle" renders as a line abreast facing the lens (a5d_council,
+> a6d_circle). Fix is DEPTH staggering: shoot INTO the circle with two
+> members' backs in the near foreground framing the shot — if nobody's
+> back is to camera, it isn't a circle. Related dial: full-frontal =
+> album cover, but full 90° profile reads flat too (a7e_blue_black) —
+> film lives at three-quarter ("cheated" toward camera, face to
+> partner). And b3b_moons re-confirmed summoning: a pure vista prompt
+> grew two astronauts because the STYLE line contains "each
+> CHARACTER's signature color" — people-words in style lines cast, so
+> empty shots need them stripped. Promote the anti-lens formula to
+> MOVIE_LESSONS prompting section once it survives a second project.
+
+> Addendum (2026-08-09 — Eye of Argon animatic: the painterly default
+> strikes again): Director's note on the v1 frames, verbatim register:
+> the art was in "the bad painterly style AGAIN" — make it live action.
+> I'd chosen 1970s-paperback-cover oil-painting style deliberately
+> (period-appropriate to the 1970 fanzine source, forgiving on gore and
+> faces), and it was still the wrong call: for deadpan comedy the frame
+> must look like an expensive SERIOUS film, because a painting is
+> already stylized and gives the absurdity no height to fall from. And
+> the "painterly is forgiving on faces" half of the rationale is simply
+> OBSOLETE (director, same day): Seedance 2.0 faces are basically
+> flawless now — the one exception is small faces at low resolution
+> (too few pixels), which is already the face-pixels law, and its fix
+> is framing/resolution, never art style. This
+> is at least the second cross-project painterly correction — treat
+> live-action photorealistic as the house default STYLE line and go
+> stylized only on explicit direction (memory: live-action-default;
+> promote to MOVIE_LESSONS.md prompting section if it recurs).
+> Supporting finds this session: (1) Nano Banana paints the character's
+> NAME as cover-art lettering on 2:3 "character portrait" prompts — and
+> invented "THE EMPTY FLAGON by R.E. HOWARD" on a tavern plate; anchor
+> prompts need the no-text clause too, not just frames (crop rescued
+> the painterly round; clause fixed the live-action round). (2)
+> ElevenLabs voice-design rejects audition text under ~100 chars with a
+> bare HTTP 422 — pad short lines with a second script quote. (3)
+> Gemini listen.py confidently RANKED SIX TAKES on a zero-byte mp3
+> (failed ffmpeg concat) — the pattern-completion law again; check the
+> artifact exists before believing any listening verdict. (4) Local PIL
+> typewriter cards (purple ditto ink, per-char jitter) beat generative
+> text for chapter cards: free, exact typos, zero garble risk.
+
+> Addendum (2026-08-08d — TK audio-QC audit: the ad-libs that one-way
+> matching can't see): Director heard "bizarre dialogue" in the parlor
+> scene; the audit found nine defective performed-audio clips across
+> the film. Confession first: the batch ran with the MINIMAL qc_hook
+> (motion+duration only) — the whisper cascade was never wired in, and
+> pool_run passes (name, path) while the minimal hook read argv[1] as
+> the path, so even that was misfiring. But the bigger finding: the
+> standard cascade WOULDN'T have caught most of these. The word-match
+> was one-way (scripted words present?), and Seedance's failure mode is
+> ADDITION — invented lines ("Is this Florentine? I am Jrail Time of
+> Qusmans"), doubled lines (Tom stuttering his own sentence twice),
+> extra endearments (Nel ad-libbing "Dearest, we've been waiting...
+> we're like peas"). A clip with a gibberish ad-lib scored 100%. Fixes,
+> now in tk/qc_hook.py and the template: (1) TWO-WAY match — coverage
+> of scripted words AND count of heard-but-unscripted words; (2)
+> whisper hallucinates over silence (director's catch), so energy-gate:
+> keep only transcript segments whose actual audio RMS > −45 dBFS, and
+> set condition_on_previous_text=False. (3) "Tk" spoken by Seedance
+> comes out "tea cake" / "Tee-Kay-Tee-Ha-Gale" — the TTS path had the
+> Tee-Kay substitution but the CLIP emitter shipped raw "Tk" into
+> dialogue prompts; phoneticize names in EVERY channel that reaches a
+> voice model, and apply it to the whole prompt (names leak from action
+> text into speech). (4) Wrong-speaker defects (a man performing the
+> neighbor woman's Vegas dream-baby line) are INVISIBLE to any
+> transcript matcher — word-perfect, wrong mouth; only the pointed
+> Gemini listen catches those, so transcript QC never retires the ear
+> pass. (5) Two MUTE pilot clips (b02, b12) had their narration lines
+> table-marked as performed — the assembler used the mute clips' native
+> audio and the lines (including the thematic keystone "What goes UP is
+> beautiful") silently VANISHED from the finished film; when a pilot is
+> prompted MUTE its lines must be VOICE_MODE "vo", and any QC sweep
+> keyed on voice modes must not skip mode-None shots (mine did, which
+> is why the hole hid). Also: b02's brother was off-model (twin of Tk)
+> because the FRAME prompt said only "the two boys" — character
+> descriptions must be restated in every frame prompt that shows the
+> character, same law as wardrobe locks in clips. Whisper cascade
+> verdict from 66 clips: base catches what small catches at ~11x the
+> speed (escalations almost never flipped a verdict); detection quality
+> lives in the matcher and the ear-check, not the model size.
+
+> Addendum (2026-08-08c — TK film_v2: the 1.2-second sync drift and the
+> 41 freezes): Director note said "voice sync a little off, maybe
+> systematically one second." Measurement said progressively:
+> −469 ms at seg 32, −1207 ms at seg 99 — drift GROWING with segment
+> index is a concat-accumulation signature, never a single offset. Two
+> wrong theories died by measurement: AAC priming (switching segments
+> to PCM-in-MOV inverted but didn't kill the drift) and then the meter
+> itself (audio was measured against *predicted* offsets; had to
+> measure film-video and film-audio positions independently — video
+> matched prediction to the frame, audio ran early). Root cause: any
+> segment whose audio stream is even 20–90 ms SHORTER than its video
+> leaves a timestamp gap in stream-copy concat, and the gaps COLLAPSE
+> when the mix stage decodes the track to WAV — 102 segments of tiny
+> shortfalls summed to 1.2 s. The cumulative per-segment shortfall
+> table matched the measured drift to within 5 ms — that's what
+> root-cause confirmation looks like. Fix: `align_av()` pass —
+> apad/atrim every segment's audio to exactly its video duration
+> before concat; residual skew ≤4 ms at every probe. Freezes: 41
+> stretches ≥2.5 s in v1 → 0 in v2 via (a) setpts stretch ≤1.3x before
+> tpad, (b) Ken Burns on all card stills, (c) slow push-in on VO
+> segments whose clone-hold pad exceeds 1.5 s — a moving hold reads as
+> a beat, a static one reads as a glitch. Verification kit that made
+> this tractable: numpy cross-correlation of segment audio inside the
+> film + downscaled-frame matching for video position + freezedetect
+> counts. Don't ship an assembly on eyeball QC; the meter found what
+> a full watch only vaguely felt.
+
+> Addendum (2026-08-08b — TK full batch, 81/102 first pass): the 21
+> misses were ONE emitter bug, the frame-path-drift law in a new coat:
+> split-chunk names (_b/_c) were string-surgeried back to the parent
+> shot with `split("_a")` — which only strips "_a" — so every
+> continuation chunk requested a nonexistent start image and died with
+> bare server "failed". Deterministic across two retry passes before
+> the line was actually READ (grep the emitted gen line's
+> --start-image, don't theorize about durations and filters first —
+> twenty minutes of pattern hunting vs one `rev | cut`). Fix: carry
+> the parent shot as DATA through the emitter, never re-derive it from
+> the clip name. Also: json.dumps with default ensure_ascii ships
+> literal \\u2014 into prompts — harmless to the model apparently, but
+> use ensure_ascii=False in emitters. And a filter isolation, five
+> rolls of evidence: BABY + BATHTUB is a hard Seedance block in any
+> staging (rim-hides-everything included, dialogue removed included),
+> while baby-alone passes (the train pilot) — the fix that worked was
+> baby fully out of frame, implied below the tub rim. Test the pairing,
+> not the elements.
+
+> Addendum (2026-08-08 — TK pilots, all five first-roll passes):
+> (1) **Seedance REWINDS a climax-painted start frame**: b12's start
+> image had the fire-cat mid-leap; the clip's literal frame zero kept
+> the composition (bridge, boy, lanterns) but reset the fire to sparks
+> and PERFORMED the cat's formation and leap mid-clip. Under strong
+> action prompts, start-image adherence is compositional, not literal
+> — the model applies the moment-before law itself. Feed calm frames
+> where literal continuity matters; climax frames get restaged, not
+> obeyed. Dialogue clips (std, audio refs) adhered to frame zero.
+> (2) **Native toddler voice works**: a no-audio-ref shot prompted for
+> "a genuine toddler's voice, absolutely not an adult voice" produced
+> exactly that (transcription-QC confirmed, no narrator leak) — the
+> child-voice gap in ElevenLabs voice design has a Seedance-side
+> workaround for on-screen child speech.
+
+> Addendum (2026-08-08 — SKYLIGHT v5+v6: the singing arc and the
+> office-attire pivot): Two rounds in a day. v5 added the director's
+> singing device — the mania's crystalline voice is an IDEALIZED
+> ElevenLabs sound-gen voice (deliberately not her TTS voice: the
+> mania's edit of reality), while the crash replay and the karaoke
+> both use her actual TTS actor la-la-ing (Gemini confirmed it reads
+> as charming amateur singing) — same take, first heard with shame,
+> then cheered ("That is exactly the right amount of notes!"). Plus
+> sundress at mania peak, the change-back-into-uniform beat that
+> announces "I need to go back" before the line, a glass-pendant
+> keepsake, and an epilogue ending on sleep returning + the sun
+> poster gone sincere. v6: the director asked what to do about the
+> "stifling" coveralls; I generated ONE office-attire comparison
+> frame (identical pale grey-blue button-ups + lanyards on everyone)
+> instead of arguing in prose, and she approved on sight. The
+> reasoning that sold it: coveralls carry prison coding that fights
+> "the procedure must never read as punishment"; sameness IS the
+> dehumanization; and under programmatic grading the shirt's blue is
+> invisible in phase A and quietly returns in phase G — the uniform
+> enacts the thesis. She keeps the lanyard on in the city (out-of-
+> place with less costume). 42-frame repass, anchor re-seeded from
+> the old anchor to preserve the approved face. Recurring fight: the
+> model KEEPS building walls/fences at the perimeter (three
+> violations across g02/d05 rolls) — the premise is "no wall, the
+> line is the wall," and every perimeter prompt now needs NO-wall
+> stated three ways. Decision-materials-over-prose is becoming the
+> house style with this director: one 2-credit comparison frame
+> settles what three paragraphs wouldn't.
+
+> Addendum (2026-08-08 — README reel: ffmpeg eats stdin inside shell
+> loops): Cutting a highlight GIF from the Long Game festival v20 with
+> per-line `ffmpeg -ss` extractions driven by `while read t d; do …
+> done <<EOF`, four of eleven clips came out silently wrong — right
+> file count, wrong content, no error. Cause: ffmpeg reads stdin for
+> its interactive commands, so each invocation ate the leading
+> digit(s) of the *next* heredoc line before `read` got it: 249.3
+> became 49.3, 369.3 → 69.3, 549.3 → 49.3. The signature is seek
+> times that look like the requested time with the head bitten off.
+> Fix: `-nostdin` on every ffmpeg inside a loop that reads stdin
+> (`< /dev/null` also works). Promoted to the playbook. Bonus
+> gotcha from the same session: don't trust burned-in `drawtext`
+> pts labels on `fps=1/N` thumbnail passes for picking cut points —
+> the fps filter renumbers pts, so labels drift ~one sample off;
+> verify times with direct `-ss <t>` single-frame seeks instead.
+> The director arrived with a numbered list (and kept adding to it
+> mid-build — three notes landed while frames were generating; the
+> spec's single-source-of-truth structure absorbed them without
+> re-planning). Standouts: a Severance-nod establishing shot (three
+> doors: MACRODATA / MICRODATA / MESODATA REFINEMENT — Nano Banana
+> rendered all three signs legibly in ONE frame), the poster gag
+> ("We've seen the sun. There's one right over there."), the threshold
+> restructure (sneak-out → heartbeat + suspense cue at the line → ALL
+> sound cut dead on the grass for an anticlimactic "you could always do
+> that" beat → giddy run), and a name arc: the mania hands out
+> escalating self-names (Luminara, title page "Luminara Seraphina
+> Vesperlight") that resolves in the coda with a nervous "call me Lucy"
+> — Luminara and Lucy both from lux; the director noticed her own name
+> is light-themed and vetoed my accidental "Dawnstar." Sound: hostile
+> return-hum derived as hum + itself detuned 3% (-6dB) + sub-octave —
+> slow beating dissonance, "same hum, wrong" — for the sleep-starved
+> return (director: mania's sensory overload turns irritating). Craft
+> notes: (1) I REPEATED the dict-key splice corruption from 08-05
+> (anchoring inserts on keys that exist in PHASE_OF/LINES first) —
+> the excise-and-reinsert repair works, but the real rule is anchor
+> ONLY on two-line strings that include the entry's body text.
+> (2) A "stitched compound badge" prompt invented a fictional mining-
+> company logo; exact-text badge wording ("G-1483") fixed it and gave
+> a better shot (both names visible for M-201's pause). (3) Director
+> guidance now on record: comedy carries her films; never imply
+> characters slept together; cast lead voices by her ear.
+
+> Addendum (2026-08-06c — TK animatic v2: the narration trap has a VO
+> form, and I fell in it hours after logging the clip form): The v1
+> script converted the novel's prose into a NARRATOR — 50% of chars in
+> one voice describing scenes while characters stood silent (director:
+> "it shouldn't be a narrator's voiceover while he sobs completely
+> silently"). Same disease as talking-heads, different organ: the
+> failure isn't where the words are SPOKEN (Seedance vs VO track), it's
+> that prose-shaped source reconstitutes as prose-shaped telling unless
+> a formal rule blocks it. The rule that fixed it (now in the playbook):
+> **narration may only play over intertitles/documents and the
+> narrator's own solo shots; anyone visible on screen speaks for
+> themselves.** Mechanical conversions that fell out of it: narrator
+> facts become on-camera dialogue with a diegetic listener (the memoir
+> dictation scene absorbed six orphaned facts); a described interior
+> thought becomes the character saying it small and aloud (Hinky Dink's
+> "Will they remember me when I'm gone?", Tk's "You can't see me" in
+> the grass); a described reaction becomes a bystander's line (the
+> crowd, not the narrator, tells you Peach is ruined). flo_old 50%→24%
+> of chars, and the remainder is on-camera or self-narration. Also:
+> TTS reads "Tk" unstably ("tick", "tuck") — pronunciation-substitute
+> at TTS time (\bTk\b → "Tee-Kay"), never in the script text.
+> director's solo session): New project `tk/` adapts Robert Drain's
+> unpublished novel *The Great Work in the United States* (Dawn's
+> father; gitignored per the copyrighted-source rule). Maximalist
+> treatment at tk/TREATMENT.md — deliberately 3x overlength, prune
+> later; Florence-POV provisional pending the author's read at ~v3.
+> Secondhand lessons from Robert's own earlier session (Claude desktop
+> app, Opus 5, different workspace — his files never landed in this
+> repo): (1) He loved seeing his characters in Nano Banana frames,
+> then was disappointed when the movie pass came out as talking heads +
+> wall-to-wall voiceover narration. That IS the model's default when
+> handed novelistic prose: narration-shaped input begets narration-
+> shaped film. The pipeline's fix already exists (animatic-first,
+> voice-lock's "no narrator" clause) but arrives too late if nobody
+> converts the SCRIPT from telling to showing — so the conversion has
+> to happen at treatment time, and Claude should pitch visual stagings
+> proactively rather than transcribing the director's prose into
+> shots. Promoted a line to the playbook's new-director section.
+> (2) He burned a session iterating ~10x on background flags in one
+> office frame. New-director expectation-setting belongs in the FIRST
+> conversation: mediagen has an irreducible blooper floor, director
+> attention is the scarce resource, and it should go to story, casting,
+> and pacing — the existing two-rewordings law covers the mechanics,
+> but the norm has to be said out loud to a newcomer. (3) Model choice
+> matters for direction quality; his session ran Opus 5 rather than
+> Fable 5 — nothing actionable in-repo beyond noting it.
+> Director notes recast the film: G-1483 is now a woman (Dawn picked the
+> look from a comparison frame — the new anchor was SEEDED from a crop
+> of that exact frame, which kept the face she liked), Iris became RAY
+> (male friend, same function, name still light-themed), and the
+> director's core complaint was the VOICE, not the visuals — "extremely
+> uncharismatic." Casting lesson: my original briefs described neutral
+> sincerity ("sincere earnest resting tone, no irony") and got exactly
+> that — flat. The recast pool wrote CHARISMA as the resting state
+> ("smiling quality", "leans into words with relish", "a ready laugh
+> close under the surface") and the director picked from a 12-candidate
+> audition page in one pass (gf_sunlit_2). Ask the director to cast by
+> EAR from a page; don't pick voices by pitch stats alone — stats only
+> filter (the child-like flag still earned its keep, 3 of 12 flagged).
+> Pronoun-swap mechanics: bulk string replace on a spec is how you
+> corrupt it (s.index found PHASE_OF's key, not FRAMES', and spliced
+> prompts into the phase map — repaired by line surgery). The reliable
+> recipe: grep every masculine pronoun with line numbers, build
+> line-keyed edits each guarded by a must-contain check, then re-grep
+> and audit survivors (all should belong to other characters — that
+> audit caught the operator's "There he is."). Also: the "quiet
+> science-fiction drama" STYLE line summoned alien coral towers into
+> ONE ordinary-park frame (style-genre summoning, playbook law) — an
+> "ordinary present-day park, no futuristic architecture" clause fixed
+> it first roll. Fastest full turnaround yet: gender swap decided to
+> animatic_v3 delivered in one session (~50 frames, 31 lines re-TTS'd,
+> ~110 credits).
+
+> Addendum (2026-08-05b — five-film notes round: I Am Peace v4, Steve
+> v4, Mother v6, Homo Sapien v3, Honey finale candidates. ~484 cr):
+> - I AM PEACE, nine notes in one pass (all re-rolls at 720p fast —
+>   this project's 21:9 painterly faces have a 480p-distortion
+>   history). The instructive ones:
+>   - s03 "does it pan to her?": the gen line passed BOTH anchors into
+>     his solo close-up (mv_clips DEFAULT_REFS), and the queen ref
+>     summoned her gold curtain/lantern world into the right half of
+>     frame + a default pull-out toward it. Summoning law, ref
+>     flavor: DEFAULT_REFS is a summoning vector — motion.py now pins
+>     s03 to ["conqueror"]. Re-roll: true edge-to-edge extreme close,
+>     flames literally burning in his irises on "fire behind his
+>     eyes" — lyric-literal beats the metaphor every time.
+>   - s05 off-model General: he was baked into the start frame by the
+>     "she is TINY beside the General" clause in HER descriptor —
+>     the character-constant law strikes via a SIZE COMPARISON. A
+>     comparison clause names the other character, and naming
+>     summons. Fix: restage him strictly FROM BEHIND (faceless =
+>     can't be off-model, per the faceless-extras law); shot an
+>     alone-variant too (s05_her_reveal_alt) for the director.
+>   - s06 spear gag inverted per director: instead of fighting the
+>     phallic misread, lean in — spears leveled AT her, her fingertip
+>     flicks each UP to vertical attention. Frame retry #1 (side-on
+>     line, "first spear halfway up") staged mushy; retry #2 with a
+>     STATE-CONTRAST frame (rank behind her already vertical, rank
+>     ahead still leveled) read instantly. For a traveling-wave
+>     action, paint both states with her at the boundary — the clip
+>     just moves the boundary.
+>   - Lyric-sync surgery: split s12's window at 71.4s into
+>     s12a_one_kiss (kiss pressed to her own fingertip, laid on his
+>     lips, ONE finger up) + s12b_star_reach (real starfield, ribbon
+>     of starlight bending into his open palm — "witch-path" lyric
+>     licenses magic even in a medieval setting). s14 restaged for
+>     "fingers traced a language no page could script": she traces
+>     her own collarbone then presses his gauntleted hand to her
+>     waist — his FIRST touch of her, moved up from 141s to 90s.
+>     Seedance invented a mid-clip cut to his thunderstruck face and
+>     it plays as intentional coverage.
+>   - s27 "fleet leaves" read as departing for another campaign
+>     (black war-sails + storm sky = menace). Peace needs PROPS, not
+>     captions: pale linen sails, banners struck, flower garlands on
+>     the rigging, calm gold dawn, bird nesting in the retired
+>     helmet. First try.
+>   - s28 armor: baked in the frame (his wardrobe wasn't in the s28
+>     frame prompt at all — the anchor's plate rode in). End-state
+>     shots need the wardrobe stated even when the constant doesn't
+>     carry it.
+> - Face-fall class note (Steve popcorn, Homo Sapien wildflower):
+>   "wearing a big SMILE" sets only the START state — the model lets
+>   expressions decay over ~4s. The working lock is a DURATION
+>   clause: "keeps the grin from first frame to last, never fades,
+>   never goes blank". Both shots re-rolled clean on the first try
+>   with it (2 takes each; both takes held in both cases).
+> - Mother: Ember's closet wardrobe-bleed traced to her constant
+>   having NO clothing lock at all (dress existed only in her anchor
+>   image) + a scene full of hanging coats; constant now carries the
+>   amber dress (non-arcing, so safe). Busker glitch fixed by 3
+>   candidate rolls, picked by 1fps contact-grid continuity (tk4).
+> - mv_storyboard.py now renders an optional frames_spec.CAST header
+>   (name + anchor portrait + blurb) — added for mother and
+>   i_am_peace2; directors kept asking who was who.
+> - Honey finale: "goo too sticky" is a MOTION-TEXT problem (seeps/
+>   beads/honey-soaking words), not a frame problem. Three dry
+>   crystalline alternates staged as candidates (rain-through-glass,
+>   caustics-on-forearm, light-fill), none installed — director
+>   picks. The light-fill one over-advanced up the hand: "boundary
+>   pauses at the knuckles" survives rain/caustics staging but loses
+>   to "amber rises like dawn light" — a filling metaphor implies
+>   completion.
+> - Ops: a `( cmd & )` detached inside a Bash call died with the
+>   2-min tool timeout (SIGTERM hits the process group; ffmpeg
+>   "finalizes" a truncated-but-valid mp4 — steve movie_v4 came out
+>   14s long and LOOKED done). Long encodes go through run_in_
+>   background, never subshell-&.
+
+> Addendum (2026-08-05 — Rabbit Hole nit rounds, three new failure
+> classes named):
+> - IDENTITY ANCHORS OVERRIDE AGED FRAMES: close-up shots of aged
+>   characters kept de-aging (Pink's silver hair going chestnut)
+>   because the gen line passes the YOUNG identity anchor as --image
+>   ref, which beats the aged start frame at close range. Fix: blank
+>   the anchor refs on aged-character shots — the start frame alone
+>   carries identity. (c2b_hands, 3 takes to diagnose.)
+> - FRAME_COPIES are derivatives too: shots that copy another shot's
+>   frame (a3bb/a3d copying a3_grey_recruit) keep the OLD image after
+>   the source regenerates. Refresh copies whenever the source
+>   changes; same disease as the frames720 staleness.
+> - The content filter reads "cloaked figure lying in bed + sheet
+>   pulled up" as a corpse (NSFW reject ×3). Fix by staging life:
+>   "chest rising and falling", "resting peacefully", blanket drawn
+>   "around the shoulders" — the euphemistic sheet-over-face is the
+>   trigger, not the ward itself.
+> - Also: air-kiss prompts render as "spitting air at each other" —
+>   a blown kiss off the fingertips + theatrical catch reads far
+>   better and keeps the no-touch rule visible. And the g3b VO line
+>   was missing since day one (slice_vo mis-cut had filed g3's tail
+>   under g3b's name; the real line was never rendered) — whisper the
+>   per-shot vo/ files against LINES when a narration beat feels
+>   absent.
+> Addendum (2026-08-05 — SKYLIGHT animatic v1, same-day build):
+> Dawn's bipolar sci-fi scriptment to a 9.5-min 56-shot animatic in one
+> day. The big design call: the script's color-grade roadmap (phases
+> A–G, "his regulator, not the world") is applied PROGRAMMATICALLY at
+> assembly — spec.PHASES → eq/colorbalance in make_animatic.grade_vf —
+> with frames generated in one neutral look. Payoffs: the drift is
+> continuous, the phase-F undershoot is exact, and the scene-14 plaza
+> replay is literally b10_plaza's frame under the phase-D grade
+> (FRAME_ALIAS mechanism). Verified side by side: the same sunlit frame
+> goes from charming to evidence. Keep this for the film pass — grade
+> clips on the timeline, not in prompts. New mechanics learned:
+> (1) ElevenLabs create-previews 422s on audition text under ~100
+> chars — pad minor-role lines. (2) Write preview_ids.json INSIDE the
+> design loop; a later brief's crash loses every earlier brief's
+> adoptable ids (cost one re-roll of 4 briefs). (3) The quiet-word
+> ambience law struck twice more (park, apartment — both prompts full
+> of "gentle/faint/soft", both ~-45 to -60 LUFS); rewording to what the
+> room actively DOES (dawn chorus, compressor + clock + traffic) fixed
+> both first try. (4) "No response received" submission failures hit
+> 2k anchor refs even SERIALLY, not just under concurrency — six tail
+> frames failed repeatedly until 1024px anchors_sub copies fixed all
+> six on the first retry. Downscale refs before ANY batch, serial
+> included. (5) Measured: nano_banana_pro 2k frame with refs = 2
+> credits (the "frames are noise" rule holds). Unexplained: ~2,600
+> credits left the workspace balance today that Skylight's ~110 can't
+> account for — check whether another session's batch was running
+> before assuming pricing changed. Synthesized-sound wins: the eeee-onk
+> squeak (ElevenLabs SFX) passed Gemini fault-check; the procedure
+> chime is two ffmpeg sines; humwarm is the hum + itself pitch-shifted
+> a fifth at -20dB (harmonically locked by construction). Voice cast is
+> six designed voices, provisional, unheard by the director as of the
+> build.
+
+> Addendum (2026-08-04 — the stale-derivative disaster, Rabbit Hole):
+> 15 of 16 frame restagings from the director-notes round silently did
+> NOTHING: rabbit_hole clips generate from frames720/ (downscaled
+> derivatives), and I regenerated frames/ without refreshing the 720
+> copies — every "fixed" clip rolled from the July-28 start frame. The
+> director caught it ("basically none of the start-frame fixes seem to
+> be fixed"). Root cause: each project has a different start-image
+> convention (dognapped frames_sub/, rabbit_hole frames720/, goddess
+> and planet_spaniel raw frames/) and I verified the regenerated ART
+> instead of the generator's actual INPUT. Two fixes: (1)
+> rabbit_hole/make_images.py now writes the frames720 derivative
+> itself on every frame; (2) new checklist step — after any frame
+> regen, `grep start-image videos_*.sh` and stat-compare mtimes of the
+> exact path the gen line uses before rolling. Also from this round:
+> VO edits that lengthen a line (added pause, added overlay shout)
+> push the segment window past the clip and freeze the tail — the
+> dognapped push-in treatment is now in make_movie.py too (pad > 1s).
+> Addendum (2026-08-03b — DOGNAPPED notes round + Rabbit Hole notes
+> round, the "fix the FRAME, not the prompt" session):
+> - Three stubborn DOGNAPPED defects all traced to START FRAMES, not
+>   prompts: b13's graffiti walls + backwards phone were baked into its
+>   frame (two prompt rewordings failed before anyone looked); b12's
+>   Moz pop-in happened because Moz wasn't in the frame at all but had
+>   a performed line; b14's puppy-eyes were aimed at camera because the
+>   frame put the men BEHIND the dog. When a shot fails the same way
+>   twice, pull up frames_sub/<shot>.png before rewording anything —
+>   start frame overrides prompt (existing law, new corollary).
+> - Phone-orientation lesson: models render phones face-out roughly
+>   always. Restaging to SPEAKERPHONE flat on the table killed the
+>   problem instantly and read better on screen. Change what happens.
+> - Overlay lines that outlast the 15s clip cap (b23's "Obviously"
+>   beat) freeze the tail no matter the take. Fix in the assembler: a
+>   slow whole-segment perspective push-in (goddess kenburns math)
+>   makes the hold read as an intentional beat. Applied automatically
+>   for speech pads > 1s in dognapped/make_film.py.
+> - Rabbit Hole VO surgery: spec.LINES holds the POST-slice texts, so
+>   a changed line just needs its own mp3 re-TTS'd — no slicing. (I
+>   re-derived this the hard way; SLICE_PLAN is historical.) When a
+>   slice IS needed, cut at whisper word-timestamps, not char-fraction
+>   silences. And division of labor for audio QC: whisper for verbatim
+>   words, Gemini for accent/pronunciation judgments, ffmpeg
+>   band-energy for FX claims — Gemini hallucinated on two of three
+>   verbatim checks today.
+> - The "BAY-tuh" TTS_SUBS hack was the CAUSE of Red's weird beta
+>   pronunciation (renders as "bite-a"); plain "beta" reads correctly
+>   on eleven_multilingual_v2. Suspect old phonetic-respell hacks
+>   whenever a pronunciation is "close but weird" — re-audition plain
+>   spelling first (5-take carrier-phrase audition, ~0 cost).
+> - Signature-color grammar cuts both ways: a model-invented red scarf
+>   on a background survivor read as a CHARACTER to the director. In
+>   color-coded films, negative-prompt the signature colors on extras.
+> - Scale illusion: person-sized lit windows made the vast station
+>   read tiny. Scale cues (window size vs hull) matter more than any
+>   "colossal/vast" adjective; and a stray human figure in a window
+>   destroys both scale AND reads as a mystery character.
+
+> Addendum (2026-08-03 — friends_live full shoot + goddess film pass,
+> first 3 minutes):
+> - friends_live: the 17 remaining shots (of 22; 5 pilot keepers from
+>   July reused) all landed first try, 7 workers fast, zero failures.
+>   The liminal locked-off style reads 18/22 "near-static" on the
+>   motion meter BY DESIGN — for this project the meter's static column
+>   is nearly useless and the SPIKE column is the whole QC. Two spikes
+>   verified by eye: s09 had a real mid-clip camera jolt on a locked-off
+>   shot (re-rolled clean), s22 had a letterbox/aspect snap right after
+>   the start frame — Seedance re-framing away from the start image,
+>   spike prints at ~0.0s. s22's re-roll ALSO spiked at 0.0s but for a
+>   benign reason: the start image's heavy film grain dissolves over the
+>   first frames. Same timestamp, opposite verdicts — scrub before
+>   re-rolling a 0.0s spike. movie_v2 assembled; rejects archived.
+> - goddess film pass (a01–c01, 3:10): reused the 1.2x animatic timeline
+>   WHOLESALE — each film segment takes its audio (narration + pads)
+>   straight from the cached animatic segment and only swaps the video
+>   for a fitted clip (trim if long, setpts up to 1.35x then clone-pad).
+>   Zero new TTS, bed mix graph reused with spans clamped to the
+>   excerpt. This is the cheapest animatic→film upgrade path we've
+>   found; template-worthy if it survives director review.
+> - Long narration segments (b05 25s, b06 31s) split into A/B half-clips
+>   from the SAME start frame with different action beats, butted
+>   mid-segment. The b06 join reads as a natural beat change.
+> - Painterly under-read confirmed again: 9/12 clips below 1.5 on the
+>   meter, all five worst perform their scripted action on frame
+>   triptychs. b04 dolphins re-roll fixed the 2.9s glitch cut the
+>   director caught (spike meter now clean on the new take).
+> - showcase.html is now GENERATED: repo-root make_showcase.py holds the
+>   VIDEOS manifest (one dict per card, storyboard links, stable anchor
+>   ids for giving notes); it errors on missing files. Edit the
+>   manifest, rerun, never hand-edit the HTML.
+
+> Addendum (2026-08-02b, infrastructure — pipelined QC + fix loop, built
+> after the DOGNAPPED postmortem showed 35 min of generation inside 5.5
+> hours of wall-clock):
+> - pool_run now fires an optional per-project qc_hook.py on each clip
+>   at download time (detached; never holds a worker slot). Hook =
+>   motion + spike + faster-whisper cascade; report.txt accumulates
+>   verdicts DURING the batch.
+> - faster-whisper install on this machine was a fight: pip resolves an
+>   `av` that won't build — `pip install --only-binary av av`, then
+>   `pip install --no-deps faster-whisper`, then ctranslate2/tokenizers
+>   by hand; and conda's OpenMP clashes with ctranslate2's
+>   (KMP_DUPLICATE_LIB_OK=TRUE required). base-int8 does a 15s dialogue
+>   clip in 4.4s with a transcript as good as whisper-small CLI's 50s.
+> - fix.py one-shot loop validated end-to-end on b10_rug (roll ->
+>   cascade QC -> candidates.html in --review; --install archives the
+>   old take, rebuilds the segment, reassembles film_vNEXT in the
+>   background). Director's design constraint, worth keeping: assembly
+>   NEVER blocks on human review — auto-pick installs best-by-QC and
+>   the human reviews the assembled film, swapping takes after the
+>   fact (takes are all archived, so a swap is fix.py --install).
+> - Director timing question answered with measured numbers: fast
+>   clips median 2.3 min, std 3.7; 7-worker throughput ~1 clip/50s;
+>   34-clip batch = 29 min wall. The QC hook should collapse the next
+>   film's QC phase into the render window.
+
+> Correction (2026-08-02, director review of the goddess pilot claims):
+> the 2026-07-31 note "b04 dolphins stayed static even with the token
+> gone (0.69)" is WRONG — the dolphins move on playback; the meter
+> under-read them (small/low-contrast movers). The clip's real defect is
+> a hard discontinuity at ~2.9s. Consequences: (a) sub-1.0 motion scores
+> are suspects only — the playbook camera rule now says so; (b)
+> motion_score.py grew a SPIKE column (max/median frame difference) that
+> catches exactly this cut class (6.5x at 2.9s on the dolphins);
+> verified causes of spikes so far: glitch cuts, intentional Seedance
+> coverage cuts (b04_pee cuts to Voss's close-up ON his line — kept),
+> and motion-smear of very fast subjects (b01 sprint pass). Leads, not
+> verdicts, in both columns.
+
+> Addendum (2026-08-02, dognapped — full shoot + assembly; 44 clips + 7
+> re-rolls, film_v1.mp4 6.1 min, ~1,240 cr total for the film pass):
+> - Recovering "failed" jobs from `generate list` by prompt-substring is
+>   a FOOTGUN: two shots shared the phrase "plush hedgehog" and the
+>   download grabbed the wrong job's clip (c04's wide landed as
+>   b06_receipt — caught only because whisper heard silence where lines
+>   should be). Match on a phrase unique to the shot, and sanity-check
+>   the downloaded clip's DURATION against the requested one.
+> - Whisper-vs-script word-bag matching over-flags heavily on a
+>   Cockney cast (11 flagged, only 3 real): numerals ("60"), elisions
+>   ("jewl'ry place"), homophones ("unsurprised") are false alarms.
+>   Pipeline that worked: word-bag flag -> read transcript side by side
+>   -> pointed Gemini yes/no on the disputed WORD -> re-roll only
+>   confirmed flubs. Real flubs repeat across seeds when the word is
+>   the problem ("besotted" garbled twice, wait— roll 2 was CLEAN per
+>   Gemini; whisper misheard the same rare word twice). Trust the
+>   pointed ear-check over whisper on rare words.
+> - "This is a kidnapping" came out "kidnap him" on two seeds with two
+>   ears agreeing — accepted as in-character elision rather than
+>   burning roll 3 (95%-there law). Directors can order a dub later.
+> - Phone-EQ verification: Gemini declared the filter "completely
+>   absent"; volumedetect band-split measured a 15dB HF cut exactly as
+>   designed. Audibility questions are MEASUREMENTS (the law holds).
+> - Speech-clip loudnorm at anchor+2dB, overlays on scripted offsets,
+>   and the phone lines landing in the staged listening beats all
+>   worked first assembly; total re-roll rate for the whole film: 7/44
+>   with zero retake regressions caught after the fact.
+
+> Addendum (2026-08-01b, dognapped — film-pass pilot round; 6 pilots + 3
+> re-rolls, all fast-upgraded-to-std for audio refs, ~170 cr):
+> - START-FRAME fidelity cuts both ways: both "failed" pilots were clips
+>   FAITHFULLY following start frames that contradicted the clip prompt.
+>   b01's frame painted the dog mid-sprint ON the conference table (two
+>   floor-level prompt rewrites lost to it — the model resolves prompt-
+>   vs-frame conflicts in the frame's favor); b04's frame had graffiti
+>   baked in from the animatic, so "no graffiti" fought the start image.
+>   Before re-rolling a "wrong" clip, diff it against its START FRAME:
+>   if the frame stages it, fix the frame — or embrace it (we rewrote
+>   the zoomies gag as a table sprint; funnier than the script).
+> - "No extra dialogue beyond the quoted lines; nobody mutters, hums or
+>   ad-libs" killed a spurious mumbled line first try (whisper caught
+>   it: "I just want it fluckin'" inserted between scripted lines).
+> - Three speakers + three --audio refs at the 15s cap: word-perfect,
+>   right voices, right order (b04 roll 2). The multi-ref recipe holds
+>   even with the pads squeezed.
+> - Designed-voice adoption after preview expiry: moz_wiry previews
+>   predated preview_ids.json tracking, so the winner was unadoptable.
+>   Re-running design with the SAME approved brief + Gemini rank of the
+>   fresh previews + save worked; new voice passed accent/artifact QC.
+>   Per-character LUFS after any recast: new Moz ran 6.6dB over MrsF —
+>   in-file gains to a common -19.5 before any mixing.
+> - Dialogue-film motion floor: performing clips with one dog-sized
+>   mover in a wide lair sit at 0.87-1.2 on the meter (small-area law,
+>   again). Frame-strip verification, not re-rolls.
+
+> Addendum (2026-08-01, whispering_earring — full 18-clip batch, fast
+> 480p, ~280 credits, director skipped the pilot round on a small film):
+> - motion_score's 1.5 "still" threshold is calibrated on photoreal
+>   footage and UNDER-READS painterly films: all 18 clips scored
+>   0.25–1.15 ("18/18 near-static") while frame-pair inspection showed
+>   every one performing its staging — a door swinging fully shut scored
+>   0.60, a hand burying the earring 1.15. Dark palettes, locked-off
+>   cameras, and flat brushwork regions all shrink mean luma diffs. On
+>   stylized films, verify low scores with first/mid/last frame pairs
+>   (hstack contact pairs are enough) before re-rolling anything; only
+>   scores at the very bottom of the FILM'S OWN distribution on shots
+>   whose staging demands action are suspects.
+> - The mute-clip recipe held up: all audio (narration, whispers, music,
+>   beds) lives on the assembler timeline; clips prompted as "a
+>   completely silent film" produced no spontaneous narrators and no
+>   garble. The one staged-speech shot (Kadmi questioning the earring,
+>   lips moving, prompt variant without the no-lips clause) read
+>   correctly under narration.
+> - Seedance's 15s cap vs long narration holds (16.5s, 19.6s): generate
+>   15s and setpts-stretch to fit at assembly — ≤1.35x is invisible on
+>   painterly ambient motion (candle flicker, fluid trembling).
+> - CLIPS=1 mode in make_animatic.py (prefer outputs/video1/<shot>.mp4,
+>   separate final_segs cache, no slug overlay) turned the animatic
+>   builder into the final assembler with the same shot table and audio
+>   graph — zero drift by construction, and the animatic → film upgrade
+>   was one env var.
+
+> Addendum (2026-07-31, planet_spaniel — full shoot, animatic-to-film in
+> one session; 38 clips fast 480p, film_v1.mp4 6.6 min):
+> - The ear-flight premise SURVIVES motion: flying-puppy pilots came
+>   back genuinely airborne with beating ears (motion 14.3), no
+>   slow-mo, identity held. Whimsical-physics premises don't need
+>   special prompt language beyond the start frame + active verbs.
+> - motion_score under-reads SMALL-AREA events: the egg-hatch scored
+>   0.8 while visibly performing (crack->burst->head out) because the
+>   surrounding nest is static. Below ~1.0, spot-check start/mid/end
+>   frames before re-rolling — five of seven sub-1.0 clips here were
+>   actually performing their (quiet) staging.
+> - A batch tail of rate_limit_reached is CONTENTION, not credits —
+>   another session was shooting on the same workspace; pool_run's two
+>   attempts both hit the 8-job cap. A 2-min cooldown + re-run (fewer
+>   workers) cleared all 8. Balance check still first — this time the
+>   balance HAD also dropped ~3k the same day, from outside the
+>   session. At <500 cr, no re-rolls without director sign-off.
+> - ElevenLabs quota upgraded to 600k chars mid-project; all
+>   seed_audio clone lines re-TTS'd with real Brian (v3, 6.6 min — the
+>   clone's slow reads had inflated v2 to 7.2). Tier bump also freed
+>   voice slots: the designed narrator winner is now adopted
+>   (wdoTgzLEb6GkuKqbzTJW) and parked for a director A/B.
+> - make_film.py pattern worked first try: reuse the animatic's exact
+>   per-shot timing and mix graph, swap stills for clips (trim long /
+>   tpad-clone short past Seedance's 15s cap). Zero timing drift
+>   between animatic and film by construction.
+
+> Addendum (2026-07-31, goddess pilot pass — "static" is a stillness
+> token, and a pace A/B rig):
+> - Director wanted faster narration; stills-only animatics overstate
+>   slowness, so we built compare_speeds.mp4: the same 5-shot pilot
+>   stretch (real Seedance clips under the VO) at 1.0x/1.2x/1.5x
+>   speech, labeled, in one 2-min file. make_compare.py in goddess/.
+>   Speech speed is a mix-time knob (rubberband on the VO only; music,
+>   beds and title holds untouched) — atempo warbles at 1.75x,
+>   rubberband is clean at 1.5x; >1.5x wants a re-TTS, not a stretch.
+> - THE FIND: "Locked-off static camera." in a clip prompt reads as a
+>   whole-scene stillness token, exactly like "slow". Controlled A/B on
+>   b01 (same prompt, token removed): motion score 0.88 -> 4.02. All
+>   three pilot clips carrying the phrase scored under 1.0 across TWO
+>   prompt rewrites with aggressive action language; the two clips
+>   without it scored 4.6/5.5 on round one. Camera stillness must be
+>   phrased motion-neutrally ("the camera does not move") or left out.
+>   Playbook rule rewritten in place.
+> - b04 (dolphins) stayed static even with the token gone (0.69): its
+>   START FRAME paints the dolphins already mid-leap — the frozen-climax
+>   trap again, now confirmed on animals. Restage the frame (dolphins as
+>   shadows under the surface) before the real shoot.
+> - Two infra notes: pool_run's shlex dies on any apostrophe inside the
+>   single-quoted prompt (oak's, vision's — cost one failed submission
+>   and one parse crash; sweep prompts for apostrophes before running),
+>   and make_animatic's skip-existing cache trusted a 0-byte segment
+>   left by an interrupted run — v5 crashed twice on it; the builder now
+>   unlinks unreadable cached segments and rebuilds (fix is in
+>   goddess/make_animatic.py, worth porting to the template).
+> - Concurrency: two pilot submissions bounced off the 8-job workspace
+>   cap mid-batch (another project shooting simultaneously); pool_run
+>   re-run = clean retry, nothing billed.
+
 > Addendum (2026-07-29, planet_spaniel v2 — first director feedback
 > round; 39 shots, 7.2 min):
 > - ElevenLabs character quota ran DRY mid-round (130,972/131,000 —
