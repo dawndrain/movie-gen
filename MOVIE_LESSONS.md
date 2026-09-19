@@ -103,14 +103,41 @@ Review happens against two artifacts: the preview mp4 and a generated
 storyboard.html showing every shot in order with its playable clip, dialogue,
 and prompt. Interpret the director's notes against the *clip*, not memory —
 ffmpeg xstack contact sheets are the fastest way to spot-check gags and
-continuity before the director sees them. The recurring note categories to
+continuity before the director sees them. (Any ffmpeg inside a shell
+`while read` loop needs `-nostdin`, or it silently eats the next stdin
+line's leading digits and extracts the wrong times — 249.3 becomes 49.3
+with no error.) The recurring note categories to
 pre-empt: wardrobe anachronisms, duplicate background characters, inconsistent
 voices, spontaneous camera moves, on-screen text garble, and sets that read
 the wrong decade. Each note gets the cheapest fix that addresses it, and the
 version number gets bumped — never overwrite a preview the director might
-still be watching. On tone: comedy plays best dry (no score under jokes), and
-sincerity is earned by concentrating it in one stretch of the film rather than
-sprinkling it throughout.
+still be watching. On tone: in dialogue comedy, play it dry — no score under
+jokes — and earn sincerity by concentrating it in one stretch of the film
+rather than sprinkling it throughout. In narrated, dialogue-free comedy the
+rule inverts: the narrator must be the straight man — sincere documentary
+register, complete sentences, no quips, every line transplantable into a real
+documentary — over a continuous sincere score, with the joke living in the
+picture (~one per clip). The comedy is the gap between the narrator's
+commitment and what's on screen; a quipping narrator over silence kills it
+(Planet Spaniel vs. the WWW slate v1, 2026-08-26). Where the format is a
+contest, the outcome must stay genuinely uncertain until the final beat —
+never telegraph the twist in a setup line; the audience's own prediction is
+half the entertainment.
+
+**A shape reference beats every adjective.** Nano Banana will not stretch,
+deform or emaciate a body from words — "impossibly long", "pulled taffy",
+Giacometti, funhouse mirror all came back human-proportioned, and a
+character ref dragged the creature back into her sweater. Passing an image
+of the SHAPE as a reference (the film's own deformed silhouette frame) with
+"its body has EXACTLY the proportions of the black outline in the reference
+image" got it first roll (Amigara f05, 2026-09-05). The same principle
+runs the other way for consistency: when one object must be the same
+shape in many frames (her hole appeared as three different silhouettes),
+make the approved frame an anchor and reference it everywhere, with a
+sentence saying "exactly as in the reference image". Text on frames: ffmpeg
+drawtext mis-measures CJK text width from macOS .ttc fonts and lands
+titles off-centre — render CJK (and burned subtitles generally) through
+libass (`ass=` filter, explicit PlayRes, `\pos`).
 
 ## The laws
 
@@ -156,6 +183,43 @@ scenes, add that the location is otherwise completely empty — crowd creep is
 real, extra onlookers materialize in regenerated scenes, and cleaning them out
 of the start frame isn't enough; the ban has to be in the video prompt.
 
+**When a shot fails the same way twice, inspect the START FRAME before
+rewording the prompt again.** The start frame overrides the prompt, so a
+defect baked into the frame (wrong prop orientation, a character missing
+who has a performed line, staging that makes the scripted action
+geometrically impossible, set drift like graffiti) will survive every
+re-roll; the fix is a frame regen, not a third rewording (DOGNAPPED
+2026-08-03: three stubborn shots, all frame-rooted). Corollary for props
+models chronically fumble (phones face-out, always): restage the action so
+the prop can't be wrong — speakerphone flat on the table beats any amount
+of "held the natural way" prose.
+
+**Nano Banana bakes letterbox bars into "cinematic" frames, and they
+cluster.** Expect a thin (~20-25px on a 1536-tall frame) black border on
+some fraction of any batch — on Amigara, 7 of 44, including all four
+shots of one act. Under a locked-off hold that reads as a defect, not a
+look. CROP, never regen: the bars are a border, not a composition
+problem, and a retake re-rolls the whole image to fix an edge. Copy
+`amigara/debar.py` and, importantly, its discriminator — only a black run
+on BOTH opposite edges, each under 5% of the dimension, is letterboxing;
+a ONE-SIDED dark edge is image content (a tent wall, a shoulder in
+shadow) and must be left alone. And screen for it by measuring border-row
+luma directly (PIL/numpy), not with `cropdetect`: cropdetect needs
+several frames to emit anything on a still, and it logs at INFO level, so
+the usual `-v error` silently suppresses the line you're grepping for and
+the scan reports a clean sweep having tested nothing. That failure shape
+generalizes — **a QC pass that finds nothing on its first run has not
+been tested**; feed it one deliberately broken input before believing a
+clean report (2026-08-23).
+
+**After a frame regen, verify the generator's actual INPUT, not the file
+you edited.** Projects differ in start-image convention (frames_sub/,
+frames720/, raw frames/) — check the gen line's `--start-image` path and
+stat-compare its mtime against your regen before rolling. Rabbit Hole
+2026-08-04: 15 frame restagings silently no-opped because the batch
+pulled stale frames720/ derivatives; the frame-gen script should write
+its own derivatives so the two can never diverge.
+
 **Never write "slow", "slowly", "gently" or "subtle" ANYWHERE in a clip
 prompt — not negated ("no slow motion"), not camera-scoped ("only the
 camera moves slowly").** The model reads tokens, not grammar; any slowness
@@ -174,7 +238,13 @@ forward first try. A style line's ambient palette also bleeds into
 wardrobe ("muted grey world" → tattered grey dresses on the glowing
 characters) — lock important costumes explicitly, in the frame prompt
 ("in perfect condition, nothing torn or tattered") and the clip prompt
-("her dress stays clean and intact").
+("her dress stays clean and intact"). The same law covers FACES: restate
+each recurring character's full description in every frame prompt that
+shows them — a frame that says only "the two boys" hands the image model
+a free casting call, and it will paint same-age twins where the script
+has a nine-year-old and his teenage brother (TK b02: the off-model
+brother survived the frame, the clip, and assembly, because the clip
+faithfully follows the frame it's given).
 
 A shared character descriptor (the GIRL/HER/SLATE constant every frame
 reuses) must NEVER contain a facial expression, energy state, or
@@ -188,15 +258,19 @@ sleeves → doublet → plain shirt). Constants carry permanent identity
 (age, face, hair, build); each shot sets its own expression, and any
 wardrobe that ARCS is per-shot state, not constant.
 
-Face distortion scales with the FACE COUNT, not just resolution
-(director's hypothesis, confirmed across the I Am Peace pilots
-2026-07-27): detail seems to be budgeted across every face in frame, so
-a small protagonist face among thirty soldier faces distorts while the
-same face in a two-shot stays clean — even a huge background crowd is
-fine if HER face is large. Risk ≈ faces ÷ protagonist-face-pixels.
-Fixes, in order: 720p for the shot; frame tighter; or make the extras
-faceless (helmets, visors, backlighting) — which often serves the
-staging anyway.
+Face distortion is driven by the FOCAL character's face being small in
+frame — crowds only matter because they tend to shrink the focal face
+and split the detail budget (director's rule, refined 2026-08-10; the
+I Am Peace pilots 2026-07-27 and Take the Reins small-face shots are
+the evidence): a small protagonist face distorts with or without
+extras around it, while the same face large in frame stays clean even
+against a huge background crowd. Risk ≈ 1 ÷ protagonist-face-pixels,
+worsened by face count. Fixes, in order: frame tighter (attacks the
+actual cause, free); 720p for the shot (more pixels on the focal face —
+a targeted rescue only, NOT a default: the 2026-08-10 480p-vs-720p
+blind found no systematic content advantage for 720p, including on
+crowd prompts); or make the extras faceless (helmets, visors,
+backlighting) — which often serves the staging anyway.
 
 Accidental lip-sync, the free kind: clips are prompted "no lips move" and
 run mute under the track — but when a shot's staging IS speech (a rant, a
@@ -207,9 +281,27 @@ emotional tempo instead of fighting it; true lip-sync via --audio refs
 still isn't worth it on visible mouths (dubbing law above).
 
 Beyond the locks: describe behavior rather than emotion ("both are laughing",
-not "cheerfully") because mood words lose to the model's default stern face;
-give any directional composition an explicit axis ("oldest on the left");
-say "locked-off static camera" unless you want the default drifty push-in. To
+not "cheerfully") because mood words lose to the model's default stern face —
+and a stated expression sets only the START state: faces decay to neutral
+over ~4 seconds ("her face falls"). To hold one, add a DURATION clause
+("keeps the grin from first frame to last, never fades, never goes blank") —
+fixed two chronic face-fall shots first try (2026-08-05);
+give any directional composition an explicit axis ("oldest on the left").
+Camera language: this guidance is about HOLDING the camera still — when
+you actually want a camera move, give the explicit instruction ("the
+camera tracks left with her", "pushes in to a close-up") and none of the
+below applies; the original sin this rule descends from (Long Game-era
+clips where the camera wandered of its own accord) is fixed by explicit
+stillness language, not by banning movement words. To hold the camera
+still, write "the camera does not move" — NEVER "locked-off static
+camera": "static" is a stillness token like "slow" and drags the whole
+SCENE static (measured A/B 2026-07-31: same prompt with the phrase
+scored 0.88 on the motion meter, without it 4.02; three static-phrase
+clips all sat under 1.0 through two action-language rewrites — though
+the motion meter under-reads small movers, so verify "static" clips by
+eye before re-rolling; one of that A/B's "frozen" clips was later found
+to be moving). Omitting the camera line entirely gets the default drifty
+push-in. To
 repeat a signature gesture exactly, pass a previous clip with `--video` as a
 motion reference. On-screen text always comes from the frame ("the text stays
 exactly as in the start image") — asking Seedance to invent legible text gets
@@ -235,7 +327,11 @@ describing the artifact become physical props: "painting" renders as a
 framed gallery painting on a wall, "a plain black closing card" as a card
 lying on a table, "unsigned" as a painted signature reading "Unsigned"; the
 fix is full-bleed wording ("filling the entire frame edge to edge, no
-frame, no mat, no table"). **Tiny faces** — anchor refs SCRAMBLE faces
+frame, no mat, no table"). British English is a prop hazard of its own:
+"torch" rendered a BURNING BRAND in three night frames of a modern film
+(a planted flaming stake, a hand-held firebrand) — write "flashlight",
+and for stubborn cases add "electric, no fire, no flame anywhere"
+(2026-08-24). **Tiny faces** — anchor refs SCRAMBLE faces
 below roughly portrait scale (a ~100px figure came back face-painted twice);
 for small figures drop the ref and describe the face in words. And geometry
 needs stating inversion-proof: the model flipped "bursting inward" to
@@ -271,6 +367,42 @@ the *voice* hesitating and costs a good candidate the part. Pre-screen with
 pitch stats but expect surprises: fictional-age logic beats timbre logic (a
 147 Hz "villain" voice won a ten-year-old character over every deep
 candidate).
+
+**Voice design draws from a tiny attractor pool, and the PREVIEW SLOT —
+not the brief — largely decides the speaker.** Measured 2026-08-24 with
+speaker embeddings over 198 previews / 66 briefs / 14 projects: same-slot
+previews across *different* briefs average 0.75 cosine similarity vs 0.64
+for different slots, and six attractor voices (one per slot per sex)
+account for ~120 of 198 previews — slot-1 male is the same "retro
+newscaster" in every project (the director heard it before the embeddings
+confirmed it), and rewriting the brief against the archetype did not
+dislodge him from slot 1. Consequences: (a) casting two roles from the
+same slot of different briefs — even across FILMS — casts the same actor;
+check adopted voices against the dupes report
+(`amigara/accent_study/voice_dupes_report.txt`) before assuming variety.
+(b) Re-rolling briefs for a fresh voice and always auditioning the same
+slot is a treadmill; the genuinely distinct voices are the previews that
+fall OUTSIDE the attractor clusters (~36 of 198 — the report lists them),
+so screen for escapes rather than better briefs. (c) Accent wording
+changes the accent but not the speaker (a "strong Japanese accent"
+re-brief returned the same voice at 0.98 similarity, accented). For a
+voice that must not sound like the rep company: start from a rare-cluster
+preview, or leave design altogether (Higgsfield carries Inworld — real
+native-language presets — plus Qwen TTS with a per-snippet instruction
+field, and seed_audio voice cloning). **What decides attractor vs
+escape is REGISTER, not adjectives**: the attractors occupy the modal
+pitch bands (males ~100-140 Hz: 23% escape; females ~200-260 Hz: 16%),
+while previews under 100 Hz escape at 48% and the 140-200 Hz
+no-man's-land at 42%. All 23 briefs whose whole trio landed in
+attractors were ordinary young-adult leads; the 3 briefs whose whole
+trio ESCAPED asked for register-timbre combinations the pool doesn't
+stock (a true bass "velvet" narrator, a gravelly HIGH creature voice, a
+dry aged voice). So: protagonist-shaped briefs will be the rep company
+almost regardless of wording — cast leads from rare-cluster previews or
+non-design sources if that matters — and character voices escape by
+briefing an acoustically extreme or contradictory combination (very
+deep, tenor/contralto middle, gravelly-high, reedy-nasal, booming),
+not by adding more personality adjectives.
 
 Multi-speaker shots: pass one `--audio` ref per speaker (Seedance accepts up
 to 3) and assign them in the prompt by order — "his voice matching the FIRST
@@ -323,7 +455,21 @@ transplant a better take instead).
 
 Whisper-transcribe every dialogue clip against the script as QC — screams and
 short trailing commands are what drop most often, and they're better fixed by
-overlaying the TTS line than by re-rolling the clip.
+overlaying the TTS line than by re-rolling the clip. The match must be
+TWO-WAY: coverage of scripted words AND a count of heard-but-unscripted
+words. Seedance's characteristic dialogue failure is ADDITION — invented
+openers, doubled sentences, ad-libbed endearments — and a one-way "are the
+scripted words present" match scores an invented gibberish line 100% (TK
+shipped "I am Jrail Time of Qusmans" in a finished film that way). Gate the
+transcript by energy before counting additions: whisper invents words over
+silence, so drop segments whose actual audio RMS is below ~−45 dBFS, and set
+condition_on_previous_text=False (both in the template hook). Two things no
+transcript matcher can catch, which keep the pointed Gemini ear-pass
+mandatory: WRONG SPEAKER (word-perfect line, wrong mouth) and mangled rare
+words/names. And phoneticize hard names in every channel that reaches a
+voice model — the clip-prompt path, not just TTS: a "Tk" that TTS was taught
+to read as "Tee-Kay" came out of Seedance as "tea cake", and names leak from
+action text into speech, so substitute across the whole prompt.
 
 For song-lyric captions, trust Whisper's word times only in verses. In
 repetitive sections (refrains, ooh-runs, repeated hooks) whisper-small
@@ -335,6 +481,30 @@ times on consecutive words, or one word spanning 5+ seconds. Fix: re-time
 those stretches with `listen.py` (Gemini) on 20-50s windows, asking for
 per-line offsets — and when the two ears disagree, ask Gemini a pointed
 yes/no question about the disputed words rather than a re-transcription.
+
+**Foreign-language cuts (Amigara, Japanese, 2026-09-05).** Seedance
+performs Japanese dialogue first try: quote the Japanese lines in the
+prompt, cut the `--audio` refs from Japanese TTS by real Japanese-speaker
+library voices, and lock "speaks his lines in natural fluent native
+JAPANESE — every word in the Japanese language, never English"; whisper
+auto-detects the result (ja 0.97-0.99). Kanji are the Japanese form of the
+phoneticize law: eleven_multilingual_v2 fumbles readings that a native
+never would (吉田, 岩, sentence-initial 夢, 今朝, 隣, 三十, single-kanji
+words like 刑), the same words across voices and takes — write those in
+kana (よしだ, いわ, ゆめ…) and re-roll; whisper then hears the kanji back.
+The em-dash "——" is voiced as a stray syllable; swap it for "、" in the TTS
+text and keep it in the subtitle. Whisper-ja on synthetic speech is noisy
+even when the read is right (homophone kanji swaps, kana-vs-kanji names),
+so QC with a loose threshold and READ the flags; for pitch-shifted lines
+whisper the unshifted take. Subtitles: keep the translation as aligned
+(source, target) sentence chunks and time each subtitle by its chunk's
+share of the measured line — no word timestamps needed for TTS; for
+Seedance-performed lines, whisper WORD timestamps on the clip and place
+chunks by cumulative character share. Delivery direction: eleven_v3 takes
+audio tags ("[shaken, breathless, close to tears] …") silently and it
+changes the read; v2 has no such channel. And inserting a line into a
+shot SHIFTS the later indices — delete that shot's stale TTS files in
+every vo dir, or skip-existing keeps the wrong take under the new index.
 
 <details>
 <summary>ElevenLabs &amp; voice-reference recipes</summary>
@@ -368,7 +538,8 @@ yes/no question about the disputed words rather than a re-transcription.
 
 Score scenes, not eras: short cues on specific moments, silence under comedy
 dialogue, and a recurring motif at matching beats reads as intentional
-scoring. Sonilo runs about 3.75 credits a minute
+scoring. (Exception: narrated dialogue-free films score wall-to-wall — see
+the tone rule in the review section.) Sonilo runs about 3.75 credits a minute
 (`higgsfield generate create sonilo_music --prompt "..." --duration N --wait`);
 always append "instrumental only, no vocals". "Background ambience music"
 prompts — no drums, muffled, across-the-room — sit under scenes far better
@@ -442,6 +613,43 @@ confident vowel-by-vowel analysis). Use it for transcripts, voice-presence,
 and stutter checks; accents and casting-level judgments belong to the
 director's ear, full stop.
 
+**Segment concat and AV sync.** When a film is assembled by stream-copy
+concatenation of per-shot segments, every segment's audio stream must be
+padded/trimmed to EXACTLY its video duration before the concat (apad +
+atrim to the probed video duration; keep intermediate audio as PCM in
+.mov so there's no AAC priming fuzz) — and every segment must carry
+IDENTICAL audio parameters: same sample rate AND same channel count,
+forced explicitly (`aresample=48000,aformat=sample_fmts=s16:
+channel_layouts=stereo`) as the last filter before the encode. The
+concat demuxer trusts the first segment's header and does not check the
+rest: one STEREO segment in a mono run plays at literally HALF SPEED
+from that point on — each L/R pair read as two mono samples, voice an
+octave down, "slow and distorted" (WWW 2026-08-26: mixing a stereo SFX
+into an otherwise mono segment flipped that one segment to stereo and
+corrupted the back half of two films through THREE review rounds). The
+failure is invisible to level meters and survives transcription QC;
+what catches it is (a) probing channels/sample_rate on every segment
+before concat — a one-line uniq check — and (b) pitch-matching a LATE
+VO line extracted from the assembled film against its source mp3. When
+the director and the Gemini ear-pass both describe the same audible
+artifact ("slow-mo voice"), believe the artifact and localize it
+per-segment; do not explain it away with a peak measurement that was
+answering a different question. Any segment whose audio runs even
+20 ms short leaves a timestamp gap that collapses when the mix stage
+decodes the track, and a hundred segments of tiny shortfalls sum to a
+full second of everyone's voice arriving early (TK film_v1: −1.2 s by
+the finale, reported by the director as "sync feels off by about a
+second"). Two diagnostic rules from that hunt: drift that GROWS across
+the runtime is per-segment accumulation, never a fixable global offset;
+and measure film-audio and film-video positions INDEPENDENTLY
+(cross-correlate segment audio inside the film; match a downscaled
+segment frame for video) — measuring audio against predicted offsets
+alone can't tell a broken film from a broken prediction. Verify every
+assembly with that two-sided probe at three points plus a
+`freezedetect` count before the director watches it; a static
+clone-hold longer than ~1.5 s reads as a glitch, so give held tails and
+card stills a slow push-in (a moving hold reads as a beat).
+
 ## Batches and money
 
 The workspace allows eight concurrent Seedance jobs, shared across every
@@ -457,6 +665,26 @@ short act-prefixed slugs (`a3_reveal`, `b12_cough`) and land each pass in a
 versioned `outputs/videoN/` dir so reverts stay one-line edits. Generate the
 batch script from the same shot table the storyboard uses so the two can't
 drift, and run `caffeinate -is` during long waits.
+
+**Pipeline the QC into the batch.** If the project folder has a
+`qc_hook.py` (template in tools/templates/), pool_run fires it on every
+clip the moment it downloads — motion + cut-spike scores plus a
+faster-whisper transcription CASCADE (base model ~4s/clip; escalates to
+small only when the two-way word-match is weak — coverage OR too many
+unscripted additions; ~11x faster than whisper-small CLI, needs
+`KMP_DUPLICATE_LIB_OK=TRUE` under conda). On TK's 66-clip audit the
+escalation almost never flipped a verdict — base catches what small
+catches; the cascade's value is speed, and detection quality lives in
+the matcher and the pointed ear-pass. By the time the
+batch ends, `outputs/qc/report.txt` already lists every suspect — QC
+adds ~zero wall-clock. Verdicts are LEADS (check-dialogue / check-cut /
+check-motion), same contract as the motion meter. For single-shot fixes,
+`fix.py <shot>` (template alongside) archives the old take to
+outputs/rejects/ (never rm a take), rolls N candidates in parallel
+(`--takes 3` turns a chancy re-roll into a pick-the-winner), auto-QCs,
+installs the best and reassembles IN THE BACKGROUND with a version bump
+— assembly never blocks on human review; `--review` is the interactive
+exception that builds a candidates page and installs nothing.
 
 A client-side failure is not a job failure: `--wait` can drop while the job
 finishes server-side and bills anyway, so check `higgsfield generate list
@@ -479,7 +707,12 @@ round is about 400; frames and music are noise by comparison. Subscription
 credits expire at the end of each cycle, so spend leftovers deliberately.
 Clips cap at 15 seconds — size dialogue shots from their TTS audio (total
 audio + 2.5s + 0.8s per speaker) and split any shot or line that exceeds the
-cap before generating.
+cap before generating. The same sizing discipline applies to assembler
+trims: if a VO line must fit inside a trimmed clip window, verify
+vo_duration ≤ (window − vo_in − 0.15) BEFORE shooting — auto-tempo-fitting
+past ~1.15x is audible and past 1.3x warbles — and put long letter/quote
+VO on stills, which extend to fit, never on clips (WWW round 4,
+2026-08-28: four lines caught pre-shoot by this check).
 
 **`generate cost` is UNRELIABLE — always confirm with `account status` before
 and after ONE real job.** It quoted 0.1 credits for `bytedance_video_upscale`;
@@ -542,6 +775,40 @@ where your own toolchain's makers are on panels; the one announcing a
 Cannes-pipeline advancement). And during revision loops, only re-encode the
 480p preview — the master gets built once, after the director signs off.
 
+## Adapting an existing work
+
+**Pull reference BEFORE writing the treatment, and mark every invented
+line and beat as invented.** Writing an adaptation from memory produces
+something that reads exactly like an adaptation and isn't one: memory
+reconstructs STRUCTURE adequately and TEXTURE terribly, and the director
+cannot tell the difference, because invented material reads as
+confidently as remembered material. On Amigara (2026-08-23) a whole
+49-shot film was written from recall; four searches and two minutes of
+reference overturned its spine — the origin is revealed through the
+protagonist's DREAMS, not through an invented professor who was eating
+54 seconds of a 6.6-minute runtime, and the entire mechanism of act
+three (he blocks her hole with rocks; she digs them out) was missing.
+Treat the director's "why does this differ from the original?" as a
+question you should never need to be asked.
+
+Copyright posture is the repo policy already: adaptations of copyrighted
+sources are gitignored and stay local. Using the source's own dialogue in
+a local adaptation is ordinary adaptation practice — the derivative work
+is the copyright-relevant act, and refusing the dialogue while writing
+the plot is a distinction with no substance. What reference genuinely
+can't give you is verbatim accuracy: translations differ between official
+and fan versions, and web retellings paraphrase. Use attested lines where
+sourcing is solid, mark paraphrase as paraphrase, and never let an
+invented line pass as the author's.
+
+**Don't restage around a filter you haven't hit.** The same film dressed
+its entrants and invented a whole replacement image on the theory that
+bare skin would be rejected; the source strips them to underwear, and
+rebuilt that way every frame passed, as did a fully nude creature frame.
+Non-sexual body horror clears image generation. Speculative
+self-censorship cost real fidelity — test the actual boundary with one
+cheap generation instead.
+
 ## Content filters
 
 An occasional false-positive nsfw flag is normal: reword once or twice, and if
@@ -550,9 +817,42 @@ to confinement-before-a-crowd staging and to intimacy adjectives applied to
 literal planets. Some words ("slave") reject instantly. Flags can also come
 from the input image rather than the prompt: front-facing famous IP characters
 in a start frame fail instantly, bare-skinned figures from behind read as
-nudity, and a byte-identical file re-uploaded across many failed submissions
-starts getting auto-rejected (re-encode it to change the hash). Anchor
-references and the output video itself are not checked.
+nudity — but UNDERWEAR does not: a rear-view start frame of a man in a vest
+and boxer shorts stepping into a hole passed Seedance submission first try
+(2026-08-23), the matching frames all passed Nano Banana. Nano Banana will
+also happily MAKE a fully nude non-sexual creature frame — but Seedance will
+not TAKE it as a start image: the same emaciated stretched creature was
+rejected nude and accepted in a camisole and shorts (Amigara 2026-09-05).
+Name the garments explicitly and add "fully covered" rather than restaging
+around a filter you haven't actually hit; speculative self-censorship cost
+one film real fidelity to its source. And when you are unsure, ASK THE
+FILTER: a draft-mode, mute, 5-second Seedance job on the frame (half
+credits, ~3 min) is the cheapest possible answer, and it settles the
+question before a whole batch is built on the frame. And
+a byte-identical file re-uploaded across many failed submissions
+starts getting auto-rejected (re-encode it to change the hash). The output
+video itself is not checked, but REFERENCE IMAGES are screened at least
+for real-person likeness: an anchor whose face drifted into a
+recognizable celebrity (a little person who came out as Peter Dinklage,
+WWW 2026-08-26) made every Seedance job carrying it fail with a bare
+"failed" status — fast AND std, while the same submission without that
+one ref passed, and Nano Banana had happily accepted the same file as a
+ref all day. It has now fired twice on the same casting: any PROMINENT
+little-person face drifts toward the one famous actor the model knows
+(WWW 2026-08-26 anchor, 2026-08-28 start frame) — brief distinguishing
+anti-likeness features (face shape, coloring, beard) up front whenever
+a little person is large in frame. A bare repeated "failed" (not "nsfw") on an image-to-video
+job is a cue to bisect the reference images before rewording anything;
+celebrity-drifted anchors need a face regen with distinguishing features
+before they poison a whole batch. Nano Banana screens reference images
+too, and an entirely BENIGN reference can false-positive: chaining a
+"man + twelve babies" board frame as an image ref made every downstream
+frame reject "nsfw" while the identical PROMPT passed clean with no ref
+(WWW babies 2026-08-26). The one-line diagnostic that saved a third
+useless reword: regenerate once with NO reference — if it passes, the
+reference was the trigger, and the fix is to drop the ref for that
+frame (losing only cast-consistency) rather than mangle the prompt.
+Test which input trips the filter before rewording either.
 
 ## Setup
 
@@ -583,7 +883,26 @@ already works (`higgsfield auth status`, the key files above) and walk them
 through only what's missing; the browser OAuth login and pasting API keys
 are the only steps they must do themselves. Then ask what kind of movie they
 want to make — length, genre, tone, any story seed they have — and start the
-pipeline in the order in "How a film gets made."
+pipeline in the order in "How a film gets made." Two norms to state OUT LOUD
+in that first conversation, because both defaults bite newcomers silently:
+(1) if the director hands you prose (a novel, a memoir, narration-shaped
+text), do not transcribe it into shots — narration-shaped input begets a
+talking-heads-plus-voiceover film. Convert telling to showing at TREATMENT
+time: for every scene, pitch a visual staging (what we SEE happen) and
+reserve VO for texture, before any frames are generated. And enforce it at
+SCRIPT time with a formal rule, because the trap has a second form —
+diverse frames under wall-to-wall narrator VO (TK v1, caught by the
+director the same day this section was written): **narration may only play
+over intertitles/documents and the narrator's own solo shots; anyone
+visible on screen speaks for themselves.** The conversions are mechanical:
+narrator facts → on-camera dialogue with a diegetic listener (an
+interviewer, a confidant); described thoughts → the character says it
+small and aloud; described reactions → a bystander's line. (2) Mediagen has an
+irreducible blooper floor; director attention is the scarce resource and
+should go to story, casting, and pacing, not to iterating background props —
+the two-rewordings law applies to frames too, and a newcomer polishing flags
+in an office frame for ten rounds is a sign nobody told them this
+(2026-08-06).
 
 **Starting a new film.** Each film is its own subfolder. Write the treatment
 first, then follow the pipeline order — anchors, frames, voices, **animatic
