@@ -8,27 +8,87 @@ a dated entry and get promoted into a section here once they generalize.
 
 ## How a film gets made
 
-Work in this order, and don't skip ahead to video.
+Work in this order, and go to video last.
 
-Start with **anchors**: one Nano Banana portrait per recurring character, one
-per age or era if they change, plus plates for the main locations. Characters
-who appear in a single scene don't need anchors — just describe them in their
-one frame. Then build **start frames**, one per scene, passing the anchors as
-image references. The start frame matters more than the prompt: wardrobe, set
-dressing, and any on-screen text mostly come from it, so problems in the frame
-become problems in every clip shot from it.
+Start with **anchors**: Nano Banana pictures on a plain grey backdrop, passed as image references to every frame and clip.
+- **Several per recurring character:** a face, a three-quarter view, and a full body that shows the whole outfit down to the
+  trousers and shoes. Clothes the anchors don't show get invented anew in every clip (Paul Kim's trousers changed from clip to clip).
+- **A set per outfit, age, or state:** different clothes for different days, one set per era, and one per injury. Red gets a
+  bloodied set for every shot after he's shot.
+- **Several per main location:** the wide plate plus other angles. `nano_banana_2_shots` turns one picture into a 3x3 sheet of nine
+  consistent angles of the same place.
 
-**Cast the voices before you shoot anything.** Generate custom voices by
-*prompting* ElevenLabs (voice design) rather than browsing its catalog — the
-stock and searchable voices skew podcaster-generic, and the characterful ones
-veer cartoonish (one candidate was inexplicably a pirate). Describe the voice
-you want for each character, audition the results on an HTML page that shows
-the character's face next to the audio players, and let the director pick; one
-"base" read per candidate is enough — calm/drama delivery variants never
-changed a casting decision. Then TTS the entire script. Retrofitting voices
-with dubs after the clips existed was the single biggest time sink of the
-first film. (Prompt-craft for designing the voices themselves is in the
-Voices section below.)
+Describe characters who appear in a single scene in their one frame.
+
+Then build **keyframes** from the anchors: at least one per scene, and a new one each time the staging changes. A keyframe usually
+starts a clip; it can also be the picture a clip arrives at. The keyframe matters more than the prompt: wardrobe, set dressing, and
+any on-screen text mostly come from it, so a problem in the frame shows up in every clip shot from it.
+
+**Establish a place with a wide shot of the location and with inserts.** Open a room the way TV does: a wide plus one to four close
+details (the coat left on a chair, a monitor's trace, the lamp going red as the door seals), before or between the wide and the
+dialogue. Each detail can quietly set up something that pays off later. An insert is one cheap 4 s Seedance clip from a Nano Banana
+close-up made with the location plate as reference. Keep text out of inserts, or render it.
+
+**Write each clip as a whole exchange.** A good clip runs 8–15 s and holds:
+- ordered beats;
+- three or four lines from two or three speakers;
+- someone moving through the space;
+- everyone present in the frame;
+- usually no camera line at all.
+
+Seedance does the coverage itself. It pans to whoever speaks, follows someone into a chair, pushes in, and even cuts inside the clip
+with continuity intact (The Long Game: `long_game/archive/videos_v3.sh`, `a7_dibs`). One generated performance keeps everyone where
+they are across its own cuts. Each separately generated single re-invents the room (who is present, where they stand, how tall they
+are), and the joins between singles are where people disappear and face the wrong way.
+
+So write a scene as a few clips:
+- **Length:** 8–15 s each. 15 s is Seedance 2.0's cap. 2.5 goes to 30 s, but costs about 1.5x and lost our blind tests.
+- **Content:** a whole exchange per clip, with everyone who is there in the frame, and one `--audio` reference per speaker (the
+  multi-speaker recipe under Voices).
+- **Joins:** cut between clips on a natural beat, such as a walk or a turn, with screen positions identical across the cut.
+- **Singles and close-ups:** use them deliberately, for emotion or a point of view.
+
+The director's formula "one start frame, one action, one line" means one ACTION per clip, so the model has something to animate.
+A clip can hold several lines.
+
+**Restage into exchange clips when a scene's geography is broken, and keep scenes that already work.** In the 2026-10-21 pilots
+(details in PROJECT_LOG), two Seedance clips beat Immemorial's four singles, while three clips lost to Tombstone's working barbecue
+singles. To make a pilot work:
+- **Character refs on a plain grey backdrop.** A set in a ref comes into the shot: a Marion ref at a brick grill put a second grill,
+  and a second Marion, into the barbecue. Audio refs alone held the start frame exactly; refs with a set, or extra refs, can make
+  Seedance re-compose it (one example each way, so keep watching it).
+- **A silent person** needs "she does not speak; her mouth stays closed" in the prompt, and a face big enough in frame to hold.
+- **Start each clip from its own frame.** Two consecutive clips from the same frame make a jump cut. Name the scene's one move in
+  each clip so Seedance has something to animate.
+- **Transcribe every take both ways and check WHO says each line.** Seedance drops one-word lines and adds extra words in the wrong
+  voice.
+- **Budget about twice the clip length,** so there's room for a retake.
+- **Frame-strip a pilot before reporting it.** The coordinator looks at every agent's pilot before it reaches the director.
+
+**Make the audience live the effect.** If a story has a perception effect, such as forgetting at a line or not seeing something,
+stage it so the viewer has only the information the character has. Skip what happened past the line, the way
+the forgetter does, and let the evidence (her own handwriting, the light changing, someone else's face) tell them later. The
+director's model is Severance: Helly walks out of the exit and straight back in through it, "extremely disorienting and trippy",
+and the viewer works it out only an episode later. Let the evidence do the explaining ("the force field thing only works if we
+perceive the same thing!!", antimemetics Immemorial, 2026-10-21).
+
+**Cast the voices before you shoot anything.** Cast from the ElevenLabs
+**Voice Library** (professional clones of real people, `GET
+/v1/shared-voices`), not from voice design: prompting for a new voice draws
+from about six attractor speakers whatever the brief says (Voices section
+below), so a designed cast is the same rep company in every film. The ~20
+premades are the podcaster-generic ones; the library is hundreds deep per
+gender/age/accent. `antimemetics/make_library_auditions.py` is the machinery
+(search → screen previews by register → four candidates spread across the
+band → add/TTS/remove so no slots are held → level to -18 LUFS);
+`unsong/make_library_voices.py` reuses it and adds no-actor-twice plus
+exclusion of voices already cast in other films. Keep design for the voices
+the library doesn't stock — creatures, acoustically extreme registers.
+Audition on an HTML page that shows the character's face next to the audio
+players, and let the director pick; one "base" read per candidate is enough —
+calm/drama delivery variants never changed a casting decision. Then TTS the
+entire script. Retrofitting voices with dubs after the clips existed was the
+single biggest time sink of the first film.
 
 With frames and voices in hand, cut an **animatic**: every start frame held for
 its exact cut window, the TTS dialogue laid over the top, scratch music and
@@ -139,6 +199,61 @@ drawtext mis-measures CJK text width from macOS .ttc fonts and lands
 titles off-centre — render CJK (and burned subtitles generally) through
 libass (`ass=` filter, explicit PlayRes, `\pos`).
 
+**Edits name WHICH people, never HOW MANY.** "Keep only four of them" left
+seven to ten people on eight of nine canteen frames; "remove everyone at the
+table except her and the two directly across from her" worked first time
+(antimemetics ch 3, 2026-10-18). Removing a whole class ("remove the two
+older people eating alone") is reliable; counting is not. And when a crowd
+is wrong, go back to an emptier plate rather than editing a busy one down.
+An edit whose reference is a near-copy of the wanted frame tends to return
+the reference unchanged: drop that reference and describe the frame.
+
+**A character sheet is an instruction to every shot.** Anything in a
+recurring description gets PERFORMED in every clip that carries it: Adam's
+sheet said his injured hand "shakes, and he mostly keeps it held against his
+chest", so every shot clutched a hand to his chest, often the wrong one, and
+the director counted "literally never a single instance where it's correct"
+(Blood/Brain, 2026-10-18). Keep injuries, props and habits OUT of the sheet;
+put them only in the shots that are about them. The same goes for a holster
+on the reference image: it's there before he finds the gun.
+
+**A re-roll for the picture is also a new PERFORMANCE: A/B its delivery
+against the take it replaces before it goes in.** The kept takes have
+already passed her review, so a fresh roll is, on average, worse; it regresses to
+the mean. Where Have You Been (2026-10-24): 27 of 77 shots had drifted from
+the YouTube cut through continuity, camera-flow and staging fixes, about 17 of
+them speaking shots, and she sent back take after take ("all these rerolls that
+are all worse than the originals"; i24 "sounds angry with him in a bitchy way").
+Each re-roll was checked for its picture fix and its words, and never for
+how the line was played. When only the picture is wrong, keep the old voice:
+lift its audio onto the new picture, use `video_edit`, or mirror or crop the
+old take (WHY i31 was mirrored to fix the screen direction). If a new
+performance can't be avoided, show old against new on the takes page and let
+her pick.
+
+**Keep the motion she liked by extending, not re-rolling.** When a take has
+the one moment the director loved but lacks the beat after it, continue that
+take rather than re-roll the action, which loses the moment as often as it
+adds the beat (Grey's rise through the table: two re-rolls stood up beside
+it). Use Seedance 2.5's NATIVE extension: `higgsfield generate create
+seedance_2_5 --mode video_extension --extension_mode forward --video
+<take.mp4>` (plus `--audio` for a line). It reads the clip itself, so motion,
+light and grain carry through the join, and it returns only the new seconds.
+Joining a new shot to the take's LAST FRAME, used as a start image, always
+shows a join: the model re-renders that frame, so colour, grain and the speed
+of the motion jump. Kim's turn to the lens (trailer i01, 2026-10-24) had a
+visible jump even spliced on the exact frame, and the native extension had
+none. To change ONE thing in a liked take, use `--mode video_edit --video
+<take>` ("keep everything, change only..."): it closed Adam's moving mouth in
+the s04 walk-away and kept his walk frame for frame. It came back about 0.3 s
+shorter than the input, so cut the input a little long. Both run at 720p, so
+send the take at 720p.
+Edit mode keeps the shot's GEOMETRY, though: asked to make 055's table match
+the master (a thin strip of table made deeper, a huge one made smaller, with
+the master as an image reference), it returned the original framing almost
+unchanged. To change where things are in a shot, make a new angle from the
+populated master and regenerate the shot.
+
 ## The laws
 
 **Retakes regress randomly.** A retake reliably fixes the flaw you noted and
@@ -146,6 +261,128 @@ then breaks something you didn't — a voice, a face, the camera, extras
 wandering in. If a take is 95% there, dub it, trim it, or live with it; a
 slightly awkward dub of a good take usually beats a native retake. Keep every
 old take on disk in versioned output folders, so any revert is a one-line edit.
+
+**The sweep: three kinds of note, three passes.** The director's taxonomy
+(2026-10-19): (1) recurring goofs anyone can spot without context — lips,
+voices, off-model faces, gaze into the lens, things moving backwards, levels;
+(2) continuity, which needs the shots around it — injuries and props switching
+sides, people jumping position, rooms changing; (3) staging — beats that do not
+LAND (an underpowered strike, a weak "Help", a reveal that is not frightening).
+Types 1–2 are crew work: review, verify, fix, cheapest fix first. Type 3 is the
+director's: a separate pass whose proposals she approves before anything is
+made. Briefs and pages: `antimemetics/review/sweep/` (BRIEF_T12, BRIEF_T3,
+BRIEF_FIX; `build_sweep.py`). A character-sheet fix is a type-1 note against
+EVERY old clip still in the cut, not just the new ones (Blood/Brain's hand
+clutch survived a round in three untouched clips).
+
+**No AI pre-screen of cuts (rewritten 2026-10-25).** This used to say every cut gets a Gemini watch-through (`gemini_watch.py`), plus a
+blind Claude reviewer, before the director sees it. In practice:
+- The Gemini prescreens on Where Have You Been were "basically all false positives". Only 17 of 75 findings were about people at all.
+- Several of the findings drove rerolls that she later reverted.
+- My own people-continuity check caught about 4 of her 14 breaks in Ojai v17.
+
+Her verdicts: "it's very unclear to me that we've ever gotten value from gemini" and "I haven't seen any evidence that you're better than
+chance at catching these errors".
+
+So: no prescreen gate, no Gemini sweeps, and no changes driven by a model's review. She watches. Ears are another matter: whether a
+line is audible, or levels are right, can still be measured (loudness, Whisper transcripts).
+
+**Check positions as a sequence, against a floor plan.** Reviewing one frame at a time misses the errors the director minds most:
+people swapping seats, facing or aiming the wrong way, vanishing between cuts, changing height, and one set piece in two designs
+(an antimemetics board had two different obelisks).
+
+*The cause.* Frames edited one by one from an empty plate, each adding only its own speaker. Each edit places that person afresh.
+Checking frames in order catches the damage but never stopped it. The fix is in how coverage is made.
+
+**Stage every dialogue scene from one populated master (2026-10-23).** The director: "1. An establishing shot showing where the
+frick everyone is. 2. then having different angles that respect the master shot."
+1. **Draw the plan, then make the establishing master.** The plan is one top-down drawing per set, naming each person's spot and the
+   line. The master is one wide still with EVERYONE on their marks, facing whom they face. Dress anything between the speakers out
+   of the sightline (a monitor and a lamp blocked every over-the-shoulder shot of the Grey debrief): "cheating" props between setups
+   is normal film practice.
+2. **Derive every angle from that master, in one generation.**
+   - **The coverage take (best).** One Seedance 2.0 generation from the master, 720p, 15 s, prompted as explicit cuts: the wide; over
+     HIS shoulder onto HER; over HER shoulder onto HIM; her close-up; his close-up. Both stay where they are and look at each other.
+     In both test scenes every cut held its side, the gaze and the faces, at a sharp native 720p (review/spatial_study/orbit_scenes/).
+     It is what The Long Game got by accident.
+   - **The orbit (fallback).** A camera arc around the master. It holds the people, but crosses the line and invents unseen walls
+     more often. Seedance 2.5 crossed less than 2.0 in these tests.
+3. **Use the frames as they are.** Pull stills from that one take as the start frames for each setup's dialogue clips. A plain
+   upscale is fine. A sharpen pass with an identity reference is acceptable. Never put a written room plan into a re-render (it
+   rebuilds the room and moves people), and never build an angle by "adding" a person to another shot's plate.
+4. **Give every listener a reaction.** In the prompt, the one not speaking keeps their mouth closed, has one small reaction or idle
+   action, and keeps their eyes on the speaker. Never write "nobody moves". This comes from the open-source seedance-2.0 skills repo
+   (antimemetics/review/skills_repo/PROPOSALS.md, P5); the director: "fantastic to give the listeners a reaction!" It is a different
+   failure from a speaker with NO ONE there (the barbecue Marion laughing at the grill with nobody present), which the populated
+   master prevents.
+
+What failed, in brief:
+- empty-plate "add one person" edits;
+- composites onto kept close-ups (nobody looked at anybody);
+- gaze-only edits (unreliable);
+- the Atlabs recipe on nano_banana_2: the master as the only reference, a fresh generation per angle. Sides held, but the camera
+  barely moved and people shrank or duplicated, 4 of 12 usable;
+- Higgsfield's nano_banana_2_shots: 9 angles for 4 credits, correct geometry, but faces drift and it invents action.
+
+**Then check the frames, the same way as before:**
+1. **Before any frame,** draw one top-down plan per set. It names each person's spot and shows which way each camera setup looks,
+   and it comes from the source text where the source gives one. It goes in the scene's bible.
+2. **Check a scene's frames IN ORDER on one sheet,** with the cast portraits and the set master beside them. Check:
+   - who is present;
+   - which side of frame each person must fall on for that camera axis;
+   - whom each person faces or aims at;
+   - heights against canon;
+   - each object's size and design against its first appearance;
+   - screen direction across cuts.
+3. **Run the same check on the finished cut,** with the first and last frame of every shot.
+
+Tools: `antimemetics/continuity_strips.py` and `continuity_check.py` for cuts, and `antimemetics/review/sweep/BRIEF_BOARDCHECK.md`
+for storyboards.
+
+How well it works (2026-10-21):
+- **Coverage:** checked blind against the director's own notes, it caught about half to two thirds of them.
+- **Strong on:** who is present, which side people are on, characters on-model, reused footage.
+- **Weak on:** gaze and aim, creature and hair design, how a body lies.
+
+So it filters out the bloopers before she looks. It does not replace her eye.
+
+**Fix heights in pixels, not in prompts.** On the Immemorial board (2026-10-22) no prompt edit ever fixed a height ratio. What worked
+first time: measure both people's heights in pixels, warp the wrong one about their feet to the canon ratio, then do one clean-up edit
+to repair the seams, and measure again. The same goes for chained image edits drifting in colour: re-edit from the master plate, or
+colour-match back to it after each edit.
+
+**On a polished cut, restaging people is where regressions live (2026-10-22).** The first changes-only review (review/changes/: NEW against
+BEFORE, keep/revert per change) came out 52 keeps to 23 reverts across 11 chapters.
+
+Almost every revert was a REGENERATED SHOT OF TWO OR MORE PEOPLE SHARING SPACE:
+- a face-off restaged;
+- people composited into kept takes;
+- a reveal "on the wrong side";
+- an exit with "the height differential, the floating axe, how they go in *opposite* directions";
+- a man who "teleport[ed] and start[ed] talking to the camera".
+
+Each regeneration re-decides every position, height and facing. Pasting a person into a kept take was worst.
+
+The keeps were low-risk edits: deletions, trims, re-read lines, grade and sound fixes, single-person close-ups, and shots chained from the
+previous shot's last frame. Colourless Green, mostly one character alone, briefed as a polish pass with a protected list, was a straight
+upgrade.
+
+So: do low-risk edits directly. Treat any note that needs people restaged as a storyboard question first, and settle the stills before
+spending video. Ship every round as a diff she can keep or revert.
+
+**Know when polishing has turned into blooper-chasing (2026-10-22).** The director: "Often there's an iteration stage where something is quite
+polished, and then most of what's left to nitpick is these ai bloopers or whatever, and then there end up being regressions as often as
+not." At that stage, stop regenerating. Fix bloopers only with edits that can't regress: a trim, a crop, a cut-away, a re-read line. Spend
+the rest of the effort on emotional beats and delivery.
+
+Some continuity is table stakes and must be designed in up front. A landmark that changes size (Immemorial's obelisk, sometimes "like two
+feet wide") breaks the scene. Design such sets so continuity is easy:
+- one locked plate for the landmark, reused behind every setup;
+- few camera axes;
+- for a crowd, a geometry that needs no reverse angles.
+
+Wild Light's big oval table with a dozen people forced reverse after reverse, and every one re-rolled the seating. A one-sided table
+facing camera (the Last Supper layout), a single axis, or singles against a plain wall would have held.
 
 **After two failed rewordings, change what happens.** Persistent failures —
 content flags, stagings the model can't hold — are almost never fixed by a
@@ -280,6 +517,30 @@ can land startlingly close to the lyric (Steve's parking-lot rant,
 emotional tempo instead of fighting it; true lip-sync via --audio refs
 still isn't worth it on visible mouths (dubbing law above).
 
+A line over a WIDE (no readable mouth) never matches the lip-synced lines
+around it: TTS there reads "too perky", and viewers blame the mouths not
+moving. Keep the wide and dub a performance into it: shoot a throwaway
+close lip-synced take of the same line, convert it like any speech clip,
+and lay its speech over the wide (antimemetics ep_animatic: clips.json
+"speech_src"); slow the wide a few percent if the line runs long
+(2026-10-15). The same goes for a line over an INSERT (hands, a cutaway)
+or a character off-screen: the director hears it as "his voice changes"
+(2026-10-17). A dubbed shot runs its picture clip's length, so if the dub
+is longer, join the insert and the cutaway into one picture clip first. A lip-synced
+line that will be voice-CONVERTED must be voiced, never a true whisper:
+conversion turns breath into gibberish ("What have we done?" came back as
+"or give rest to it"; "is Marion supposed to be speaking in tongues?",
+2026-10-17). Voicing it isn't always enough: the re-shot, fully voiced
+take still came back "Why are you free, Don?" (very short lines seem to
+fail too). ALWAYS transcribe the converted file, not just the raw take;
+when it mangles, play the clip muted and lay the character's TTS over it,
+timed to the lips (four words hold sync). antimemetics/audit_whispers.py
+checks a film's converted whispers. MiniMax H3 notes: shoot 5 s minimum (4 s jobs fail), and a
+scripted pause gets filled with invented lines in the speaker's voice, so
+always cut the take to the scripted words. Text on screens: never let a
+video model corrupt or animate legible text (it comes back non-English);
+shoot or generate the screen BLANK and composite the real page on to it.
+
 Beyond the locks: describe behavior rather than emotion ("both are laughing",
 not "cheerfully") because mood words lose to the model's default stern face —
 and a stated expression sets only the START state: faces decay to neutral
@@ -287,25 +548,55 @@ over ~4 seconds ("her face falls"). To hold one, add a DURATION clause
 ("keeps the grin from first frame to last, never fades, never goes blank") —
 fixed two chronic face-fall shots first try (2026-08-05);
 give any directional composition an explicit axis ("oldest on the left").
-Camera language: this guidance is about HOLDING the camera still — when
-you actually want a camera move, give the explicit instruction ("the
-camera tracks left with her", "pushes in to a close-up") and none of the
-below applies; the original sin this rule descends from (Long Game-era
-clips where the camera wandered of its own accord) is fixed by explicit
-stillness language, not by banning movement words. To hold the camera
-still, write "the camera does not move" — NEVER "locked-off static
-camera": "static" is a stillness token like "slow" and drags the whole
-SCENE static (measured A/B 2026-07-31: same prompt with the phrase
-scored 0.88 on the motion meter, without it 4.02; three static-phrase
-clips all sat under 1.0 through two action-language rewrites — though
-the motion meter under-reads small movers, so verify "static" clips by
-eye before re-rolling; one of that A/B's "frozen" clips was later found
-to be moving). Omitting the camera line entirely gets the default drifty
-push-in. To
+**Camera language: a moving camera is the default, and stillness is a choice.**
+
+*How we got here (2026-10-21).* From the repo's first commit, this playbook said to write "locked-off static camera" unless you
+wanted the model's drifty push-in. Later projects turned that into boilerplate on nearly every prompt: 86 of Rabbit Hole's 116
+prompts carry it, and antimemetics' `shoot.shoot()` adds "The camera does not move." by default. The director's verdict was that
+the films stopped flowing ("I do kind of feel like I've been screwing myself here"). Share of running time with a still camera:
+
+| Film | Still |
+|---|---|
+| The Long Game | 14% |
+| DOGNAPPED | 34% |
+| Eye of Argon | 44% |
+| Planet Spaniel | 50% |
+| Rabbit Hole | 63% |
+| antimemetics | 68% |
+
+*What a real crew does.* It moves the camera for a reason:
+- follows a walker, or leads a runner;
+- pans to whoever starts speaking or enters;
+- pans along a pointing arm or a look to what it lands on. The Long Game's best-remembered move was prompted as "the camera pans
+  IN THE SAME DIRECTION as his pointing arm, following his point until ... comes into view";
+- pushes in on a face as its owner realises something;
+- cranes or pulls back to reveal a place.
+
+The director on DOGNAPPED's pushes toward whoever speaks: they "give a good combo of 'I can see what's going on/where people are
+in relation to each other' and 'I can see people's faces and emotions'".
+
+*Rules for moves:*
+- **A push-in must track a character.** It either closes on a face or follows a mover. A generic zoom is never enough: a pilot
+  that bolted "push in to his face" onto single-person shots read as "too many zooms" and lost to the still version (antimemetics
+  Fresh Hell, 2026-10-21). Movement comes from STAGING several people in a shared space. A move can't be added to a shot list built
+  of singles. **The push builds INTO the line and lands on the face as the line lands.** Never start one after the line. Digital
+  pushes added to liked takes on 10-21 played the line and then zoomed ("the zoom happens for no reason"; "the reverse of what we
+  want"), and the director caught several at the 10-22 screening.
+- **Name at most the one move a scene needs.** Most of The Long Game's movement was unprompted: a multi-beat exchange with no
+  camera line lets Seedance choose.
+- **Hold still deliberately:** for a held joke beat, a shock, or a text insert. To do it, write "the camera does not move". NEVER
+  write "locked-off static camera": "static" is a stillness token like "slow" and drags the whole SCENE static. Measured A/B
+  2026-07-31: the same prompt with the phrase scored 0.88 on the motion meter, and 4.02 without it. The meter under-reads small
+  movers, so check "frozen" clips by eye.
+
+To
 repeat a signature gesture exactly, pass a previous clip with `--video` as a
 motion reference. On-screen text always comes from the frame ("the text stays
 exactly as in the start image") — asking Seedance to invent legible text gets
-garble. Never use a real song's lyrics — copyright aside, the model can't
+garble. Text an audience must READ is rendered, full-frame, as the screen
+itself (antimemetics `sub_colourlessgreen/render_entry.py`,
+`sub_055/render_file_v6.py`) — never pasted over a photographed monitor,
+where the block overruns the bezel and the set dates the film. Never use a real song's lyrics — copyright aside, the model can't
 render them; invent a title and hook instead. If a shot comes back off-model,
 check whether that character's anchor was actually passed before blaming the
 model; and don't include a character's lock text in shots they aren't in, or
@@ -331,7 +622,9 @@ frame, no mat, no table"). British English is a prop hazard of its own:
 "torch" rendered a BURNING BRAND in three night frames of a modern film
 (a planted flaming stake, a hand-held firebrand) — write "flashlight",
 and for stubborn cases add "electric, no fire, no flame anywhere"
-(2026-08-24). **Tiny faces** — anchor refs SCRAMBLE faces
+(2026-08-24; it happened AGAIN in antimemetics Blood/Brain 2026-10-20, so
+grep every prompt for "torch" before a batch). The same goes for
+right-hand-drive cars: say "American car, steering wheel on the left". **Tiny faces** — anchor refs SCRAMBLE faces
 below roughly portrait scale (a ~100px figure came back face-painted twice);
 for small figures drop the ref and describe the face in words. And geometry
 needs stating inversion-proof: the model flipped "bursting inward" to
@@ -421,6 +714,127 @@ lines into one mp3 and say "the first line is spoken by X, the second by Y".
 Going reference-less to "fix it in the dub" is the worst option — dub-era
 clips read visibly worse and directors flag them instantly.
 
+**Seedance or MiniMax H3 for dialogue: route by staging, not by habit.**
+
+| | MiniMax H3 | Seedance |
+|---|---|---|
+| Cost | about 2 credits/s | about 4.5 credits/s (std, which audio refs need) |
+| Resolution | 2K | 720p |
+| Cast voices | can't take one beside a start frame: it invents a voice, converted afterwards by speech-to-speech | yes, one `--audio` ref per speaker |
+| Several speakers in a moving shared shot | no | yes |
+
+H3's single-person acting is more lifelike: that was the director's call on a September 2026 talking-head test ("much better and
+more lifelike"). antimemetics `clip_speech.py` does H3's voice conversion.
+
+The test that chose H3 for "dialogue" compared one person talking per shot. Using H3 for ALL dialogue then made every line a
+single, and that is half of how antimemetics became choppy and static.
+
+So:
+- Seedance, with per-speaker refs, for exchanges where people share the space.
+- H3 for close single-person performance, and for shots Seedance's filter refuses (and the reverse: H3 refuses some faces and
+  words).
+
+**The blinded rematch** (2026-10-21, `antimemetics/review/blind_models/`, the September takes with sides shuffled) confirmed this
+routing.
+- **Single takes: H3 won 9 to 3, with 1 tie,** even though H3 spoke in its own invented voices while Seedance had the cast voices.
+- **Seedance won exactly the ensemble material:**
+  - the 15 s continuous take with three questions in a row;
+  - the multi-person wide;
+  - the beat with a physical action (she "actually turns the lighter on");
+  - the restaged Immemorial scene.
+- **Seedance's typical misses:** a cast voice that came out "really weird", a missing prop (the gun), and a mangled word ("o5").
+- **H3's typical miss:** the wrong character speaking for the first two seconds.
+
+So keep H3 for close performance, and use Seedance where people share the frame or the take runs continuously.
+
+**The coverage-take restaging is the endorsed dialogue method (2026-10-24).** Lake v16 a15–a19r was built in four steps:
+1. a populated master (Nano Banana);
+2. ONE Seedance 2.0 std coverage take from it, 15 s, five prompted cuts, silent, so every angle comes from one generation and respects one
+   set;
+3. its frames upscaled as the start stills;
+4. an H3 take per line from those stills, converted to the cast voices.
+
+The director, rewatching: "sooooooooooooo good, oh my god." Seedance supplies the geography; H3 supplies the acting and, through
+conversion, the cast voices she is attached to (see the blind test above). The recipe is in sub_lake/spec.py # V16 and shoot_v16.py.
+
+**Two speech-to-speech and edit-mode traps (2026-10-24, Lake v18).**
+- ElevenLabs voice conversion can turn the breaths and water noise BETWEEN words into a steady ~600 Hz moan. The director heard it as
+  "the weird dog crying in the background" (a37). It wasn't in the raw take or the effects. Fix: convert only the words and keep the take's
+  own breaths between them. The same thing can make converted dialogue sound hissy (LFD v01m).
+- A Seedance 2.5 video_edit can DRIFT rather than lag by a fixed amount: a12 came back 321 frames for 328, up to 7 frames ahead. Re-time
+  it frame by frame against the original (sub_lake/_work/v18/resync_a12.py), not with one head pad.
+
+**Every face that gets a close-up needs its own reference image in the job (2026-10-24).** We Need To Talk o64 was a multi-cut Seedance
+2.0 take whose only picture input was a wide master, where O5-8's face was about 20 px. Its cut to his close-up invented a generic ginger
+man. The director: "extremely bad, since the o5 looks nothing like himself."
+- Pass each character's anchor (anchors/*.png) as an image ref and name it in the prompt ("the seated man is the man in image 2").
+  Seedance 2.0 takes up to 9 images (counting the start image), 2.5 up to 50.
+- Before review, check a face strip of each new take against the anchors.
+- Why it happened: hand-typed `higgsfield` jobs skip the spec system's automatic anchors. So every hand-written job now goes through
+  `gen.py --cast` (antimemetics: `hfgen.py`), which refuses a job when the cast's anchors aren't attached.
+
+**The ROOM goes in as pictures too, and it is what keeps people in place (2026-10-25).** Ojai's takes since v12 broke continuity "90%+"
+of the time. The director only cares about the PEOPLE breaks: "when they randomly teleport, or change direction, or don't face each other,
+or disappear". Colour and light breaks don't bother her. Every hand-written job passed character sheets plus one start frame, usually a
+frame of an older cut, and described the room in prose. Meanwhile the chapter's spec pipeline had built every frame as an edit of checked
+photographs of the empty room (sub_ojai/frames/pl_*.png). Her verdict: "We shouldn't be *describing* the room. We need to pass in picture
+references of the room."
+- Every job names its location and attaches that location's picture set: the empty room from several angles, plus the scene's populated
+  master showing where everyone is. Costume states come in as pictures too (Barsin's torn-shirt portrait), not words.
+- H3 takes no references beside the start frame, so its start frame must be built from those pictures, never from an old cut's frame.
+- **Continuity is the director's call, not a Claude check (2026-10-25).** Scored against her own marks (review/continuity/), my
+  frame-pair checks caught about 4 of her 14 people breaks in Ojai v17, near chance. The Gemini prescreens on Where Have You Been were
+  "basically all false positives". She sees a break "in like two seconds", while a text report hides it. So no continuity gating,
+  and no dropping or rerolling a take on my own judgement. Put the effort into the INPUTS instead: "the fix is obviously to have better
+  reference frames that we pass in to nano banana", where most breaks are born. Make every step visible on the storyboard ("how this
+  was made": the input images, the prompt, the output) so she can see where a frame went wrong.
+- **Every reference brings its whole state along: who is in it, where they stand, what they hold, how dirty or bloody (2026-10-28).**
+  The prompt does not override it. A summit ref with Marion at the roof edge made her float; a dirty-not-bloody Red ref lost his wounds;
+  vault refs with Adam in them put Adam into a shot of the empty vault; a ref holding the notebook put it back in her hands after she
+  had put it away. Before attaching a ref, check that everything visible in it is true of the new shot; crop or swap out what isn't.
+- **Nano Banana makes MINIMAL edits, so an edit can't reach a pose the reference frame rules out (the director's diagnosis, 2026-10-25).**
+  Some examples:
+  - If the bed sits two thirds of the way up the reference and the prompt asks for Red sitting on it with his face in view, the frame
+    would have to extend upwards. It doesn't, so he lands "inside" or "under" the bed.
+  - If the chair faces into the desk on the right and Barsin must face left, the chair has to turn. It doesn't, so he ends up sitting
+    on the desk.
+
+  So when a shot needs a different framing or arrangement from its reference, change the SET first, as its own step: reframe or extend
+  the plate, or turn the chair, in an empty frame, and check it. Or ask for a NEW photograph "of the same room as image 1" instead of
+  "EDIT the first image". Only then add the people.
+- **For a new angle of the same moment, give Nano Banana 2.1 the PREVIOUS FRAME and one sentence (2026-10-25).** The director: "the input
+  should literally just be 'the previous frame, but now from Barsin's pov, and his hands are staticky'". With s38's frame plus "The same
+  moment as this image, now from the big bald man's own point of view ... Keep everyone and everything where they are. His hands are
+  crawling grey static.", `nano_banana_2_1` (thinking high, about 55 s) made a real POV with everyone in place. My long room descriptions
+  ("EMPTY of people, taken from LOW on the floor...") had produced floor-level views and missing people.
+  - 3D Jutsu Angles, given the same input, didn't move the camera at all.
+  - `nano_banana_2_shots` takes ONE image and no prompt, and returns a 3x3 sheet of nine consistent new angles of that moment: a coverage
+    generator, about 3.5 min.
+  - Default image model since then: `nano_banana_2_1`. gen.py uses it, and upgrades `nano_banana_2` jobs to it.
+- **One master isn't enough when people move.** Keep a STATE frame per blocking state: a new populated frame each time someone moves,
+  derived from the previous state plus that move. Every angle within a state derives from its state frame, and every new take starts
+  from the previous shot's actual last frame.
+- **Two shots of the same person back to back is a cut to remove**: make it one clip with a push-in. The director: "We *really* shouldn't
+  have hard cuts like this when a single-clip zoom is more natural ... an annoying thing that keeps happening where we have two clips in a
+  row of the same person and have an awkward cut for no reason" (Ojai s33/s34e/s35/s35b/s36/s36b).
+
+**Don't voice-convert Seedance takes by default (2026-10-24).** In the cuts, 518 of 564 lip-synced lines went through speech-to-speech,
+and about 25 of them were Seedance takes that didn't need it. Grey c08, a Seedance 2.5 take with cast-voice refs, played in its own voice,
+was "waaay better without the dubbing. It's very intense!!" A labelled A/B of 13 Seedance lines, dubbed against own voice
+(review/dub_ab/), gave her verdict: "native is dramatically better for emotional takes, and actually worse on average for more neutral
+takes." The native misses were pitch: Marion and Clay came out too low.
+- Shouting, grief and panic: Seedance's own voice.
+- Neutral exposition: either keep the conversion or check the native pitch against the cast voice.
+- Check for our own processing first: the "pitched very low" Colourless Green e12 had been pitched down 3 semitones by us (render_v13).
+- **The fresh blind test (2026-10-24, review/h2h_seedance_h3/).** 17 random single-speaker lines plus one fixed extra, regenerated
+  fresh, one unpicked take per side. H3 + conversion against Seedance 2.0 with a cast-voice audio ref. The director: "looks like h3 is
+  better." Her caveat, which matters: "Some of the wins for h3 were just that I'm attached to the voices now." "What? Describe the
+  rider." and "Where is it? Is it in you?" were "arguably better for seedance, but the voices are a different gentler voice."
+  Seedance's audio ref does NOT reproduce the cast timbre closely enough for a cast the audience already knows.
+  - The open question is Seedance's performance converted to the cast voice, for lines that aren't emotional peaks.
+  - A happy accident: H3 asked for Eli's breakdown with no delivery note made sob-gibberish, and its crash-zoom to her eyes, converted
+    to her voice, "works if she's being like mind infested by 3125."
+
 An audio ref pins timbre and identity but NOT accent. Seedance's house prior
 for cocky or dramatic delivery is British, and it will happily drift there
 over an American reference; two re-rolls of one three-speaker shot each came
@@ -438,11 +852,14 @@ them). When a continuous multi-speaker shot fails on one voice, the better
 odds are another full roll with the accent locks tightened — per-take seed
 luck is real, and roll three of ours came back clean.
 
-Dubbing itself only works when the lips aren't visible: off-screen lines,
-telepathy, recordings, mouthless creatures. Even speech-to-speech conversion
-that preserves timing exactly still reads as off-sync on a visible mouth, so
-on-camera dialogue has to be re-rendered with the right voice reference
-instead. For surgical fixes there's a reliable recipe: TTS the whole sentence
+Dubbing a DIFFERENT performance only works when the lips aren't visible:
+off-screen lines, telepathy, recordings, mouthless creatures. On a visible
+mouth, a dub read as off-sync even with timing preserved (The Long Game),
+so on-camera dialogue is better re-rendered with the right voice reference.
+The exception is converting the clip's OWN speech to the cast timbre
+(antimemetics H3 + `clip_speech.py`), where the mouth was animated to that
+exact audio: the director accepted it ("worked much better than I was
+expecting"), but QC sync by eye and transcribe the converted file. For surgical fixes there's a reliable recipe: TTS the whole sentence
 (for natural prosody), crop out just the phrase you need using Whisper word
 timestamps, tempo-fit and volume-match it, and lay it over the demucs
 instrumental stem. Dub candidates are cheap — generate several and A/B by ear:
@@ -471,9 +888,10 @@ shipped "I am Jrail Time of Qusmans" in a finished film that way). Gate the
 transcript by energy before counting additions: whisper invents words over
 silence, so drop segments whose actual audio RMS is below ~−45 dBFS, and set
 condition_on_previous_text=False (both in the template hook). Two things no
-transcript matcher can catch, which keep the pointed Gemini ear-pass
-mandatory: WRONG SPEAKER (word-perfect line, wrong mouth) and mangled rare
-words/names. And phoneticize hard names in every channel that reaches a
+transcript matcher can catch: WRONG SPEAKER (word-perfect line, wrong mouth)
+and mangled rare words/names. The director catches those when she watches.
+(There used to be a mandatory Gemini ear-pass here. It was dropped
+2026-10-25 for lack of evidence that it ever helped.) And phoneticize hard names in every channel that reaches a
 voice model — the clip-prompt path, not just TTS: a "Tk" that TTS was taught
 to read as "Tee-Kay" came out of Seedance as "tea cake", and names leak from
 action text into speech, so substitute across the whole prompt.
@@ -484,10 +902,10 @@ HALLUCINATES: it invents whole repeated verses that aren't sung, stretches
 words across 20-second gaps, and stamps entire phrases at one zero-duration
 timestamp (Lucky, 2026-07-25 — it conjured a second "cream of the crop"
 verse and heard words in wordless vocal runs). Symptoms: identical from/to
-times on consecutive words, or one word spanning 5+ seconds. Fix: re-time
-those stretches with `listen.py` (Gemini) on 20-50s windows, asking for
-per-line offsets — and when the two ears disagree, ask Gemini a pointed
-yes/no question about the disputed words rather than a re-transcription.
+times on consecutive words, or one word spanning 5+ seconds. Fix: re-run
+Whisper on just those 20-50 s windows (a larger model,
+condition_on_previous_text=False) and take word times only where the two runs
+agree. Don't use a Gemini ear for this (dropped 2026-10-25).
 
 **Foreign-language cuts (Amigara, Japanese, 2026-09-05).** Seedance
 performs Japanese dialogue first try: quote the Japanese lines in the
@@ -509,7 +927,24 @@ share of the measured line — no word timestamps needed for TTS; for
 Seedance-performed lines, whisper WORD timestamps on the clip and place
 chunks by cumulative character share. Delivery direction: eleven_v3 takes
 audio tags ("[shaken, breathless, close to tears] …") silently and it
-changes the read; v2 has no such channel. And inserting a line into a
+changes the read; v2 has no such channel. But a bracket is not free: v3
+is audibly a DIFFERENT rendition of the same cast voice than the v2 / STS
+reads on the lip-synced clips (antimemetics sweep, 2026-10-19: brackets
+turned a woman into "another woman", Marness and Sanchez into narrators).
+Accent words in a bracket ("faint New York accent", "English accent") are
+acted as caricature. So a laid-in line that has to match a character's
+on-camera voice gets NO bracket (v2); keep brackets for lines nobody will
+compare (a scream, a possessed voice, a narrator). Even unbracketed, plain
+TTS in the cast voice reads 3–4 semitones HIGHER than the character's
+on-camera lines, because those are an H3 (or Seedance) performance converted
+into the cast voice and keep the performer's low register. The director
+heard the difference as "chipper", "lilting", "too happy" on every laid-in
+Marion line (2026-10-22). Fix that matched (similarity 0.64–0.80 → 0.92–0.95):
+make an instant clone of the character's ON-CAMERA voice from their converted
+lines, have the clone read the laid-in line, then convert that read into the
+cast voice like the on-camera lines (sub_lastfirstday/render_v7.py `voice`).
+And spell numbers out
+in video-model speech prompts: H3 read "SCP-3125" as "three-two-one". And inserting a line into a
 shot SHIFTS the later indices — delete that shot's stale TTS files in
 every vo dir, or skip-existing keeps the wrong take under the new index.
 
@@ -554,6 +989,46 @@ every vo dir, or skip-existing keeps the wrong take under the new index.
 
 ## Music, ambience, and the mixing rule
 
+**Impacts are set by peak, with a hole cut around them (2026-10-22).** The director: "why are these sound effects always incredibly
+weak. Every time." Four causes, all ours:
+1. hits were levelled like beds, by integrated loudness, 4–7 LU under the talk;
+2. the generated hits were thin clicks whose only weight was sub-bass, which laptops and phones can't play;
+3. the limiter capped their peaks, so they got shorter, not louder;
+4. nothing around a hit ever dropped out.
+
+Fix: build each hit with body (100–400 Hz) AND crack. Set it by PEAK, just under the limiter, and duck the beds, music and breathing for the
+hit's length. The rebuilt hits sit 30–50 dB over their beds, and 30 dB or more through a laptop-speaker filter. The opposite holds for
+incidental foley (footsteps, door creaks, breathing): it sits low, and she called it "WAY too loud" when it didn't. Worked examples:
+antimemetics/review/sweep/casehatered/build_report_n3.md and araorun/build_report_n5.md.
+
+**Measure every hit in the band a laptop plays (2026-10-24).** The director reviews on laptop speakers, which fall away below about
+120 Hz and play almost nothing under 60 Hz. Headphones and cinema subs play all of it. So a boom that's mostly 30–90 Hz is huge on
+headphones and silent on her laptop. On the antimemetics sweep (review/subbass_check/, scripts in _scripts/), 70 hits across 18 chapters
+were sub-only. The worst was Last First Day's hangar rumble at 297 s: sub −15 dB, 180–5000 Hz −59 dB. Fix each with a body layer, which
+works by the missing-fundamental effect: saturate the hit's own sub, keep the 100–500 Hz overtones, add a short crack on the attack. The
+brain hears the low note from its overtones (demo: antimemetics/review/bass_demo/). Judge by ear on the laptop AND on headphones. The same
+applies to MUSIC DROPS for cutting: score them on 180–5000 Hz, never on raw onset strength or full-band energy. The trailer's "biggest
+drop" at 12.03 s was a +42 dB sub jump that she couldn't hear; the drop she heard and cut to was 12.63 s.
+
+**Cut-to-music timing is the director's, in the browser timing editor (2026-10-24).** antimemetics/trailer/outputs/page/editor/
+(make_editor.py builds proxies, stems and drops from the cut's timeline and _v<N>work stems). It plays music, dialogue and effects in sync
+with 480p proxies and lets her:
+- slip in-points, roll cuts, ripple, and set per-shot speed;
+- preview at 1×, ½×, ¼× or 0.1×;
+- see audible-band drops, with tap-to-mark (M) for her own;
+- save trailer_edits.json to ~/Downloads.
+
+A frame-level sync note ("sync the drop to the leg hitting the ground") is minutes there and a rebuild round-trip through me. A montage
+that cuts at a constant ~1.45 s drifts off a 150 BPM cue's bar accents; cut on the accents and keep the section's two ends fixed so nothing
+else moves.
+
+**Spot tension to the cut (2026-10-17).** A two-minute Sonilo bed laid under a ninety-second scene never lands on a cut, a line or a scare: the
+director heard it as "meandering, not dramatic or tense or scary", and intense music for five minutes is no fix either. For horror and tension:
+no music under the talk (the room's ambience carries it), then short cues generated to the exact span from the build's `timeline_<label>.json`
+with ElevenLabs music (`POST /v1/music {prompt, music_length_ms}`, works on our key), a hit padded with silence so it lands at its offset inside
+the shot, a hard cut at the span's end, silence before a jump scare, full music only for chases. Hits need `db` around -6 to read at all.
+Worked example: `antimemetics/sub_unforgettable/spot_v9.py`. Give every music request a hard timeout and retries: one hung for twenty minutes.
+
 Score scenes, not eras: short cues on specific moments, silence under comedy
 dialogue, and a recurring motif at matching beats reads as intentional
 scoring. (Exception: narrated dialogue-free films score wall-to-wall — see
@@ -570,10 +1045,36 @@ naming what you *don't* want — grassland prompts default to crickets. Never
 prompt a bed by its quietness: "quiet room tone" / "hushed" prompts come back
 near-silent (dead, -45 to -69 LUFS raw) almost every time — six failures
 across two projects in one day (2026-07-27). Prompt the one continuous sound
-the room DOES make (a crackling hearth, wind at a leaded window, a ticking
-clock) and mix it low instead. Then EQ
-them (high-pass 100 Hz, low-pass 7 kHz, which also removes ElevenLabs' baked-in
-high-frequency whine), crossfade-stitch to five minutes, and normalize.
+the room DOES make (a crackling hearth, wind at a leaded window, a fridge's
+hum) and mix it low instead. It must be STEADY: never a ticking clock,
+dripping, lapping water, chirping crickets, a car indicator — repeating
+transients are the one thing the director finds "*very* distracting" (2026-10-19:
+eleven beds replaced across six antimemetics chapters; `review/sound/quiet_pass.md`,
+`review/sound/quiet_bed.py`). Generators add them unasked ("no crickets" came
+back with crickets), so check a new bed for periodic onsets before it goes in.
+And a Seedance clip's OWN sound (surf, clicks, hum) is levelled 5 dB under
+dialogue by the builder and never ducked: where it is repetitive, mute the clip
+and lay designed sound (the lake pilot, `sub_lake/mix_v9.py`). Then EQ
+them, crossfade-stitch to five minutes, and normalize. The EQ must be STEEP.
+ElevenLabs bakes a shrill whine and hiss into its beds, peaking around
+8–9 kHz. A gentle 7 kHz low-pass takes only about 4 dB off it, and on
+headphones the director called it "this annoying shrill white noise". On
+2026-10-24, 15 of 117 beds had 6–12 kHz up to 25 dB LOUDER than 1–3 kHz.
+Real room tone does the opposite and falls with frequency.
+- **Fixing the spectrum is not enough: beds must also be QUIET.** The morning fix (2026-10-24) swapped the shrill beds for brown-noise
+  room tone at the SAME loudness (shrill_fix kept LUFS, and the builder normalises every bed to -30 LUFS). That moved the energy into
+  1-3 kHz, where the ear is most sensitive: a whine became a "shhh". The director, the same afternoon: "there's still a lot of white
+  noise ... How do we keep having trouble with white noise like this??" The film-wide audit (review/sound/hiss_audit.md) found 399 of
+  702 dialogue shots with an audible noise floor, 244 of them from beds.
+- **The reference is 055's approved debrief:** its bed plays effectively silent (about -107 dBFS), and the only floor is the takes' own
+  room sound (median -88).
+- **Targets:** the steady floor under dialogue (music excluded) at -78 dBFS or below; above -72 is audible on headphones. In practice
+  that means beds about 15 dB lower than the old -26..-31 db settings.
+- **Rank by the steady floor, not just a hiss index.** A 6-12 kHz vs 1-3 kHz index catches a whine and misses a "shhh".
+- **With the beds down, each take's own background is exposed and jumps between takes.** Duck the lip-sync track's background between
+  words (clip_speech) at the same time.
+- Outdoor beds still get the notch-and-roll-off chain (`review/sound/shrill_fix.py`; ep_animatic.py applies it to new beds).
+- Listen on headphones: laptop speakers hide all of this.
 
 The mixing rule that prevents every "the music is overpowering" round: **set
 all levels in LUFS, never in mean volume**. Spiky sounds like crickets read
@@ -603,6 +1104,11 @@ anchor — target ~-17.5 against a -19.5 anchor to compensate; and a music
 span that runs to end-of-film must skip its own span fade-out or it
 double-fades with the master fade and dies early.
 
+**A pre-rendered sound stem is frame-locked to the cut it was rendered for (2026-10-26).** Some scenes are mixed as ONE stem laid at one
+anchor shot: Case Hate Red's ending, a trailer's strike pass. Deleting, trimming or moving any shot inside its span shifts every later event
+in it. When Case Hate Red v16 deleted two ending shots, the screaming, the body drop and the "Help." cut all ran 2.62 s late. Re-anchoring
+music cues doesn't touch a stem. Re-render it against the new timeline, then check one known event (an impact) lands on its shot.
+
 What actually makes music drown dialogue, in order of impact: (1) **no
 ducking** — the single biggest fix. A statically-placed bed at even a correct
 level reads as competing the moment a line starts; sidechain-duck the whole
@@ -616,20 +1122,15 @@ averaging-window bug as the crickets, one level up). All of this is already
 implemented: copy `speech_anchor()` and the ducked mix graph from
 `tools/templates/make_animatic.py` rather than re-deriving it.
 
-And since none of us here have ears, `listen.py` sends any audio to Gemini —
-but only ever ask it to FIND FAULTS or compare A vs B, never to rate quality.
-Prompted adversarially it catches whines, wrong-content beds, and "this
-sounds like tinnitus" that no meter shows; asked "is this good?" it calls
-everything flawless, including a voice that was literally inaudible. Even its
-fault reports pattern-complete: it once found a real whine (spectrum-verified,
-a +18dB narrowband spike) and then claimed the same whine in beds that
-measure clean. Treat its findings as leads and confirm with an FFT/ebur128
-measurement before mass-applying a fix — audibility and level questions are
-measurements, not listening questions. Accent verdicts are the same story:
-Gemini passed a plainly British line as "General American" (twice, with
-confident vowel-by-vowel analysis). Use it for transcripts, voice-presence,
-and stutter checks; accents and casting-level judgments belong to the
-director's ear, full stop.
+**No Gemini ear (2026-10-25).** `listen.py` used to send audio to Gemini to hear faults. Its record:
+- Asked whether something was good, it called everything flawless, including an inaudible voice.
+- Its fault reports pattern-completed: it found one real whine, then "found" it in beds that measure clean.
+- It passed a plainly British line as "General American", twice.
+
+The director: "it's very unclear to me that we've ever gotten value from gemini". So:
+- Audibility and level questions are MEASUREMENTS: ebur128, band energy, FFT.
+- Words and timing come from Whisper.
+- Accents and anything at casting level belong to the director's ear.
 
 **Segment concat and AV sync.** When a film is assembled by stream-copy
 concatenation of per-shot segments, every segment's audio stream must be
@@ -646,11 +1147,15 @@ octave down, "slow and distorted" (WWW 2026-08-26: mixing a stereo SFX
 into an otherwise mono segment flipped that one segment to stereo and
 corrupted the back half of two films through THREE review rounds). The
 failure is invisible to level meters and survives transcription QC;
+the same goes for the VIDEO TIMEBASE: a title card encoded at ffmpeg's default
+1/12288 ahead of chapters at 1/24000 doubled every frame after it, even with
+re-encoding (the antimemetics screening came out 206 min for 106; 2026-10-15).
+Encode cards with `-video_track_timescale` matching the footage and probe
+stream durations of the assembled file;
 what catches it is (a) probing channels/sample_rate on every segment
 before concat — a one-line uniq check — and (b) pitch-matching a LATE
 VO line extracted from the assembled film against its source mp3. When
-the director and the Gemini ear-pass both describe the same audible
-artifact ("slow-mo voice"), believe the artifact and localize it
+the director describes an audible artifact ("slow-mo voice"), believe the artifact and localize it
 per-segment; do not explain it away with a peak measurement that was
 answering a different question. Any segment whose audio runs even
 20 ms short leaves a timestamp gap that collapses when the mix stage
@@ -718,6 +1223,16 @@ loses nothing from them. Keep the 2k originals for stills and reshoots. And
 when a whole tail of a batch suddenly fails, check
 `higgsfield account status` before debugging anything; it's usually just
 credits running out mid-batch.
+
+**Give every job in a batch its own prompt text.** The never-resubmit guard
+(collect a live job instead of submitting again) matches jobs by model and
+PROMPT, not by references. One edit applied to eight plates ("change ONLY the
+woman: she is now the woman in the second image...", refs differing) made
+eight identical prompts, and three of the frames came back as their siblings'
+images (Wild Light, 2026-10-17). Name the shot in the text ("EDIT the first
+image (shot hq36): ..."); ep_frames.py now refuses a batch with duplicate prompts.
+The same guard means **a deliberate re-roll of a bad take needs changed prompt text** (a "(Take 2.)" suffix is enough): resubmitting the
+same prompt collects the old job and hands back the identical file (Wild Light r02, 2026-10-17: the "re-roll" had the same md5 as the reject).
 
 Money, roughly: an 8-second clip is about 12 credits in fast, 24 in std; a
 complete 11-minute film is around 2,000 credits of video; a 15-shot retake
@@ -828,6 +1343,16 @@ self-censorship cost real fidelity — test the actual boundary with one
 cheap generation instead.
 
 ## Content filters
+
+**Seen 2026-10-17:** Seedance refused a lone suited man walking at the lens on pure black (`ip_detected`: an isolated figure on black reads
+as a celebrity) and a pistol fired at someone (`nsfw`); H3 took both, the shots added afterwards as rendered muzzle flashes and a muffled sound.
+For a GIANT creature walking, Seedance only sways it in place: Kling 3.0 (pro, 10 s) strides it, Veo 3.1 adds destruction; both are on the
+higgsfield CLI (`kling3_0`, `veo3_1`).
+To get a giant's SCALE right in a still, frame an extreme wide with the people tiny (anchors waived as `name:tiny`). A close or medium framing
+pulls the giant down toward human size: Immemorial's kaiju hand came back about two metres wide even when the prompt said twenty
+(her note: "here they're like two feet"). In the extreme wide the palm came out wider than the whole camp (2026-10-24).
+In an over-the-shoulder still with two cast refs, Nano Banana can paste one person's HEAD onto the other: Marion's hair knot went onto
+Eli's shoulders. Spell out the hair and glasses of the person seen from behind (Eli: loose wet hair, clear glasses).
 
 An occasional false-positive nsfw flag is normal: reword once or twice, and if
 it persists, change the staging — the filter reads prose, and it has objected
