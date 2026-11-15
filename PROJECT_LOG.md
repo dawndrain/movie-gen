@@ -1,5 +1,890 @@
 # Project log — dated postmortems, war stories, and corrections
 
+> Addendum (2026-11-11 — The Immortal Snail: outline grown to ~6:20, storyboard v5, the snail kept facing the wrong way).
+>
+> - Dawn's morning beats (neighbor's kitchen, motel, one move, slights, the cough, bar and race, one-night cell) were agreed as a
+>   chat outline first, then boarded: 26 new frames, 61 shots.
+> - Her most frequent frame note: the snail was not facing him. Prose such as "its eye stalks point at him" failed in most frames,
+>   and "crawling toward the camera" with the man behind it put it backwards. Putting the camera directly behind the snail, with the
+>   man beyond it in the same line of sight, fixed all four retries in one roll.
+> - Tunnels drawn at shell height on furniture read as wrong: the snail crawls on the floor, so its tunnels sit at floor level.
+> - A set described fresh in each prompt drifted (bunk or cot, one toilet or two, door open or shut); one fixed set sentence
+>   repeated word for word in every prompt for that room held.
+
+> Addendum (2026-11-10 — The Immortal Snail: plotted in chat, storyboard v3, first Seedance 2.5 "maximalist" clips).
+>
+> - Plotting ran as a chat discussion before any building (rules of the snail, the spine, the psychology of the turn), then a
+>   42-shot storyboard (snail/make_board.py, one Nano Banana frame each) and treatment v2.
+> - The lead's anchor came out with a shorter jaw than the clip he was taken from: the prompt attached the clip stills AND described
+>   the face ("a broad jaw", "light-brown hair"), and the only close-up was mid-scream. Four re-rolls with the stills and different
+>   wording; she picked the four-view sheet whose face panel kept the clip's startled look.
+> - First four clips on Seedance 2.5 (omni_reference, start frame + anchor sheets, 720p, 10-14 s): prompts of about 500 words as
+>   numbered shots with eyelines, face beats, one camera move per shot, lines with their delivery, and sounds (snail/clips_spec.py,
+>   run_clips.py). All four landed in one roll with every cut. Dawn: "this is amazing!", "a gigantic improvement over what we were
+>   doing with Antimemetics". 336 cr for 48 s = 7 cr/s.
+> - One failure: a mood sentence in the prompt ("All the joking has gone out of him.") seems to have been spoken aloud in the take.
+> - A ceramic-to-living-snail transformation worked first time written as a change of substance with a direction (centre of the
+>   spiral outward, "nothing cracks, nothing hatches"), from a "moment before" start frame.
+
+> Addendum (2026-11-09b — Eye of Argon Ep 2 notes: ep2_reddit.py -> ep2_reddit1.mp4).
+>
+> - Cut "Magnificent..." + "Walk, slut."; the flush beat is two new takes (c01d_face: pale, then cherry red, muttering; c01d_belly =
+>   the August jiggle_1 candidate); "As always, I speak" = the cast TTS swapped over the take's own line (Seedance had dropped the
+>   "I"); the pike passage is played in full over c03x_glaze2 (king's eyes stay human), c03x_pike2 and a black card.
+> - Filters: three wordings of the bare-belly prince all came back "nsfw" (the August wording that passed then fails now); a face
+>   close-up with the belly out of frame passed first time. A Nano Banana frame + anchors came back "ip_detected"; the same frame with
+>   no anchor refs passed. Failed jobs were refunded. Seedance fast mode returned "Not found" all evening, so everything ran std.
+
+> Addendum (2026-11-09 — Eye of Argon: Reddit cut of Ep 1, and an ffmpeg filter-order bug).
+>
+> - eye_of_argon/ep1_reddit.py builds ep1_reddit2.mp4 for r/aivideo: cold open on a hero frame, title card at the end, half-length
+>   cards, no shot labels, kick before "Remove yourself, Sirrah" (Theis's order), short "Hya!", a new wipe insert (b03h_wipe, take c
+>   of 3, Seedance std: fast mode returned "Not found" all evening), the Ep 2 eyes-darting clip as the cliffhanger.
+> - Bug: `atempo=...,aformat,adelay=N` drops the delay (ffmpeg 7.0.1 and 9.0.2 both), so make_movie's appended narration on dialogue
+>   shots played at t=0, over the clip's own line. Rebuilding segments exposed it; make_movie now skips atempo at TEMPO 1.0. After any
+>   segment rebuild, silence-detect the dialogue shots that carry appended narration.
+
+> Addendum (2026-11-09 — antimemetics: multi-cut "shot block" takes + nine-angle sheets, tested on four scenes).
+>
+> - One 15 s Seedance 2.0 std take per scene, written in the Emily2040/seedance-2.0 storyboard grammar (numbered shots, one move each,
+>   a lock line per shot), 2 rolls each: Ep 6 obelisk roof, Ep 13 Adam wakes, Ep 9 gigantes from the ship, Ep 3 Grey in the lab. 620 cr.
+>   Page with every prompt and input image: antimemetics/_work/skilltest/index.html. Her verdict: obelisk and gigantes "much more epic",
+>   Adam "much more intense and dramatic"; Grey's lean-in creepier but wrong for that moment.
+> - Failures: the gigantes had no face reference (Ep 9 spec: "never a face, never a close head"; her: "that seems dumb"), and its anchor
+>   of eleven in a row became a line of a hundred. The nine-angle kaiju sheet was made from a frame without the women, so the take lost
+>   them, and the kaiju's size against the obelisk changed per shot. Rules now in MOVIE_LESSONS (anchors, new angles, scale, examples).
+> - Her notes on the current Immemorial kaiju beat, traced through the recovered prompts (_work/skilltest/old_prompts.json): v6_e07k
+>   starts with the head already in frame, says "The camera does not move" (27 old prompts do), and nobody reacts; e07 was slowed to
+>   80% in fold_v6.py to fill its line, hence the slow motion; Eli's lines over her back are eleven_v3 voice-over acting out the bracket
+>   tags ("[rising fear, speaking fast]") in a bright lilting read; d14b + e01 run ~6.5 s silent between Eli looking up from under the
+>   canopy and "What do you see?". New rules: move the camera for anything huge, start reveals before the reveal, never slow a clip
+>   to fit a line.
+> - She is NOT editing antimemetics further for now: the blog post comes first; a remaster waits for a much stronger video model.
+
+> Addendum (2026-11-08 — antimemetics: Ep 13 Ará Orún went to YouTube without its music).
+>
+> - **Release builds skip post-build steps.** `build_label.py <sub> release` runs only the builder. Ará Orún's sound (the stuck-record
+>   violin over the school opening, the hum, the hit, the scream, the phone hiss) lives in `finish_v16.py`, which v16's docstring says to run
+>   "then:". The master never got it: the opening sat at -56 dB vs -41 in v16. All 18 masters were compared per second against their cuts;
+>   only Ep 13 lost a layer (Lake's post_v9 silence card is -70 dB room tone in the master, inaudible).
+> - Fix: v16's finished mix (`sub_araorun/outputs/_v11_layers.wav`) muxed onto the master picture: `13 Ará Orún (sound fixed).mp4`, identical
+>   to v16 second for second. `~/Movies/antimemetics_masters/build.sh` now prints `!!` for any finish/post/mix step named in the base spec.
+> - Rule: after any release or master build, compare its audio to the approved cut, window by window, before it ships.
+> - Same day: the 2026-11-07 screening notes (two viewers who hadn't read the book) are in antimemetics/NOTES_SCREENING_2026-11-07.md.
+
+> Addendum (2026-11-03, evening — antimemetics Immemorial v17/v17f: her v16 storyboard notes + the coda).
+>
+> - Her notes (a04/a06 OTS onto Marion, a07 reroll, t03p trees + "Mr. Schmuggles", t03 extended line, t03s smirk, t08 heights + no hand
+>   holding, d04 less chipper, e03p/e03t/e07 scared, f01/h00 deleted, f01h hand, f02b frames, h02 two calls) and her 2026-10-28 coda outline
+>   were done in one evening: 32 new frames (4 prompts per frame), ~40 clips, 6 dubs, two page renders. Straight notes = v17; every new take
+>   in place + the coda = v17f; all new takes also sit on their shots' stacks. Scripts: sub_immemorial/_work/v17/.
+> - **"Stone" is a prop word.** "Her back against a colossal black stone" put Marion against a boulder in the forest although the start
+>   image showed the obelisk's engraved wall; "the black summit of the colossal stone" put black boulders on the parapet. Rewritten as "the
+>   sheer wall of black volcanic glass engraved with tiny vertical rectangles" / "the flat roof of the obelisk", both came back right.
+> - **Seedance 2.0 fast mode returned "Error: Not found"** on every job tonight, even a bare one; std worked. Std clips with
+>   `--generate_audio false` come back with NO audio stream, which breaks take_preview.py and Whisper; add a silent track (anullsrc).
+> - **H3 takes no anchor images**, so gen.py refuses an H3 job whose cast shows faces; the faces come from the start frame, so pass
+>   `name:inframe` with the reason in the note.
+> - The t08 height note ("two feet taller") traced to the clip prompt's continuity line "Moreno is a full head taller than Marion"; the new
+>   prompt says "only a few inches taller: the top of Marion's head comes to Eli's nose".
+
+> Addendum (2026-11-02, night — Holdout, animatic v4 from her 35-minute screenplay).
+>
+> - Her dialogue pass came back as a screenplay doc ("Holdout — Screenplay (35-min cut)", rev 42) rather than a new A/V script.
+>   The doc XML marks every speech as a blockquote (speaker, italic parentheticals, lines), so parse_sp.py turns it into an ordered
+>   element list, and the shot table (holdout/_work/animatic/v4/shots.py) only says how many speeches each row takes. That keeps
+>   every line verbatim and makes the count checkable (311 of 311).
+> - 199 rows on 154 storyboard pass-2 frames reused as they were, 7 code-rendered clips, and 31 new frames (34 generations with
+>   rerolls, about 71 credits in all with the child voices). 151 of the 337 reads were identical v3 lines and were copied.
+> - Runtime came out at 26.2 min against the screenplay's own act estimates (41.5 summed). Act 2 runs 3.4 min against "~8": its
+>   montages are a few seconds a shot on the page. Timed from TTS at normal conversational gaps, a screenplay runs well under the
+>   writer's guess; read act timings as a ceiling.
+> - Nano Banana invents extra names on a written height chart ("Tom '75", "Sarah 1980") and puts babies' marks above the adults'.
+>   List the exact labels with "no other writing" and say where on the frame each one sits.
+
+> Addendum (2026-11-02, evening — Holdout, her notes on the animatic's first ten minutes).
+>
+> - She stopped watching at p2_3: "I don't think it makes sense to watch more until there's some more dialogue." The animatic ran
+>   37 spoken words a minute (18 in the first ten minutes, none in the cold open's first three). The story itself is 15,000 words
+>   with only ~1,900 of dialogue, and the script voiced nearly all of it, so the gap was in the story's narration. Now a rule under
+>   The animatic. The dialogue pass goes to her claude.ai session (story = source of truth); DIALOGUE_BRIEF.md is the paste-in.
+> - Two blond six-year-olds in near-identical striped tees read as one boy twice; contrast hair and a solid shirt colour on the sheet.
+> - A prop that drifts in size (the spearhead) gets its own sheet showing it in a child's palm and an adult's fingers; close-ups also
+>   need its shape spelled out ("narrow lance, parallel sides, concave base, not a broad leaf").
+> - The doubling bar: the script said "a thin lower-third bar", the animatic drew a jumping number; she asked for the bar, rising
+>   linearly. Implemented as one 8 fps RGBA strip overlaid over the whole cut.
+> - NASA's ringtone mp3s (www.nasa.gov/wp-content/uploads/2015/01/590333main_ringtone_eagleHasLanded_extended.mp3, 590331main_
+>   ringtone_smallStep.mp3) are public-domain Apollo 11 audio for animatics.
+
+> Addendum (2026-11-02 — Holdout, animatic + code-rendered space shots).
+>
+> - Animatic from the script's own timecodes: each row held for its window, stretched where TTS runs over (48.9 min). The template's
+>   2x-supersampled perspective Ken Burns decoded the 2.7K keyframe every frame: ~35 s per segment. Pre-shrinking each still to 1280x720
+>   once cut it to ~7 s. ~110 looping bed inputs in one ffmpeg graph fails; render music and ambience as one bus each (spans never
+>   overlap within a bus) and mix three inputs. Native ffmpeg 7 drops -filter_complex_script: use -/filter_complex <file>.
+> - Child voices: ElevenLabs voice design blocks any child brief (403 safety) and the Voice Library has no real children.
+>   seed_audio with a child's face picture as --image makes a child-pitched read (250-275 Hz); clone that read for every line.
+> - Whisper base.en hallucinates on sub-second lines ("How long?" -> a paragraph); recheck short flags with small.en before rerolling.
+>   ElevenLabs music refuses prompts naming composers (400); it rate-limits parallel requests (429), so run cues one at a time.
+> - Space shots in numpy (holdout/_work/space/space.py): textured spheres, additive splats, perspective camera. Bugs worth
+>   remembering: a Fibonacci sphere's first N points are one cap (shuffle); equirectangular u=0 is 180 W; tiles coloured like ocean
+>   vanish; time each region's change to when the turning globe shows it.
+> - Her storyboard notes: boys facing away from the TV (state "heads toward the TV, faces to the screen, seen in profile"); ungrounded
+>   rooms default to a cyberpunk/concrete look ("filthy" people in antimemetics), so name a clean, ordinary look and pass a plate.
+
+> Addendum (2026-11-01, night — Holdout, storyboard pass 2: sheets, era plates, coverage angles, chained scenes).
+>
+> - Her continuity pass on pass 1, in her words: "the main thing is that we should generate more reference images for everything
+>   to get multiple angles, and then actually pass those references in." Specific notes: people vanishing between consecutive
+>   frames of one scene (p1_3-p1_5), a reference missing so the model "makes stuff up" (p6_27, p7_3, p7_21, p8_6, p8_9), Dale in
+>   full-length jeans because his anchor was waist-up (p1_10), "Tess and June look too similar", "a little weird if Dale wears
+>   literally the exact same outfit in every scene across 100 years", the porch inconsistent, the kitchen cramped to one side.
+> - Pass 2 (holdout/_work/storyboard/make_refs.py, make_places.py, keyframes2.py):
+>   - one 16:9 SHEET per person per era (face close-up + full body front, three-quarter, back) = one ref slot per person, outfit
+>     locked to the shoes; ~50 sheets incl. Tess redesigned (Dale's long face, straight darker copper hair), the Novaks, the dogs,
+>     and one family_2069 group photo for the 11-person launch-night crowd;
+>   - era PLATES all derived from one house picture (porch, doorway and yard agree; outside changes corn -> halls -> dark halls ->
+>     prairie) plus a 1969 site aerial fixing the creek's course (in from the northwest, loop round the cottonwood, out under the road);
+>   - nano_banana_2_shots coverage per room, cut into nine panels; about half the panels invent a PERSON (a man in the empty 1969
+>     living room, a farmer on the porch). Panels with people are dropped before passing (angles.json), since a ref carries its people;
+>   - scenes chained: each shot is made FROM the scene's previous frame (FROM table), locked shots from their era plate.
+> - Derived plates over-age: "the same house in 2044" came back a collapsed ruin. Say what stays ("the farmhouse stays EXACTLY as in
+>   image 1, lived in and kept up; only the halls change").
+> - gen.py --cast needs anchors/<name>.png to exist even when the ref is anchors_sets/<name>/sheet.jpg: register every sheet.
+
+> Addendum (2026-11-01, late — Holdout, design round 3 and storyboard pass 1: stand-ins carry their whole state).
+>
+> - Round 3 (holdout/_work/design/run4.py): 8 house styles (creek-side view derived from each front), artifacts, Cuddlepup coats,
+>   new-story locations. She noticed "the first attempt is typically pretty good": v1 is the prompt written closest to the script,
+>   so the order is a tell (rule added to MOVIE_LESSONS section 2).
+> - Storyboard pass 1 (holdout/_work/storyboard/): one Nano Banana keyframe per A/V row (191, plus 20 pure overlays skipped), from
+>   v1 stand-in anchors (make_anchors.py; nothing picked yet) and stand-in place/prop pictures chosen per row by keyword + year,
+>   with ~80 hand overrides. Page review/storyboard/ shows each frame's actual inputs from its sidecar.
+> - What went wrong: name matching needs overrides (possessives like "Walt bought color" put the dead in shot; "the boys" names
+>   nobody); a stand-in plate carries its whole state (the 2032 living room's hospice bed appeared in 2039-2069 until swapped);
+>   a single doorway/porch plate keeps the 1969 cornfield in every era; [CODE] rows "on the kitchen TV" render as the kitchen.
+
+> Addendum (2026-11-01 — Holdout, design round 1: variety comes from the prompt, and everyone is cast good-looking).
+>
+> New original film, Holdout (the director's A/V script in Claude Docs; local copy holdout/SCRIPT.md). Round 1 was 14 designs x 4
+> seeds of ONE prompt each (holdout/_work/design/run.py, 112 credits). The director:
+> - "It shouldn't just be different seeds -- it should be different prompts, to get some variety. With the exact same prompt these
+>   images are coming out extremely similar to each other." Dale's four seeds were the same face four times; June, Ray, Ruth and
+>   Craig the same. Only the location plates varied much.
+> - "I think the main issue is that these characters aren't beautiful enough ... I also feel like Ray would fix his teeth with
+>   future tech ... it's very easy to have very attractive characters." Future medicine keeps everyone fit and healthy too.
+> - "The humanoid is also boring and gray." (A matte grey mannequin head in a grey jacket.)
+> - The angles of people and locations come after the picks.
+>
+> Round 1b (run2.py) wrote a shared core per design plus four variant lines (face, build, hair, wardrobe, light), with a casting line
+> in every people prompt. Playbook: section 1 (cast good-looking) and section 2 (four candidates, each its own prompt).
+
+> Addendum (2026-10-29 — moved out of the playbook's opening: the one-shot-per-line measurements and the two exchange-clip pilots,
+> 2026-10-21). The director read MOVIE_LESSONS.md and asked for rules stated positively, without project history; the rules stay
+> there, the evidence lives here, verbatim:
+>
+> Later films drifted to the opposite: one shot per line, close on whoever speaks, each built from its own start frame. Measured on
+> antimemetics (2026-10-21):
+> - **The cut rate was NOT the difference,** though I first claimed it was: comparing our 4.3 s shots with The Long Game's 8 s CLIPS
+>   ignored Seedance's cuts inside a clip. Measured the same way with a scene detector, The Long Game cuts 11.8–13.3 times a minute
+>   and antimemetics 11.0–12.0 (DOGNAPPED 8.3–9.8).
+> - **The difference is what a shot holds:** 65% of antimemetics' shots with people hold ONE person, against 41% for The Long Game
+>   and 33% for DOGNAPPED. The Long Game's cuts mostly fall inside one generated performance, so people stay put across them. Ours
+>   join separately generated singles, which is where people "disappear" (`antimemetics/review/choppiness/`);
+> - the camera was still for 68% of the running time, against 14%;
+> - the director's top complaint was "it's unclear where the characters are in relation to each other, and they keep facing the
+>   wrong way or disappearing ... or they're never shown in the same shot".
+>
+> Every per-line frame re-invents the room: who is present, where they stand, how tall they are. One frame per exchange can't
+> drift that way.
+>
+> How it has gone so far: two pilots on antimemetics (2026-10-21), one mixed and one failed.
+> - **Immemorial v7 ("I think the seedance one is probably better").** Two clips replaced four singles.
+>   - Both women were in every frame, and the height ratio held throughout.
+>   - Seedance pushed in, then cut out to a wide on its own.
+>   - Lip sync was good at medium framing, and correct but softer in full-body wides.
+> - **Tombstone barbecue v9 (rejected).** Three clips replaced six H3 singles. The director: "a mess. It's extremely glitchy with
+>   Marion, and she's also just randomly standing there talking to no one for half the clip". She preferred v8: "The original v8 is
+>   quite good!"
+>   - Seedance placed Marion, who has no lines, standing in the open lawn about twenty feet from the grill, facing the camera between
+>     the two seated men and talking to no one.
+>   - After its own in-clip cut, a SECOND Marion appeared at a different (brick) grill. Her reference image had a grill in it.
+>   - The agent's report played this down as "a different grill mid-shot", and I relayed it without looking. A pilot report gets a
+>     frame strip from the coordinator before it reaches the director.
+>   - The singles the clips replaced were already working, and that is how they lost.
+
+> Addendum (2026-10-28 — a reference brings its whole state along: the Immemorial coda + Tombstone germ-years frames).
+>
+> - **The director's diagnosis:** "the issue for a lot of these is the part of the prompt *that includes the reference images* ... e.g.
+>   using a reference picture of the obelisk that's right on the edge so the characters float or are super precarious, or using a
+>   reference picture for Red where he's just dirty and not bloody." Same day, f05b copied rider_wounds' sitting pose.
+> - **It happened again in my own batch** (`_work/coda_germ/`, 23 beats x 4 seeds, Nano Banana 2.1, 176 credits; page
+>   http://127.0.0.1:8800/review/coda_germ/): both vault refs (q_vault, y_whip0) show Adam with his rucksack, so Adam walked into both
+>   w12 takes and a figure stands in the background of w08 s3 and w09 s3, though no prompt asks for a person. Marion's sitting ref
+>   (v6_h05b) holds the red notebook, so m07 put it back in her lap after she had put it away. Fixes: w12b = the same refs cropped to
+>   leave Adam out (4/4 clean); m07b = an edit of the m06 close-up, which has no notebook (4/4 clean).
+> - **Four takes per beat** is now the default for new frames (the director: "a better workflow, and we can naturally keep
+>   accumulating an eval that way"). An offline eval item follows from the diagnosis: the shot's intent + its attached refs as
+>   pictures -> which ref will cause trouble and why (answer key: her notes on inputs).
+
+> Addendum (2026-10-27 — the vision eval: Claude's facing / on-model / squish misses, measured from the director's notes).
+>
+> - **Built `vision_eval/`** (README there; page http://127.0.0.1:8800/review/vision_eval/). The director: "claude has struggled with
+>   vision tasks, especially for continuity things like making sure that people are facing the right way and that they're on model ...
+>   claude couldn't tell when images were squished." Of her ~1,000+ antimemetics notes, 425 are claims that an existing shot is visually
+>   wrong. Agents resolved each to the clip she was watching (version from timeline_vN.json + animatic build times, since clips_vN.json
+>   key order is not cut order), the shot before it, and the take that fixed it. Synthetic squish/mirror items come from real frames.
+> - **Opus 5.5 baseline (~$72 through `claude -p`, images viewed with Read):** on model vs anchor 43% balanced (chance 50%); her facing
+>   notes caught 32%; scale 26%; teleport/vanish 48%; the next shot mirrored across a cut caught 47%, but mirroring within one shot 98%;
+>   one squished frame 57% three-way (29% at 10% stretch); unprompted, it names her problem 44% of the time. Shown a flipped take and its
+>   mirror and told the problem is direction, it picks right 9/10 — comparison works, absolute judgement of one shot doesn't.
+> - **A crop confound faked a finding.** v1 of the squish pair zoomed the natural frame more than the distorted one; Opus picked "the one
+>   showing more" and scored 3/12, below chance. With equal cropped area it scores 77%. Any distortion eval must hold field of view and
+>   softness equal across conditions. A lenient Sonnet judge also counted "the hands look old" as catching "the hands face the wrong
+>   way": the spot judge is now Opus and strict.
+> - Pending: her audit of the source notes on the page (wrong clip / wrong category marks drop items from scoring).
+
+> Addendum (2026-10-26 night — antimemetics: the stacks round, the player bug, round-2 reshoots, obelisk frames).
+>
+> - **"A few frames from the previous take" at the start of stack takes was the page player, not the clips.** The director: "a lot of
+>   them have this weird glitchy start with a few frames from the previous take. Not sure what's causing that." Frame-diffing the first
+>   frames of every cand/*.mp4 showed clean starts. The cause: ep_page_template.html swapped to a take inside its `timeupdate` handler,
+>   and timeupdate fires only ~4x/s, so a take started up to 0.25 s late with the cut's old take on screen. Fix: a requestAnimationFrame
+>   loop calls tick() every frame, and the take is entered ~1 frame early (it loads over the previous shot's last frame). Headless Chrome
+>   (playwright, channel="chrome") measured takes now starting 0.05 s before the boundary. Patched into all 268 built pages by string
+>   replacement. Her "a few frames on either end" ENDS were the next shot of the cut (k13a), not a bug. Lesson: when she reports a
+>   glitch on review pages, test the player before suspecting the renders.
+> - **candidates.json now has a lock** (cand.lock(page)): build agents retiring stacks and reshoot agents registering takes ran on the same
+>   chapters at once. Reshoot agents generated first and registered only after the chapter's new page label was up.
+> - **Two more stems were frame-locked to old cuts** (the rule in MOVIE_LESSONS): Lake's effects stem ran 0.75 s late from a35 on since
+>   v19 moved a34's in-point; fixed in v21 by re-laying from a35. Lake's m18_lift climb still peaks 0.75 s late (not fixed).
+> - Round-2 spend ≈ 1,670 credits by the ledger (obelisk frames 66, Tombstone+Ará 214, Wild Light 374, Unthreaded 466, Blood/Brain 581);
+>   failed Seedance rolls aren't logged.
+
+> Addendum (2026-10-25/26 — antimemetics: the whole-film notes pass, approved-only releases, candidate stacks, and the parked-notes shoot).
+>
+> - **Most of the improvements were reverts and deletes.** The director went chapter by chapter and left notes and approvals on every
+>   storyboard. Most chapters got better by going back to the YouTube take or deleting shots. Her words: "80% of our improvements ... have
+>   just been reverting clips and deletions". Rerolls kept losing to the originals because of a selection effect: the original was the
+>   pick of its batch, and each picture fix also re-rolled the performance. Straight notes (swap, delete, flip, trim, small sound changes)
+>   now go straight into the next version without a review page.
+> - **Releases are approved-only** (antimemetics/release.py). A shot keeps its take if a checkpoint cut had it or she approved it.
+>   Otherwise it falls back to the screening take, and new unapproved shots are dropped. Her reason: "I don't want it to be that we go
+>   to make the youtube version, and then all these regressions get included in it."
+> - **Candidates live on the storyboard as stacks** (take_preview.py for clips; `cand.py still` for start frames, added 2026-10-26). Each
+>   one shows its input pictures. Nothing unapproved goes into the latest cut.
+> - **Wild Light v16 intro (2026-10-26).** s02's line became voice-over on the hangar (speech_src: v12's read over w01). The tank went back
+>   to v12's three takes (full tank, then the close-up with voice-over, then the cower on "incinerate"). The voice-over runs past the
+>   close-up, so the close-up hands over to s04c's own silent opening through a `pic` clip insert, and s04c starts where the insert ends:
+>   no freeze, no jump.
+>   WAR STORY: the first build had 76 shots instead of 66. The wrapper spec did `globals().update(vars(_B))` and then read `_B.SHOTS`.
+>   But the update had copied spec_v15's own `_B` (the v14 module) over the wrapper's, so the cut silently came from v14. Wrapper specs now
+>   name their base module uniquely (`_W16B`).
+> - **Trailer upload master (2026-10-26).** `MASTER_DIR` on ep_animatic alone gives a trailer WITHOUT the orbital strike. From v8 on, the
+>   strike is laid after the build by trailer/render_v8.py `strike`, which writes outputs/animatic_vN.mp4. The 1440p master is the
+>   MASTER_DIR picture plus that finished mix (`_vNwork/_vN_audio.wav`). Check it: its section loudness at the strike should match the
+>   review copy's (-12 LUFS there, against -22 without the strike).
+> - **The parked-notes shoot (2026-10-26).** Six agents, one per chapter group, follow antimemetics/PARKED_SHOOT_BRIEF.md. That brief holds
+>   the rules: room as pictures and never prose, a Nano Banana 2.1 frame from the previous frame plus one sentence, maximalist Seedance 2.5
+>   multi-shot clips, every take on the stack, and no continuity checks.
+>   WAR STORIES from the shoot:
+>   (a) take_preview.py spliced in ONE shared review/takes/_tmp/. Parallel agents overwrote each other's files, and the result was SILENT:
+>   11 stack entries across 6 chapters played another chapter's clip. Wild Light's s04 slot showed Blood/Brain's Red, for example. Agents
+>   noticed only when a run crashed. The fix is a per-run tmp dir plus a lock on the shared takes.json, and a checker that compares a
+>   frame of every stack file with its source take (the scratchpad's check_stacks.py; 0 mismatches after re-registering).
+>   (b) take_preview's loudness match had been failing ever since ffmpeg went native arm64. The new build prints more after the
+>   loudnorm JSON, so json.loads raised, the bare `except` set the gain to 0, and every take landed at its raw level. It now uses
+>   raw_decode, and every stack clip was re-registered. Lesson: a bare except around a measurement hides a broken measurement.
+>   Print the failure.
+>   (c) Case Hate Red v16 deleted e04 and e16b, but the ending is ONE rendered sound stem laid on e01 (sound_v13.py). So from e05 on,
+>   every event in it ran 2.62 s late: the screaming stopped late, the body drop landed in the next shot, and the "Help." cut was off.
+>   It was found only when her e06 music note sent me into the stem. v17 re-renders it (sound_v17.py). Rule: deleting or moving a shot
+>   inside a pre-rendered stem's span means re-rendering the stem, not just re-anchoring cues.
+
+> Addendum (2026-10-24 — antimemetics trailer v9: a synchronous session, a timing editor, native extension, and sub-bass).
+>
+> - **Later the same day (Grey v19, 055 tables).** Grey v19: the b06f "Fuck." became a TTS dub; c04+c04a (two different rooms)
+>   became one 2.5 take in c05's white room (v19_c04n, made from a wide master of that room); c08 was re-shot with physical cues (turns to
+>   Grey, head in hands). 055: 2.5 video_edit with the d06 master as reference could NOT fix the table geometry in d07/d09/d16 (it returned
+>   the same framing), so angle stills came from the master instead (review/sub_055/angles/). A v19 build on native ffmpeg used every core
+>   and made her YouTube lag, so builds now run under nice.
+>
+> The director worked through the trailer live with me (her verdict on v8: "fantastic"). v9 (trailer/spec_v9.py quotes each note):
+> - **The ending re-arced.** The giraffe kill and the boat hull are out. Now: the satellite powers up (Blood/Brain v6_sat6), Red taunts "Oh,
+>   are we cowering now?" (r12c, lip-synced, held 7 frames longer so the strike isn't abrupt), the strike, then Adam walks AWAY from the
+>   crater (v13_r14b_2). She liked it. His line there ("Cool guys don't look at explosions") read badly, so it's muted. He still mouths it
+>   in the last second; a Seedance 2.5 video_edit closed his mouth and kept the walk (clips/s04_edit25.mp4, not yet in the cut).
+> - **Music sync.** f07 now cuts so the spider's foot lands on the drop (kept). f12's head turn on the drop was reverted: she preferred
+>   v8's. The montage now cuts on the build cue's bar accents.
+> - **h04 (Marion's hoist).** Six continuations to settle the gun: on her shoulder, the wrong shoulder, chest height, pointing at the lens.
+>   Plus four Nano Banana pose stills, which barely moved her hand. Physically, a 1.5 m gun held at 45° puts the grip at her hip. She went
+>   back to v8's hoist.
+> - **i01 (Kim turns to the lens on "Ideas don't die").** Two last-frame splices, both with a visible jump. The second was spliced on the
+>   exact frame and still showed "a very subtle jump". Then the native Seedance 2.5 forward extension was seamless; it's in v9 with the
+>   model's own voice. That cost: the line runs slower, i01 +6 frames, i02 -6, and Kim's "die" now sits 0.15 s before Marion's "No".
+> - **Old review pages showed the newest stills.** ep_page writes every version's thumbnails to one folder. Fixed with per-version folders
+>   (trailer/version_thumbs.py, now run on every page build).
+>
+> Tools built:
+> - **The browser timing editor** (trailer/outputs/page/editor/). She called it "pretty cool", "pretty comprehensive". Its first drop
+>   display was wrong twice. First, plain onset ticks hid the drops. Then a sub-weighted score: the "big" drops weren't the ones she
+>   heard. Rescored on 180–5000 Hz, it matched her ear.
+> - **Sub-bass.** A laptop barely plays below 60 Hz, which explains part of the long "impacts are weak" complaint. A sweep of all 18
+>   chapters found 70 sub-only hits; none fixed yet (review/subbass_check/). A missing-fundamental demo (review/bass_demo/) made the
+>   orbital-strike fix audible to her: "makes a huge difference". She says Champions also shows a large laptop-vs-headphones difference.
+>
+> Process: synchronous, one change at a time with her watching, was far faster than agent rounds for timing and taste notes.
+
+> Addendum (2026-10-23 — antimemetics: the friends screening, and the coverage take that finally fixed staging).
+>
+> The director screened the film for friends on 10-22. Cold Turkey shut the laptop about halfway through, at the hospital. Afterwards she
+> wrote her notes by hand, and said that forced her onto what matters instead of minutiae (NOTES_SCREENING_2026-10-22.md;
+> review/sweep/<ch>/notes_screening.md). The room loved the rare absurd bloopers. Her three classes of error: (1) the funny bloopers, keep a
+> few; (2) the constant, regrettable ones, like lip sync and teleporting; (3) directing errors, where the viewer is confused, the pacing is
+> off, a line lands flat, or nobody knows where people are. Eleven chapters were rebuilt in one parallel round (BRIEF_SCREENING.md), each
+> judged against the SCREENED label through review/changes/ reels. Then a network outage killed eight agents at once; SendMessage resumed
+> every one with its context intact.
+>
+> What went wrong:
+> - **Ojai.** Her notes there were questions about the logic ("what the heck are Red's rules?"). An agent built v10, a reel of 16 changes,
+>   and cut the very line she wanted kept ambiguous ("don't send me back"). She said she wanted to discuss the chapter first. Rule: notes
+>   about story logic get a beat outline in chat before anyone builds.
+> - **Zooms after the line.** The 10-21 camera pass put digital push-ins inside takes she liked, and several start after the line ends
+>   ("she's giving the line and then the zoom happens for no reason"). Rule: a push builds into the line and lands on the face as the line
+>   lands.
+> - **Two shared-tool bugs.** continuity_strips.py cached frames by frame number across cuts, so the v10 strips showed v9's figure.
+>   ep_animatic.py skipped the sound effects on every lip-synced shot even with sfx_over=True. That second one left Grey's gag silent, though
+>   only 3 other shots in the film were affected, so it isn't the cause of the "weak impacts" complaint.
+> - **Compositing into a kept take needs three guards** (gigantes v13): copy the take's audio back on, keep people in the edited still from
+>   being pasted in, and line up the horizon (the image edit moved it 80 px).
+>
+> STAGING, the headline. Her #1 frustration, characters jumping around and facing the wrong way, has one cause. Coverage frames were made
+> by editing a crop of an EMPTY room plate and adding one person each time ("add exactly ONE person..."), so every frame placed its person
+> from scratch. The Grey debrief had three Kims and two room layouts. What she wants: "1. An establishing shot showing where the frick
+> everyone is. 2. then having different angles that respect the master shot." Tests (review/spatial_study/):
+> - **Orbit.** A Seedance camera arc around a populated master, with frames pulled as coverage. In the debrief, 2.5 held the line 3 of 3,
+>   2.0 0 of 3. In the interview room and on the boat, 2.5 crossed the line 1 of 4 and 2.0 3 of 4, and both invent walls. Raw frames from
+>   one 720p arc, sharpened with an identity reference and NO room-plan text, gave the first debrief stills she liked. A prompt carrying a
+>   written room plan was "abysmal": Kim teleported to the corner of her desk. Props between the speakers must be dressed out of the
+>   sightline in the master first.
+> - **Atlabs recipe** (atlabs.ai, 180-degree guide). The populated master is the only reference; each angle is a fresh generation named by
+>   its shoulder, screen side and gaze. Screen direction held in 10 of 12 frames, but the camera barely moved, and people shrank, duplicated
+>   or stood up: 4 of 12 usable on nano_banana_2. NB: gen.py says "Nano Banana Pro" but calls nano_banana_2.
+> - **Higgsfield angle tools.** nano_banana_2_shots gives 9 angles for 4 credits; its top row had correct OTS geometry, but the faces drift
+>   younger and it invents action. 3d_jutsu_angles gave a decent OTS but rearranged the desk.
+> - **THE COVERAGE TAKE WON.** This is one Seedance 2.0 generation from the populated master, 720p and 15 s, prompted as five explicit cuts:
+>   wide, over his shoulder, over hers, her close-up, his close-up. In both scenes every cut held its side, the gaze stayed on the other
+>   person and the faces held, at a sharp native 720p. It reproduces what The Long Game got by accident, when Seedance cut between Cass and
+>   the two children unprompted. The director: "oh god these are so much better ... I feel like I can *finally* see where people are in
+>   relation to each other." Promoted to the playbook (How a film gets made: staging a dialogue scene).
+>
+> Sources checked: ShoulderShot (arXiv 2508.07597) is the only research on over-the-shoulder dialogue generation, and calls dialogue scenes
+> "largely underexplored". The study agent's "Hailuo guide" quote and its Neil Oseman citation could not be found. Never cite unsaved sources.
+
+> Addendum (2026-10-22, afternoon — antimemetics: why every laid-in Marion line sounded "chipper").
+>
+> The director flagged Marion's voice-over as "too happy", "lilting", "incredibly bright and chipper" in Last First Day, Colourless Green
+> and Unthreaded, round after round. Measured (review/sweep/lastfirstday/_work/n3/voice_an.py): every flagged line carried a [bracket],
+> so the builder sent it to eleven_v3 (similarity to her on-camera voice 0.64–0.80; her lip-synced lines are 0.87–0.97 to each other). And
+> her on-camera voice is H3's low performance converted (158–186 Hz) while straight TTS of the cast voice reads 213–216 Hz, peaks 320.
+> Fix: an instant clone of her on-camera voice (ElevenLabs AMD_marion_oncam) reads the line grave and low, converted into the cast voice,
+> no bracket: 0.92–0.95 at 143–170 Hz; Gemini, shuffled, flagged only the old reads. Applied to Last First Day v7, Colourless Green v13,
+> trailer v6. Same day: clip_speech._words() now spells out any digits ("1600" had been left for H3's invented voice), and its "200"
+> replacement no longer eats "2000". Rule promoted to the playbook (Voices).
+
+> Addendum (2026-10-22, midday — antimemetics: Immemorial board check against six floor plans).
+>
+> The relational check (BRIEF_BOARDCHECK) on review/sweep/immemorial/storyboard2/ for 62 credits. a07's Eli measured 1.19x Marion, against
+> the canon 1.096x; w02 was 1.15x, d01b about level. Every earlier attempt to fix these by prompt ("same height as", "the heights from the
+> line-up") failed. Measuring in pixels, warping Eli about her feet, then one clean-up edit fixed each first time (now in the playbook).
+> The summit stills had Eli on the left in three shots, the only ones that did. The far-valley end frame had a second block in it. Her
+> g10 schedule card became Marion smoking: "Sixteen hundred. Time for my inspection of thirty-one twenty-five." (She: "I generally don't
+> like these cards.") Shooting the whole board is estimated at about 1,600 credits with retakes. Report: review/sweep/immemorial/boardcheck_report.md.
+
+> Addendum (2026-10-22, morning — antimemetics: We Need To Talk v8, three quiet failure modes).
+>
+> Notes round on ch 2 (review/sweep/weneedtotalk/build_report_n4.md). A floor-plan pass over the whole O5 office scene found Clay missing
+> from 7 shots and Marion from 3 — she had named 4. Three lessons that generalize:
+> - **Chained image edits drift magenta.** Each image-model edit pass on a still added about +2.5 red-minus-green; five chained edits made
+>   o64 "weirdly graded". A flat colour gain turned the windows green; a per-channel tone-curve match back to the source plate fixed it.
+>   Re-edit from the master plate, not from the last edit, or colour-match after every edit.
+> - **A cutaway's return names a frame.** When a shot's frame was replaced, the cut back from its cutaway still pointed at the old still,
+>   so her last 3.5 s of o23b played over a picture ("her lips don't move"). After changing a shot's frame, grep the cutaway lists.
+> - **Naming an off-screen person in a Seedance prompt re-composes the frame.** "a man standing behind her chair" made it invent a new
+>   angle showing him (and a second man). Describe only what's in the start frame; put off-screen people in as eyelines.
+
+> Addendum (2026-10-21, night — antimemetics: blind round 2, H3 dubbed vs Seedance, and two quiet bugs).
+>
+> The director asked how good H3 is "after laundering through the dubbing". Round 1 had H3 in its own invented voices against
+> Seedance in the cast voices. Round 2 (review/blind_models/round2/) is fresh takes: one new take per model of the same 13 Ep 1 lines,
+> shot from the September start frames and prompts plus " (Take 2.)" (ep1/h2h3_take2.py, 747.5 credits, 26 of 26 jobs OK). H3's speech is
+> converted with clip_speech.py exactly as the film does. Round 1b holds the September pictures with H3 now dubbed.
+> - **The September start frames are not in ep1/frames/ any more.** Those are later redesigns. The originals are in frames/_prev2 (debrief)
+>   and _prev3 (reception and office), identified by matching each September take's first frame (mean abs diff about 2/255 against 60–90
+>   for the current frames). Hughes has been recast since September, so his Seedance ref is hughes_3.mp3 converted to his current voice.
+> - **Round 1's marks never saved.** She marked on the :8800 make_browser server, which is static and answers a POST with 501. The page
+>   fell back to localStorage and said nothing, so no labels.json existed and Reveal never unlocked for us. A fallback that writes through
+>   review_server.py on :8123 was added afterwards. Verified in headless Chromium from both ports. The marks were rebuilt from the chat
+>   verdict. Blind pages should be opened on :8123.
+> - **clip_speech.locate() caches word timings by clip STEM.** Two different clips with the same name in one work dir (h3/a07.mp4 and
+>   seedance/a07.mp4) silently share one transcript. The first round-2 build trimmed every Seedance clip to H3's timings, which clipped
+>   Seedance's "Later." Give each source folder its own work dir.
+> - **Whisper and resemblyzer in one process deadlock** under the Intel conda (0% CPU, forever). Run the speaker check in its own process.
+> - Conversion QC: the timing holds (envelope lag within ±10 ms on every line). Whisper hears every converted line, with one exception:
+>   the short exclamations in c13's fresh H3 take ("Object what?" → "object was", "Oh! Right!" → "Honger! Right!") mangled, while H3's
+>   raw read was clean. This is the known short-line failure.
+
+> Addendum (2026-10-21, evening — PLAYBOOK: why the films got choppy and still, and the rewrite).
+>
+> **The question.** The director asked how MOVIE_LESSONS.md differs from the version right after The Long Game (40ccaec, July 20; 387
+> lines, now about 1,100).
+>
+> **The finding.** The still-camera rule is OLDER than The Long Game. The first commit (July 12) says to write "locked-off static camera"
+> unless you want the drifty push-in, carried over from Egil's Saga and Homo Sapien. The Long Game's prompts mostly predate it and have no
+> camera line.
+> - On July 31 the A/B showed that "static" froze whole scenes, so the rule became "the camera does not move". That made stillness work
+>   reliably, which is why every film from DOGNAPPED on got stiller.
+> - The per-line cutting came from antimemetics alone:
+>   - SUB_BRIEF's stacked rules ("one start frame, one action, one line" read as a cut per line; a speaker's frame is TIGHT; singles after
+>     one wide);
+>   - H3 for all dialogue, chosen on a September test of single talking heads ("more lifelike").
+>
+>   CORRECTION (same evening, from the choppiness analysis): measured with the same scene detector, The Long Game cuts 11.8–13.3
+>   times a minute against our 11.0–12.0. Its 8 s figure was CLIP length; Seedance cuts inside its clips. The real difference is that
+>   65% of our shots with people hold one person, against 41% for The Long Game and 33% for DOGNAPPED.
+>
+> **What the shared playbook got wrong.** It never wrote down the Long Game method, and its camera section was a recipe for holding still.
+> The singles and H3 rules were never promoted into it, so outside users inherited only the camera habit.
+>
+> **The rewrite** (pending commit):
+> - "A clip is an exchange, not a line", with the Immemorial v7 Seedance pilot as evidence;
+> - the camera section rewritten so movement is the default and stillness a choice, with the measured still-share table;
+> - "Check positions as a sequence, against a floor plan" promoted from the antimemetics briefs;
+> - a Seedance/H3 routing note;
+> - the dubbing law amended for the clip's-own-speech exception;
+> - tools/mv_clips.py and mv_storyboard.py no longer default to "Locked-off static camera". It was also the banned phrasing, and the
+>   storyboard used "slowly".
+
+> Addendum (2026-10-21, afternoon — ANTIMEMETICS: what didn't work, and the continuity checker). (a) The moving-camera pilots FAILED on the
+> director's eye: Fresh Hell v11 (79% -> 27% still, ~990 cr) and Ojai v6 (~745 cr) bolted camera moves onto the old one-person shot list;
+> 13 of Fresh Hell's moves were prompted face push-ins ("too many zooms"), people stayed "unbothered", and it stopped being scary. Reverted
+> (Fresh Hell v12 = v10 + one pan; Ojai v7 = v6 minus 18 digital zooms). The Long Game's flow came from STAGING: several people sharing the
+> frame in a 10-12 s multi-beat Seedance clip, the model moving the camera itself. Camera % is not a goal. (b) Whole-chapter reboards
+> (Immemorial, Wild Light, Tombstone, Unthreaded) reset the error rate instead of lowering it: every regenerated still is a fresh roll;
+> she found two obelisks, wrong heights, edge-of-cliff staging. Verdict: incremental, note-driven fixes on existing cuts; boards only for
+> broken or new scenes; full boards are menus. (c) Our review checked shots one at a time against their prompts, so it never asked her
+> questions ("where did everyone go?"). continuity_strips.py + continuity_check.py lay each scene out as first/last frames and ask only
+> relational questions; blind against her 83 storyboard notes: v1 45% caught (33% strict), v2 69% (52% strict; tuned on the same chapters,
+> so an upper bound), ~90% of findings true but half trivial. Now a required finish step (BRIEF_NOTES2.md). (d) Notes she attached to MAYBE
+> marks ("Moreno looks weird in f04") were never built: a defect named on any mark is a fix (BRIEF_T3BUILD.md). (e) The machine: the whole
+> toolchain (ffmpeg, Anaconda) is Intel under Rosetta; 13 parallel x264 encodes hit load ~180 and throttled; ~/.local/bin/ffmpeg caps
+> concurrency (its first version broke stdin pipes from Python: background jobs in non-interactive bash get /dev/null unless `<&0`).
+> Lid-close on battery froze every agent for 1.5 h; a bus wifi drop killed eight agents at once (resumed via SendMessage).
+
+> Addendum (2026-10-21, later — ANTIMEMETICS: the dad-notes continuity jobs). Hughes named on screen in ch 1 (the debrief caption as a
+> transcript header + a rendered ID badge insert; the book names him only on the page) and a 1.6 s flash of his ch 1 face under "Bart Hughes"
+> in ch 2; three cutaways of Ulrich in ch 14's calls (ch 15's own frames and its own take of the s09 line, so ch 15 pays them off), her voice
+> left as the phone-treated TTS and her muted pictures TIME-WARPED to it; Marion's death storyboarded (the bomb is ch 6, not ch 5 as the request
+> said). LESSONS: (a) lip-sync a muted take to a different read with an MFCC DTW per phrase (librosa), not hand word-anchors from whisper, whose
+> word starts after a pause run 0.1-0.5 s early; nearest frames, not blends (blends ghost the mouth); (b) Gemini's lip-sync verdicts are noise:
+> three runs said "lags 3-4 frames", "lags 6-10", and "her mouth never moves" on a take where it plainly does. MEASURE instead: mouth-ROI frame
+> differences vs |d envelope| of the voice, cross-correlated over +/-8 frames, calibrated on untouched H3 takes (they score -1..+1); the first
+> warp led by 2 frames, Gemini's suggested "+3 frames" made it 4.5; (c) on a busy machine ffmpeg rawvideo PIPES died empty with ENOSPC ("No
+> space left on device" with 130 GB free: kernel pipe buffers exhausted by parallel agents); write frames with cv2.VideoWriter to a file and
+> encode that (sub_araorun/render_v9.py).
+
+> Addendum (2026-10-21 — ANTIMEMETICS: "the camera doesn't flow"). Her dad found the film less fluid than The Long Game and DOGNAPPED. Measured
+> every shot of all three (ORB+RANSAC global motion per shot; Gemini for shot size): the camera is still for 68% of antimemetics' running time
+> (We Need To Talk 93%, Ojai 86%) vs 14% for The Long Game and 34% for DOGNAPPED; shot sizes and angles are about the same. Cause: antimemetics'
+> shoot.shoot() defaults to cam=STILL ("The camera does not move."), a rule born of Long Game-era wandering cameras, so stillness became the
+> default instead of a choice. His concrete reference: the Long Game village pan to the touched woman as the man points. A one-chapter pilot of
+> motivated camera moves (follow the look / the point / the walk) is running on Where Have You Been (v11); no series rule until she signs off.
+> Other dad notes: the chapter jumps disorient (trial order with Ojai+Immemorial early already exists in make_screening.py); make Hughes's
+> identity clear; make Marion's death in Colourless Green unmistakable; give SCP-4987 a visible form.
+
+> Addendum (2026-10-20 — ANTIMEMETICS: the director's watch-through, notes round 2). She re-watched from the top and gave notes per chapter, one
+> fixer agent per chapter (review/sweep/BRIEF_NOTES2.md; notes verbatim in review/sweep/<ch>/notes2.md; reports build_report_n2.md). LESSONS:
+> (a) "grimy" strangers in the lake and Colourless Green were stills BORROWED from Episode 2, whose style line ("a grounded science-fiction
+> thriller") dirties ordinary people; never reuse another chapter's frames without checking them against this chapter's look; (b) "torch" became a
+> burning brand AGAIN (Blood/Brain s12/s14/s17b) despite the playbook rule, and a car came out right-hand drive: SUB_BRIEF now has an
+> AMERICAN-NOT-BRITISH rule; (c) a lake close-up had been MIRRORED in an old fix, turning him away from her: check mirrored takes for eyelines;
+> (d) bracketed directions route a line to eleven_v3, a different rendition of the voice: the "off" first lines of Marion (ch 2, lake) were both
+> bracketed; (e) Kling U-turned a wide-open camera-relative run ("toward the camera"); a fixed END frame with the runner gone fixed it;
+> (f) asked for a pull-back, Seedance ENDED the move on the start frame instead of starting from it (used the second half, slowed); (g) her dad's
+> notes: his three favourite scenes are all two-people dialogue (the debrief, O5-8's office, Fresh Hell's meeting), and the debrief has the most
+> uniform shot lengths in the film (median 6.6 s), so "static scenes of the same length" is not a shot-length problem; she will ask him which.
+
+> Addendum (2026-10-19, evening — ANTIMEMETICS: building the director's approved staging, batch 1). She marked 100+ of the 223 type-3 proposals
+> (review/sweep/labels.json); per chapter an approved_b*.md (proposal + her verbatim note, note wins) went to a build agent (BRIEF_T3BUILD.md, 300 cr
+> cap): 14 chapters rebuilt (Immemorial v6, Wild Light v10, Blood/Brain v8→v9, Tombstone v6, Champions v6→v7, Colourless Green v10, Ará Orún v8,
+> Last First Day v6, Case Hate Red v8 + an ENDING STORYBOARD (19 stills, not shot), Lake v9 (+ the MIX PILOT), Fresh Hell v8, Unthreaded v8,
+> SCP-2256 v10, Where Have You Been v9). LESSONS: (a) the lake was loud not because of its bed but because the builder levels each action clip's
+> OWN sound to -24 LUFS, 5 dB under talk, and never ducks it — the pilot mutes non-speech clips and lays one designed stem; music there went from
+> 5.7 min to 70 s; music covered 70-98% of most chapters (review/sound/); (b) she dislikes ticking clocks in beds: removed in 8 chapters (ch 2
+> left); (c) a generated "build to a hit" peaks and FADES on its own: align its loudest second to the cut (sub_unforgettable/spot_v12.py) — and
+> score to the cut: a cue that runs under a gag kills it; (d) never trust a metric over her ear on a take she liked — but also LOOK before you
+> say it's restored: my s58 crop was written for 1280x720 on a larger source and showed only sky (Fresh Hell v7, reverted); (e) a sweep agent
+> rewrote the packet's reviewed-cut label, which silently mis-maps every timestamp on the page: packets are read-only to builders; (f) the gang
+> came back as posed line-ups until each person's distance was named and "not a line-up" said; "re-render this crop as a sharp photograph"
+> added a photographer behind Marion; (g) H3 refuses "kill myself"; Kling played "rears up" as a body sitting up; nobody could make a hum
+> recognisably Bach. Kling 4.0 is not on Higgsfield yet (2026-10-19); untested there: Wan 3.0 / Prime, MiniMax H3 Max.
+
+> Addendum (2026-10-19 — ANTIMEMETICS: THE WHOLE-FILM SWEEP). The director, after marking the reviewers' findings on ch 5: the notes fall into
+> (1) recurring goofs, (2) continuity, (3) staging that does not land, "the thing I'd expect a director to actually do"; "apply this process to the
+> whole movie while I'm at work". Done in one day on 18 chapters: a review packet each (review/sweep/<ch>/: the cut, shots.txt with every shot's
+> intent and lines, the book chapter; sweep_prep.py), Gemini on types 1–2 (sweep_gemini.py), a Claude reviewer on types 1–2 and a separate Claude
+> "director" on type 3 per chapter (BRIEF_T12 / BRIEF_T3, walled off from the notes), then a fix agent per chapter (BRIEF_FIX: verify first,
+> cheapest fix first, 120-credit cap, new version + page + Gemini pre-screen). Ch 2 reviewed only. Results: 223 type-3 proposals (66 rated
+> impact 3, 53 free) on review/sweep/ for her to approve; 182 type 1–2 problems fixed across 17 chapters (each chapter's fix_report.md), about
+> 25 findings rejected as false on inspection (mostly Gemini "lips don't move"), about 1,250 credits for the day including ch 5 v8. Her first
+> read of the proposals: "a lot of these notes are pretty fantastic ... you're finding a lot of scenes that could land much better!"
+> LESSONS the fix agents logged: (a) a bracketed TTS line is eleven_v3, an audibly different rendition of the cast voice; dropping only the accent
+> words is not enough — no bracket for lines that must match on-camera speech (playbook rule rewritten); (b) H3 reads "3125" in digits as
+> "three-two-one": spell numbers out; H3 refuses "kill myself"; (c) a bed defined as dict(other_bed, start=X) inherits the other's END and can
+> play 0.5 s (Ará Orún had no room tone for two versions); (d) voice conversion converts only the words whisper matched: a British spelling
+> ("Manoeuvre") stays in the raw take's voice; (e) a character-sheet fix leaves old clips carrying the old note (Adam's clutch survived in d01,
+> s06a, s06c); (f) Gemini's male/female and accent calls flip run to run — decide with a speaker embedding (resemblyzer); resemblyzer and
+> faster-whisper in one process hang under load; (g) the builder's room tone is ~-80 dBFS by design (anti-digital-black, not a bed): dropouts
+> are gaps in a chapter's own beds, fixed per chapter; (h) ep_frames.py crashes after writing frames when a spec has no COPIES (harmless);
+> (i) Nano Banana puts a phone in the wrong hand of a camera-facing man; profile staging fixes it; H3 "glance over his shoulder" turns him round.
+> And the director caught what nobody did: ch 1's opening file was still text pasted over a photographed CRT, overrunning the bezel — now
+> rendered full-frame on ch 5's database page (sub_055/render_file_v6.py, v6). Neither reviewer was asked about the screen itself.
+
+> Addendum (2026-10-18, late night — ANTIMEMETICS: Gemini against a blind Claude, Case Hate Red v6). (1) THE COMPARISON: three fresh Claude
+> reviewers, walled off from the notes, each given one cut (ch 5 v6, Blood/Brain v5, Case Hate Red v5) and the same brief as Gemini, frames +
+> whisper + loudness + pitch at will. Against the director's 26 checkable notes: Claude blind about 12 full + 4 partial; Gemini's best single run
+> about 7, four Gemini runs pooled about 9.5; the two together about 16. Claude measures (mouth strips, LUFS, F0) and reads story order; Gemini
+> hears voices (Kim's VO accent, Adam's two timbres, "SCP-321" for "SCP-3125" in ch 5 c01b). Cost: Claude ~150-200k tokens and ~20 min a cut;
+> Gemini Flash ~130k cheap tokens and ~1 min. NOBODY caught: s01a's teleport, s17b's scale, r12s's confusing gash, r15's hair, Kim off-model in
+> the two-shot, b07, c15's lips, c15's jump back to playing. (2) THE PRE-SCREEN EARNED ITS KEEP the same night: on Case Hate Red v6 Gemini caught
+> that the new c19r put a full-haired stranger beside Adam instead of Luján (an edit of a CROP that had cut Luján's face off invents a face: give
+> the person's portrait as a reference); on Blood/Brain v6 it caught Red's two new lip-synced lines going out UNTREATED (the builder treats TTS,
+> not clip speech; fold.py's possessed graph had to be applied by hand: possess_v6.py) - which is what the director had heard as "Red's voice is
+> off". (3) ELEVENLABS MUSIC IGNORES A COMPOSITION PLAN'S INSTRUMENTATION: asked for orchestra -> orchestra drops out -> violin alone, both takes
+> were violin alone throughout (Gemini listened). It also refuses a composer's name with a bare 400. The fix was an excerpt of the OLD concerto
+> where its own orchestra stops (found by asking Gemini second by second): one piece, as she asked. (4) A rule I broke again: say("a",...) carries
+> Adam's "soft, quiet" voice description, so a scream prompt through it is self-contradictory; c32b states the scream plainly.
+
+> Addendum (2026-10-18, night — ANTIMEMETICS: a machine that watches, and Kim's accent). (1) GEMINI WATCHES WITH SOUND: blind test on
+> the two cuts the director had just noted (ch 5 v6, Blood/Brain v5), antimemetics/gemini_watch.py, key in ~/.gemini_key. One run catches about a
+> third of her mechanical notes; the union of four runs about half (lips not moving in the two-shot, the keycard held, Kim's voice changing,
+> random cutaways, the hand bandage, the weak strike, the pendulum not reading, Red's voice). It never caught motion inside a shot (d09's 180,
+> s01a's teleport), scale (s17b), hair length, or story intent (e09's neck, b07). It adds plausible finds she did not list (old man's hands on
+> Kim's knife, one reaction shot used three times, a two-slot toaster for "four slots", the recording's clock running backwards, Adam's voice
+> alternating between two timbres = TTS vs converted). Flash at HIGH media resolution beat Flash at MEDIUM; Pro was no better than Flash; giving
+> it the shot list with the intended lines removes false alarms on intended effects and lets it check words against picture. ~130k tokens a run.
+> Reports in review/gemini_test/. (2) KIM'S BROOKLYN WAS IN THE TEXT: his lines carry "[faint New York accent]"; a line starting with "[" goes to
+> eleven_v3, which PERFORMS the bracket, and it plays "faint" as thick. Lip-synced lines only use the bracket as a prompt to the video model.
+> Accent directions belong in the video prompt and the voice choice, never in a TTS bracket.
+
+> Addendum (2026-10-18, later — ANTIMEMETICS: ch 5 v7 "inverted containment", Blood/Brain v6). (1) TWO-SHOT REGRESSION: v6 pulled ch 5's
+> opening back to a two-shot "closer"; at that scale Kim went off model, Marion's lips stopped moving, and she held her keycard to the reader for a
+> minute. Brief rule N: one silent establishing wide, then singles; the prop appears on its line. (2) THE JOKE WAS IN THE CUT TEXT: the entry on screen
+> already said nothing may leave the room, but Kim only READ the last line, over TTS ("a really intense Brooklyn accent"). Now he reads the
+> no-information rule and the purge on camera (H3, his own converted voice), the screen between his reads. (3) LEFTOVER FRAMES: two copied frames
+> were not what their names said ("broken arithmetic" was a grimy man in a workshop; v_flash was a grimy couple) and the house STYLE ("grounded
+> science-fiction thriller") pushes ordinary people toward dystopian grime: rule O, a REAL style for cutaways. (4) THE 3125 SET, a pilot of a visual
+> language: spores everywhere outside the room and none in it (rendered as a particle overlay; Seedance drew a few specks), the list shown ordinary
+> then RETURNED TO with its shape in it, black rectangles, eyes as holes, the black-green branching hand descending through a red gash. Image edits
+> keep failing in the same ways: a black rectangle on a wall becomes a TV, black-hole eyes become sunglasses (fixed by naming what it is NOT and by a
+> second edit on the face). (5) THE ROOM'S RULE: "God, my eyes hurt" inside the shielded room contradicts "the only room where 3125 is not present";
+> the book is ambiguous (she "gets up and moves offscreen"), so the line now plays over the EMPTY room after the door, before the purge flash.
+> (6) Blood/Brain: the hand errors came from the CANON SHEET ITSELF ("his bad hand ... he mostly keeps it held against his chest"; v5's "bandaged like
+> a mitten and held against his chest") riding in every prompt: a character sheet sentence is an instruction to every shot. New sheet ADAM8: both
+> hands ordinary, arms loose, longer hair, no holster (he loots the gun on screen). Her direction: lean into comedy ("Adam deserves this after being
+> tortured for two years"): Goodnight Moon to the gash, a waltz cassette for the worst driving, the vending-machine smash that was pointless, an SCP
+> binge, the handset toss, "another bullet wound", an epic strike (Seedance x3 + a generated 12 s strike sound, not a rendered 100 ms flash).
+
+> Addendum (2026-10-18 — ANTIMEMETICS: audience notes, ch 3 v10, the kaiju's heading, Eli round 3). (1) OVERCORRECTED: the director's v8 note
+> about a18's one-off woman was read as "populate the canteen"; v9 put eleven extras in, and her reply was that the canteen "is supposed to be almost
+> empty, because there are very few antimemetics staff left since they've been picked off one by one". The room was right; only the one-off was
+> wrong. When fixing "X appears only once", the cheapest fix is to plant X in the existing wide, not to change the world around X. (2) Editing the
+> crowd DOWN failed: "keep only four of them" left seven to ten on eight of nine frames. Nano Banana removes a class of people reliably and counts
+> badly. Going back to the v8 plates (three far researchers) and staging a18 at their table worked first time ("remove everyone at the table except
+> her and the two across from her": name WHICH people, never how many). (3) a20 retaken twice on the empty plate: both times Grey stood up BESIDE the
+> table (the plate seats him at its end), losing the phasing she liked; v9's "turn and follow" take didn't phase either. Fix: CHAIN, keep v8's take
+> (which phases) and shoot a continuation from its last frame (he turns and follows), joined into one 10 s shot. (4) Spotted cues are cut to spans:
+> two spans changed (6 -> 10 s, 19 -> 25 s) and were re-spotted (spot_v9.py v10 g9_rise g9_soothe). (5) THE KAIJU'S HEADING: the "second wide" came
+> back as a copy of its reference frame, and both walked AWAY from the stone down their own trail; it is coming FOR the stone. New k7_side without
+> the copied reference; Veo held the heading, Kling turned to camera midway. (6) Eli round 2 (new close frame, five voices) was no better and the
+> H3-voice clone sounded lower-fi; her real complaint was the LATER lines. Round 3 keeps her voice and re-takes e03/e09/e13/e17 in their own framings.
+> (7) AUDIENCE (Dawn's mom; a friend): the SCP numbers confuse (the cut SAYS 055, 4739, 2256, 3125, 4987, 4051 aloud); what the Foundation is
+> doing is unclear (mnestics both perceive AND remember; amnestics forget; both at once is confusing); 3125's many forms read as different monsters.
+> Liked: the de-aging, Kim ("he's smart"), the giant spiders. Proposals sent; nothing changed yet (series-wide = pilot rule).
+
+> Addendum (2026-10-17, late — ANTIMEMETICS: ch 3 v9, the starveling, Eli's takes). (1) THE EMPTY CANTEEN, AGAIN: v8 "fixed" a18 by
+> putting Kim's target in a lab coat, but the room was still empty in every other shot, so she was still a one-off. The book had the answer all
+> along (the ten new hires at one table, a few instructors, otherwise deserted): one populated bible plate (u9_a23), every canteen frame edited
+> from it, a18 at the group's own table, sixteen canteen clips re-shot. The bible edit dropped GREY twice (an edit that adds people can silently
+> delete a principal); a PIL composite of just the group region into the original frame fixed it. Edits of different cameras copied the group to
+> different distances until each same-camera frame took its people from a sibling frame of the same camera (u9_rise). Brief rules L and M.
+> (2) c09 had Grey alone in a room we could see all of: the frame sheet now checks heads against the scene's cast list. (3) FLASHBACKS from the
+> book: Kim reads the dead men's notes aloud ("Combat knife and Glock. If you're reading this, it didn't work, and I'm dead"; the botanist's
+> "whatever I can find that's heaviest. There's video."), then we see how it went, the CRT one as CCTV of the very lab whose floor has the
+> smashed set. (4) GREY'S MUSIC was a two-minute Sonilo bed meandering under the scene; now five short cues generated to the cut's spans, the
+> table talk unscored. (5) a20b: the room fades round Grey, then he walks at the lens in the dark (a green-key edit only half keyed: masked by
+> 'not green-tinted', aligned by a scale/shift search; Seedance refused the black-void walk as IP, H3 shot it). (6) KAIJU: design 2 picked; the
+> image model kept the rider man-sized against a ten-metre head until an EDIT shrank him; a ref image anchors its camera, so 'from behind' came
+> back as a front view until the front-view ref was dropped; Seedance swayed the giant in place, Kling 3.0 and Veo 3.1 walked it. (7) ELI: the
+> voice candidates only re-voice a take, so new takes first, close and directed hard, in H3 and Seedance, then converted into each candidate.
+
+> Addendum (2026-10-17, night — ANTIMEMETICS: ch 3 v8 and the ch 12 continuity post-mortem). (1) GIANT THINGS NEED A BIBLE: in Immemorial
+> every frame redrew the stone (a 91 m block from the air, a 3 m slab at the threshold: "sometimes it's 10 feet wide, other times 300") and the
+> kaiju ("looks completely different" every time: four unrelated designs). (2) DIALOGUE SCENES NEED A CAMERA MAP: every angle in the corridor
+> looked at the same door, so the reverse shots put it behind both women. (3) Check frames BEFORE video. Written into SUB_BRIEF as I, J, K; the
+> ch 12 rebuild waits on the director's kaiju pick (review/immemorial_bible/). (4) VOICE CONVERSION KEEPS THE PERFORMANCE: a "flat" converted
+> line may be a flat take; the voice page puts raw take, converted and a more expressive conversion side by side to tell which. (5) The
+> lip-synced-clip conversion also re-voices any speaker given a stand-in cast voice (the gentle trailer's subject became Hughes).
+
+> Addendum (2026-10-17, later — ANTIMEMETICS: four chapters of notes in one evening: Champions v4, Wild Light v7, ch 7 v7, Unthreaded v5;
+> the gentle trailer). Lessons:
+> (1) A PIC-INSERT CLIP CAN VANISH SILENTLY: ch 7 g04's second picture (clips/g04_x140.mp4) had been deleted, and the builder held its last frame
+> for seconds ("an awkward couple of unmoving seconds"). ep_animatic now exits on a missing pic-insert clip.
+> (2) A DUBBED SHOT RUNS ITS PICTURE CLIP'S LENGTH: m06b's dub (9.9 s) over a 6 s insert lost its last words. When the dub is longer, join the
+> picture (insert + cutaway) into one clip first (sub_champions/clips/v4_m06b_pic.mp4).
+> (3) RETAKES NEED NEW PROMPT TEXT (the never-resubmit guard returns the same file); H3 failed the two-word "You're here." twice ("You have
+> monitors.", "It seemed to lead my field.") and got it on take 3.
+> (4) A TTS LINE OVER AN INSERT SOUNDS LIKE A DIFFERENT ACTOR than the lip-synced lines round it (Champions m06b, Wild Light k12/k16): dub
+> every such line from a throwaway close take of the same character.
+> (5) GEOGRAPHY OF A METAPHOR: in heaven "you last as long as somebody DOWN there remembers you", but every thread had been drawn going UP. Check
+> that a visual rule points the way the line says.
+> (6) THE DIRECTOR'S STRUCTURAL NOTE MATCHED THE BOOK: ch 7 as a mystery (the numbers falling, nobody knows why) before the camera, then the
+> realisation; that is the SCP file's own order. Read the source's order before restructuring.
+> (7) A WORD CAN FILTER AN AUDIENCE: the director's mother heard "antimemetics" in the trailer and decided the film was too scary. A gentle
+> trailer (trailer_gentle/: comedy of forgetting, the pet, the gigantes, Marion and Adam; no spiders, guns or blood) cut entirely from chapter clips.
+
+> Addendum (2026-10-17 — ANTIMEMETICS: the Wild Light v6, young look A for Marion and O5-8, and the memory beat). The director picked
+> look A for both. 17 frames edited to the young look from their own plates + the y8 portraits; 17 clips re-shot from the ORIGINAL prompts with the
+> young descriptions swapped in (shoot_v6.py), and three new shots for "unclear that she was losing her memories" (k13b the drug hits her, k17 the
+> book's "We don't need to remember why. Got it?" restored on a two-shot, k18b she reads her own palm as if someone else wrote it). Lessons:
+> (1) IDENTICAL PROMPTS COLLECT EACH OTHER: the same edit text on eight plates (only the refs differed) let the never-resubmit guard hand three
+> frames their siblings' images (y6_r05n came back as y6_hq35, y6_v2_mech as hq36's edit). Prompts are now unique per shot and ep_frames refuses
+> duplicates. (2) "KEEP EVERYONE ELSE AS THEY ARE" IS NOT ENOUGH: two de-age edits invented extra people (two men behind the glass, a woman on the
+> stairs); "Do NOT add any people: exactly the same people as in the first image" fixed one. (3) A BACK-OF-HEAD SHOT WOULD NOT EDIT: three tries
+> at v2_mech (her knot, from behind) gave extra people and then a floating head; k10 keeps its grey-streaked original, which is too small to read.
+> (4) Cost came in above the estimate (~150 quoted for A, ~300 spent): every shot where a face reads had to match its neighbours, including the
+> medium two-shots where she is not speaking.
+
+> Addendum (2026-10-15, later — ANTIMEMETICS: chapter order and time cards; the Wild Light 2008 looks). The director asked whether to re-sort the
+> non-chronological chapters. Kept the book's order (each flashback lands just before the present-day thread needs it), with two changes. Lessons:
+> (1) SMALL LOWER-LEFT TIME CAPTIONS DON'T REGISTER: ch 10 opened on "1995 · TWENTY YEARS EARLIER" and ch 13 on "ONE YEAR LATER", yet the jumps
+> confused her ("14 -> 15 was very confusing"). A time jump gets a FULL-SCREEN card with an absolute WHEN in big type (make_screening.py).
+> (2) A RE-ORDER IS AN ASSEMBLY CHOICE, not a re-shoot: make_screening.py's ORDER list builds the whole film with cards. Trial: Ojai and Immemorial moved
+> up before ch 5 (Immemorial ends on the walk to the 3125 inspection; the rider's two gunshot wounds come from Ojai). Check what a moved chapter
+> depends on before suggesting a move: Immemorial alone would have shown Red's wounds before Ojai gave them to him.
+> (3) CARD TIMEBASE: a card at ffmpeg's default 1/12288 timescale ahead of 1/24000 chapters doubled every frame (206 min for 106). See the playbook's concat rule.
+> (4) AGE UNDER A MASK: in Wild Light the germ covers everyone's eyes, so "younger" has to read from hair (no grey), jaw and neck, and wardrobe.
+> A face-only de-age would be invisible in the wides. Edit the grey-backdrop identity portraits first, test each look in an existing close-up, and
+> have the director pick before re-shooting.
+> (5) THE CUT LINE THAT CARRIED THE PLOT: "We don't need to remember why. Got it?" was trimmed for length, and with it the only signal that Marion
+> is wiping her own memory at the end ("unclear that she was losing her memories again"). When trimming dialogue, keep the lines that state what is happening.
+
+> Addendum (2026-10-15 — ANTIMEMETICS: trailer v5 reviewed (v3 still preferred; "make the clips v3 uses better"), the monitor round, and ch 2
+> v5 from the director's second notes. Lessons:
+> (1) VOICE OVER A WIDE SOUNDS WRONG ("too perky because it can't sync to her lips"; o48b-d "their mouths aren't moving"): a TTS line over a shot with no
+> readable mouth never matches the lip-synced lines around it. Keep the wide and DUB it: shoot a throwaway close H3 take of the same line, STS it, lay
+> its speech over the wide (ep_animatic clips.json "speech_src"/"speech_ss"; slow the wide a few % if the line runs long). The director asked for
+> exactly this: "I definitely don't want to lose ... these zoomed out views of the whole scene."
+> (2) VIDEO MODELS RE-DRAW SCREEN TEXT AS GIBBERISH: every Seedance monitor take that corrupts its text ends non-English. Real text = a blank-screen
+> plate + the page composited on to the glass in perspective (trailer/render_monitor.py: auto screen quad, plate falloff kept, digital glitches).
+> (3) H3 FAILED BOTH 4 s JOBS (and twice before at 4 s); the same prompts at 5 s went through. Shoot H3 at 5 s minimum.
+> (4) H3 FILLS A SCRIPTED PAUSE WITH INVENTED LINES ("There is none", "Are you certain?") in the speaker's own voice. Harmless when the shot is cut
+> to the scripted words (the builder keeps only located lines), but never let a take with a pause play uncut.
+> (5) SEEDANCE TOOK THE GUNSHOT when it was written as "knocked backward twice as if shoved hard in the chest", without "fires"; it even drew a muzzle
+> flash. The second flash was painted (render_v5.py o58).
+> (6) CONTINUITY OF A STANDING THIRD PERSON: Clay "disappears when he should be behind her" — every single and wide in the stretch after he holsters
+> needs him placed (soft behind her by the door), and when he moves (to the desk) her eyeline follows him rather than him jumping back.
+
+> Addendum (2026-10-11 — ANTIMEMETICS: the whole film screened for friends (one loved it; another: "still a draft", continuity errors and AI voices
+> distracting), then the director's chapter-by-chapter notes, worked as one parent plus a fork per chapter (ch 2-17 in one day). Lessons:
+> (1) PARALLEL CHAPTER FORKS WORK when each owns one directory, logs to NOTES_BY_CHAPTER with a targeted insert, and shared decisions travel by
+> message or a shared file (ULRICH_VOICE.md: one voice across ch 14-15; sub_casehatered/frames/n_mob5.png: one mob across ch 13-14). Cross-chapter
+> continuity is the parent's job: tell every fork the new canon (Kim's navy wardrobe, fingers CRUSHED not severed, giraffe gigantes).
+> (2) ON-SCREEN NOTES WITHOUT A VOICE NEVER WORK: the director flagged them in ch 5 (b05), 12 (g11), 17 (c02, s21a, r17). If text matters, a hand is in
+> frame and the character reads the key words aloud; otherwise cut it.
+> (3) SEATING CONTINUITY in meeting scenes (ch 16: "10-20 continuity errors with where people are sitting and standing"): every start frame is generated
+> on its own and nothing makes them agree. One populated master per story state, a written seating chart in the spec, every frame cut or edited from
+> it (the ch 5 blocking pilot, applied to every room with more than two people).
+> (4) THE BUILDER SKIPPED SFX ON CLIP SHOTS: ep_animatic dropped a shot's sfx list whenever the shot had unmuted clip sound (ch 3's jump-scare sting,
+> ch 7's shutter and lowing, ch 9's lock clunk never played). Now opt-in: sfx_over=True. ElevenLabs effects arrive ~10 dB hot (the sting peaked +3 dBFS).
+> (5) THE STILL CACHE only refreshes when the source frame is NEWER: restoring an older correct frame silently keeps the bad cached copy (ch 2 had six).
+> (6) "WHITE NOISE": the generated beds were the source: prompts asking for "computer fans", "air conditioning whoosh", "ventilation", "gas hiss"
+> produce broadband hiss under whole scenes. Prompt beds as hums, clocks, wind, creaks, and say "no fans, no hiss". (The builder's own room tone is a
+> -74 dB rumble above 4 kHz: not it.) A bed prompted with the word "silence" comes back silent (ch 9).
+> (7) MUSIC PROMPTS THAT ASK FOR "A NURSERY TUNE REMEMBERED WRONG" OR "A LULLABY" PRODUCE A LULLABY: the director heard one under the 3125 reveal (ch 5,
+> copied into ch 11; ch 7's "walkers" too). Dread cues: no tune, no music box, no bells.
+> (8) VIDEO-MODEL REFUSALS: H3 refused "I could kill myself in here" as nsfw twice (route the line to TTS over a shot where the mouth is hidden);
+> Seedance refused a gunshot (ch 2) and a man walking across an office (ip_detected, ch 5: H3 took it).
+> (9) EXPOSITION: the director wants the ideas understood "even if it means a couple more exposition dumps". The book usually has the line (ch 5's
+> recording explains inverted containment, the poison coating, the amnestics): restore the book's sentences before inventing.
+> (10) TWO SPEAKERS IN ONE H3 PROMPT SHARE AN ACCENT: Adam's British cue bled into Marion (ch 10). One explicit accent cue per speaker, US spellings
+> for American characters.
+
+> Addendum (2026-10-08, night — ANTIMEMETICS: a screening night; the director watched ch 9-16 back to back and sent notes as she went).
+> Built tonight: ch 9 v4 (21 lines re-blocked to two-shots), ch 10 v4 (the roof on one geography; "Show me the door" said TO him), ch 13 v4 (the
+> drop, the stomp, the five closing in at the wall, ch 14's opening with the same five), ch 12 design round 2, ch 14 v4 in progress. Lessons:
+> (1) BEFORE SHOOTING A "MISSING" HALF, LOOK IN THE OLD EPISODES: "do the second half of chapter 14" was already in ep5's spec, lip-synced
+> (the chalk conversation), and the book tells that scene TWICE (ch 14 from Adam's side, ch 15 from Marion's): our sub-films had kept only
+> ch 15's telling, which is why ch 15 "circles back to Adam". (2) A character known by two names reads as two people: the film calls her
+> Ulrich everywhere and "Daisy" once, so the director asked whether to cut "Daisy" (she is Daisy Ulrich, and she runs ch 14-18). One name.
+> (3) Fixing one beat can break the next: c16b (all seventy drop their instruments) was cut in before shots that still showed them holding
+> instruments, and started SEATED after c14 had them standing; the continuity sheet caught it. Insert a state change only where every later
+> shot agrees, or re-order (the drop now follows Luján taking the violin). (4) The image editor would not empty the hands of a crowd in two
+> tries: restage (a low crop on the feet and the fallen instruments made the better stomp anyway). (5) ep_frames DEDUPES BY PROMPT TEXT: three
+> frames given the same edit prompt with different refs came back as one image ("collected, not re-submitted"): make every prompt unique.
+> (6) Seedance refused a hand close-up as ip_detected; H3 took it. (7) A sound the director loves can outlive its clip: the old violin crunch
+> laid on the re-shot stomp, offsets matched by envelope peak (70 ms, 150 ms). A real generated SFX (ElevenLabs sound-generation) replaces the
+> synthetic "hit" that sounded "like a toy hammer"; ep_animatic.sfx() now takes "file:<path>". (8) Shell: zsh does not word-split $vars and
+> macOS bash 3 has no associative arrays; write share-encode loops as explicit calls. (9) The book answers most "why is this here?" notes (the
+> skull is a Vegas room, not inverted containment; ch 8 is the 3125 file and so repeats ch 5): answer from the text first, then propose.
+
+> Addendum (2026-10-08, evening — ANTIMEMETICS: why the blocking keeps failing). The director on ch 5: "it's uncomfortable
+> not just having Kim and Marion on screen together... I think we overdid something at some point when trying to write up a
+> guide for how to do blocking", then: "Marion is in front of the tube thing, and then we cut to Kim... and she's weirdly not
+> in front of the tube thing anymore?? ... He also weirdly jumps back in the next clip a05. And then in a09 he's talking to
+> no one haha." Diagnosis: no single rule in movie-gen-text/MOVIE_LESSONS.md's "procedure" (copied into SUB_BRIEF.md) says
+> "shoot singles", but six of them stack into it: "a speaker's frame is TIGHT" (a lip-sync constraint written as a staging
+> rule), "one start frame, one action, one line" (a cut per line), "the editor seats ONE added person reliably", "the
+> LISTENER on screen ~40%" (implemented as cut-in reaction singles), "each has their OWN background", and an ep_validate
+> metric that rewards speaking shots that leave the speaker. The continuity bugs share the root: plates are EMPTY and each
+> frame adds only its own speaker, so f_kim_med (ch 5 a04) faces the tube with Marion's spot empty; each frame places Kim
+> independently (desk, then a chair by the window, then standing back); and f_kim_med was reused for a09 after Marion had
+> entered the tube. ep_continuity compares neighbouring clips AFTER shooting; nothing ever recorded who SHOULD be visible.
+> Proposed (awaiting her go, ch 5 tube scene as pilot): populated blocking masters (both principals on their marks, one
+> forward and one reverse) per STORY STATE, with every closer setup cut from or edited off them; frames tagged by state, and
+> reuse across states is an error; a floor-plan visibility table checked against every start frame before credits; dialogue
+> as longer two-shot takes; singles reserved for emotion and Adam's-POV Marion.
+> PILOT RESULT (same evening, she asked "have you redone the start of episode 5 yet?"): ch 5 a02-a09 re-made from f_ante_two (the
+> populated master): 4 room states, 7 clips, ~170 credits, every spoken clip 95-100% on the first take, and ep_continuity's sheets
+> clean at every cut for the first time (both people in frame at every cut; Kim's walk in a05 lands where a06 finds him). What the
+> method caught BEFORE credits: generated reverse angles put a SECOND airlock on the wall the camera stands against (all three
+> attempts; painted out with a remove-only edit), and the ep2 master gave Marion black glasses (identity re-render with her
+> portrait). Close two-shots = edit the WHOLE master (move one person), PIL-crop, then one "re-render sharp + identity" edit with
+> both portraits: sharper than the crop, people and room unchanged. Two same-angle shots back to back (a02 -> a03) read as one
+> continuous take, which is fine. Not yet promoted to MOVIE_LESSONS: awaiting her verdict on the pilot.
+
+> Addendum (2026-10-08 — ANTIMEMETICS: a notes day, fifteen chapters touched while the director was at work): her three
+> batches of personal notes (sorted into antimemetics/NOTES_BY_CHAPTER.md with NEW / PASSED ON / IN CUT / BOOK / CONFLICT tags)
+> became new cuts of ch 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, plus a ten-mockup page for ch 19's "gap" and a
+> 34-still monster design round; roughly 1,400 credits by my per-job count. Mid-day blocking note, verbatim: "there are still *a lot* of scenes where
+> we weirdly don't see the two characters in frame together... the jumping back and forth between characters has felt kind of
+> purposeless" (a cop show: ~90% of shots hold both people somehow), then "we can still show singles sometimes... if there's real
+> emotion or drama", and "I *really* like when we see Marion from Adam's perspective". New shots were staged accordingly.
+> Lessons: (1) a shot backed by another film's clip plays the WHOLE clip unless clips.json gives it a "t": the Class Z flash
+> burst first ran 3.4 s a flash; (2) a new shot id that matches an OLD clip file on disk is silently SKIPPED by shoot.py
+> (ch 18's "e09" collided with a v1 take): name additions with a suffix (e08b); (3) the video model will not "rise like a
+> marionette" (it just stands up), but it collapses beautifully: shoot the puppet-collapse and REVERSE it; (4) "one-on-one with
+> a recording" = composite the recording clip onto a laptop screen in an over-the-shoulder plate, frame by frame at the same
+> timing, and cut to it with pic=@same-offset so lips stay in sync (ch 5 render_v3.py); (5) words that must be unsayable get
+> EATEN on film: static over the word span (word timings from the transcript) + the file-screen corruption over the mouth
+> (ch 9 render_v3.py); (6) generated frames for the red-world chapters came back in grey daylight twice: a RELIGHT edit naming the
+> rust sky and the blood-red raking light fixed it; a monolith that floated twice was restaged on the ground (law: after two
+> rewordings, change what happens); (7) a placeholder FRAMES entry with no source on this machine (w_track, ms_count) can be
+> recovered from frames_from_clip/ for use as a start frame.
+
+> Addendum (2026-10-07 — ANTIMEMETICS: "why are there all these filthy
+> people replacing good clips"): the director found a scruffy stranger in
+> an olive jacket in sub_055 x05 (her favourite gag: the reader goes blank
+> and bobs her head to a tune) and in sub_weneedtotalk r07 (the reception
+> clock). Nothing had been overwritten; two gaps from the machine move
+> stacked up. (1) Some CLIPS existed only on the other machine. x05's
+> three H3 takes had been re-collected here into clips/_takes/ (one 11 s
+> job was submitted three times during the 2026-09-22 503 backlog), but
+> the PICK (take 1, copied to clips/x05.mp4) happened there and was not
+> in the text bundle, so the STANDINS build fell back to the shot's still.
+> (2) That still was a placeholder generated as if it were a prompt. On
+> 2026-10-04 a fill pass "regenerated missing frames" and sent every
+> FRAMES entry it found to Nano Banana, including ~165 whose prompt is a
+> PLACEHOLDER ("(copied from ep1: a researcher reading the file...)",
+> "(made by prep.py: ep2 pw_floor)", "(RENDERED by render_text.py...)",
+> "(a CROP of ...)"), with no refs. The model answered every one with the
+> same generic post-apocalyptic survivor: the wall clock became a woman
+> kneeling at a coffee table, Ara Orun's redaction pages became ruined
+> cities, ep5's redaction frames had "BARS ON BLACK" painted on them.
+> Repair, no credits: x05 = take 1; Ojai's four "possessed" Red clips
+> re-made by fold.py (clips.json byte-identical); all placeholder frames
+> moved to frames/_bad_oct4/ and remade from their real sources (episode
+> copies, prep.py, make_indicator / make_redaction / make_board_text /
+> render_text / render_screens / make_graf / make_lamps / redact.py, the
+> crops); six with no source on this machine put back and flagged
+> (immemorial a_marion + c_29x, lake g_a_empty + g_fb_44_bomb, unthreaded
+> m_ref, colourlessgreen v_flash); Champions b02w, Colourless Green b07c
+> and Fresh Hell v2_s27 (only on the other machine; the CLI lists the
+> last 100 video jobs only) point at their raw takes. Ten chapters
+> rebuilt as animatic_fixed. Guard: ep_frames.py now refuses placeholder
+> prompts. Lessons: a FRAMES entry is not always a prompt; a "fill the
+> gaps" pass must route copy/crop/render entries to their scripts; and a
+> machine move must carry the PICKS (which take became clips/<id>.mp4),
+> not only the takes.
+
+> Addendum (2026-10-07 — ANTIMEMETICS sub_055 v3: the sketch test restaged,
+> the antimeme composited): The director's note on ch. 1: the sketch
+> artist should look at the photo and we see a hazy figure; when he looks
+> down to draw, OUR view of it disappears and his pencil stalls; then a
+> second look. Built as a locked-off over-the-shoulder Seedance take (12 s:
+> up, down, up, down, pencil laid down) plus an H3-silent face close-up,
+> ~80 credits. The figure is NOT asked of the video model: s_ots (empty
+> white cell in the photo) and s_fig (the same frame, the photograph edited
+> to hold a hazy figure) are differenced, the difference masked to the
+> figure, and ADDED to every clip frame with an opacity keyed to his head
+> (sub_055/sketch_fx.py). Head pose read off the clip by template-matching
+> his EAR (match score drops from ~0.95 to 0.60 when the head tips down) —
+> a cheap pose detector for any "visible only while X looks" effect; the
+> photograph's own template match showed the camera truly locked (0 px
+> drift), so a static overlay sufficed. Adding a difference rather than
+> pasting a patch keeps the clip's own grain and light under the figure.
+> GOTCHA: ep_frames.py dedupes by PROMPT; after re-rolling a plate, the
+> frames edited FROM it came back "collected, not re-submitted" — the old
+> images, built on the old plate. Change the dependent prompts (or the
+> dedupe key should include the refs). Also: this machine lacked x05 and
+> d01_c, so v3 builds with STANDINS=1 exactly like the restored cut; and
+> make_index.py silently shrinks the review index to whatever review/sub_*
+> symlinks exist (it went to 2 films before the links were restored).
+
+> Addendum (2026-09-19 — MiniMax H3 price re-check: the "3x" is stale):
+> Asked why we never switched to H3 after it narrowly won the champions
+> blind (3 firsts vs 2), I repeated the August reasons — 3x the price, and
+> start/end frames can't be mixed with references. Re-checked both on the
+> CLI. Price: H3 is now 2 cr/s at native 2K — a real 5 s job moved the
+> balance by exactly 10 credits, matching `generate cost` (16 cr / 8 s).
+> That is ~1.3x Seedance 2.0-fast and cheaper than 2.0-std; the new
+> minimax_h3_max is 12 cr / 8 s at 480p. Constraint: unchanged, verbatim in
+> `model get` for both variants. So cost is no longer a reason; the recipe
+> is the only one. A job flagged "nsfw" (an empty Pacific beach at dusk,
+> no people) was refunded in full. Lesson: prices in memory go stale in
+> weeks — re-quote AND balance-diff before repeating a cost argument.
+
+> Addendum (2026-09-19, evening — UNSONG recast from the library, all 26
+> voices): Dawn independently re-derived the attractor finding ("the voices
+> you get from prompting elevenlabs are drawn from an extremely small set")
+> and asked for every Unsong voice redone. `unsong/make_library_voices.py`
+> imports the Antimemetics machinery rather than forking it (PREFIX made
+> configurable; preview cache shared), and adds what that round lacked:
+> no actor twice across the cast, and voices cast in other films excluded.
+> 104 reads, ~35 min, zero API failures. The tag-ranked picks are
+> narrator-flavoured: want-words like "cold/deadpan/weary" almost never
+> appear in library tags, so Jane drew four warm hosts and McCarthy's
+> deep-register slot was filled by a voice literally named "Pirate" (the
+> playbook's original pirate, back again). The `search=` keyword query fixed
+> what filters couldn't: "deadpan"/"cold serious" for Jane, "child" for
+> eight-year-old Sohu (the library has "very young" narrators; filters alone
+> gave adult women), "asian american"/"chinese american" for Lin. Keyword
+> hits still need a sanity read of the NAME — "deadpan" returned a
+> "Motherly, Soothing" voice. Same session: alternate anchors. White hair
+> drags age — three of four Comet King candidates briefed "mid-thirties,
+> white hair" came back 55-65 until the prompt said the hair is "natural
+> born coloring, not age" plus "smooth unlined youthful skin"; and
+> character words like "resting scowl" bake a grimace into an anchor (use
+> "face at rest, brow smooth"). Uriel scale studies
+> (`unsong/make_uriel_scale.py`): "five hundred feet tall" in the prompt
+> does nothing alone — first rolls were a crisp man-sized angel pasted
+> behind an oil rig, and a bust floating in cloud. What sold size: a
+> known-size yardstick SHARP AND DARK in the foreground (platform,
+> helicopter, kayak in the palm), the giant pale/low-contrast/blue with
+> "miles of haze like a distant mountain range", cloud bands crossing
+> and hiding parts of him, and framings that cannot hold him (robe hem
+> as a surf-beaten cliff; over-the-shoulder down to a toy boat).
+
 > Addendum (2026-09-19, later — ANTIMEMETICS casting round 2: gaunt men
 > are celebrities, and ethnicity isn't a filter): Picks: Kim = Tex (kim_7,
 > "for now"); Marness SWITCHED to Wyatt, Frank now the alternate (account
